@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>LifeForEasy.App.WinUI</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <DefaultLanguage>zh-CN</DefaultLanguage>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
+
+    <!--
+      MSIX 打包要求具体处理器架构。解决方案默认给出 Any CPU，
+      因此无条件提供 RuntimeIdentifier，避免架构中立导致打包失败。
+      交叉打包时由外部传入 -p:Platform / -p:RuntimeIdentifier 覆盖。
+    -->
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <PlatformTarget Condition="'$(PlatformTarget)' == ''">x64</PlatformTarget>
+  </PropertyGroup>
+
+  <!--
+    非打包（unpackaged）测试模式。
+    用途：本机没有开发者模式 / 没有代码签名证书时，直接运行 exe 验证 UI 与逻辑，
+    完全绕开 MSIX 安装与签名校验。
+    用法：dotnet build -p:UnpackagedTest=true
+  -->
+  <PropertyGroup Condition="'$(UnpackagedTest)' == 'true'">
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LifeForEasy.Core\LifeForEasy.Core.csproj" />
+    <!-- 提权助手随主程序一起部署，运行期按同目录定位 -->
+    <ProjectReference Include="..\LifeForEasy.Elevated\LifeForEasy.Elevated.csproj" />
+  </ItemGroup>
+
+  <!-- 应用清单：MSIX 打包时转换为 AppxManifest.xml -->
+  <ItemGroup Condition="'$(UnpackagedTest)' != 'true'">
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 内容包（软件目录、显卡引导）随版本发布，运行期只读，不加载代码 -->
+    <Content Include="..\..\content\**\*.json" Link="content\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- 非打包模式下才编译自定义入口点 -->
+  <ItemGroup Condition="'$(UnpackagedTest)' != 'true'">
+    <Compile Remove="UnpackagedEntryPoint.cs" />
+  </ItemGroup>
+
+
+</Project>

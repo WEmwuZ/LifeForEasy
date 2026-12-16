@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/LifeForEasy.Core/LifeForEasy.Core.csproj" />
+    <Project Path="src/LifeForEasy.Elevated/LifeForEasy.Elevated.csproj" />
+    <Project Path="src/LifeForEasy.App.WinUI/LifeForEasy.App.WinUI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LifeForEasy.Tests/LifeForEasy.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,71 @@
+using LifeForEasy.Core.Abstractions;
+
+namespace LifeForEasy.Core.Tweaks;
+
+/// <summary>
+/// 单个配置项定义。Id 是稳定契约：发布后永不复用，因为它同时是
+/// 快照、回滚与用户配方的关联键。
+///
+/// 两种实现方式：
+///   1. 声明式：设置 <see cref="Binding"/>，框架负责检测、应用、精确回滚；
+///   2. 委托式：设置 Detect/Apply/Revert，用于无法用单个注册表值表达的项。
+/// 声明式优先，因为它天然支持按原始值回滚。
+/// </summary>
+public sealed class TweakDefinition
+{
+    /// <summary>稳定标识，例如 "Explorer.ShowFileExtensions"。</summary>
+    public required string Id { get; init; }
+
+    /// <summary>本地化显示名资源键。</summary>
+    public required string DisplayNameKey { get; init; }
+
+    /// <summary>所属分类，对应向导中的一个步骤。</summary>
+    public required string CategoryId { get; init; }
+
+    /// <summary>风险等级。</summary>
+    public required RiskLevel Risk { get; init; }
+
+    /// <summary>作用域。</summary>
+    public required TweakScope Scope { get; init; }
+
+    /// <summary>一句话说明。</summary>
+    public string SummaryKey { get; init; } = string.Empty;
+
+    /// <summary>官方文档链接，作为"受支持方法"的审查证据。</summary>
+    public string? DocsUrl { get; init; }
+
+    /// <summary>依赖项 Id。</summary>
+    public IReadOnlyList<string> DependsOn { get; init; } = [];
+
+    /// <summary>冲突项 Id。</summary>
+    public IReadOnlyList<string> ConflictsWith { get; init; } = [];
+
+    /// <summary>
+    /// 声明式值绑定。设置后由框架统一处理检测、应用与按原始值回滚，
+    /// 不需要再提供 Detect/Apply/Revert。
+    /// </summary>
+    public ValueBinding? Binding { get; init; }
+
+    /// <summary>检测当前状态（委托式）。</summary>
+    public Func<ITweakContext, TweakState>? Detect { get; init; }
+
+    /// <summary>应用变更（委托式）。</summary>
+    public Func<ITweakContext, TweakResult>? Apply { get; init; }
+
+    /// <summary>
+    /// 回滚变更（委托式）。参数为应用前记录的原始值，
+    /// 实现应据此还原，而不是写死默认值。
+    /// </summary>
+    public Func<ITweakContext, RawValue, TweakResult>? Revert { get; init; }
+
+    /// <summary>是否需要管理员权限。</summary>
+    public bool RequiresElevation => Risk == RiskLevel.Deep || Scope == TweakScope.AllUsers;
+
+    /// <summary>是否可执行。</summary>
+    public bool IsActionable
+        => Binding is not null
+           || (Detect is not null && Apply is not null && Revert is not null);
+
+    /// <summary>是否为声明式配置项。</summary>
+    public bool IsDeclarative => Binding is not null;
+}

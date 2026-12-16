@@ -1,0 +1,86 @@
+{
+  "vendor": "Amd",
+  "vendorDisplayName": "AMD",
+  "updatedAt": "2026-12-14",
+  "note": "全部为官方链接，不分发任何安装包。",
+  "entries": [
+    {
+      "id": "amd.driver",
+      "title": "驱动下载",
+      "section": "驱动获取",
+      "body": "通过 AMD 支持页按产品类型（集显/独显）筛选，或使用 Adrenalin 软件自动检测。核显用户建议按 CPU 型号选择，独显用户按显卡型号选择。",
+      "officialUrl": "https://www.amd.com/zh-cn/support/download/drivers.html",
+      "secondaryUrl": "https://www.amd.com/zh-cn/products/software/adrenalin.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "amd.chipset-first",
+      "title": "先装芯片组驱动",
+      "section": "安装前准备",
+      "body": "AMD 平台建议先装芯片组驱动再装显卡驱动。芯片组驱动影响 PCIe 与电源管理，顺序颠倒可能导致显卡驱动表现异常。",
+      "officialUrl": "https://www.amd.com/zh-cn/support/download/chipsets.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "amd.ddu",
+      "title": "彻底卸载旧驱动",
+      "section": "驱动卸载",
+      "body": "跨大版本升级或遇到掉驱时，用 DDU 在安全模式清除残留。Adrenalin 自带的恢复出厂设置只清配置，不清驱动文件，两者不能互相替代。",
+      "officialUrl": "https://www.wagnardsoft.com/",
+      "contributor": "社区",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": true,
+      "riskLevel": "Advanced"
+    },
+    {
+      "id": "amd.adrenalin",
+      "title": "Adrenalin 全局图形设置",
+      "section": "面板设置",
+      "body": "在 Adrenalin 的“游戏 → 全局图形”里统一设置抗锯齿与图像锐化，比逐个游戏配置省事。Radeon Chill 可限制帧率降功耗，适合笔记本；台式机追求性能时建议关闭。",
+      "officialUrl": "https://www.amd.com/zh-cn/products/software/adrenalin.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "amd.anti-lag",
+      "title": "Anti-Lag 与响应速度",
+      "section": "面板设置",
+      "body": "Anti-Lag 降低输入延迟，竞技游戏可开。开启后个别游戏可能出现异常，遇到画面问题时先关掉它排查。",
+      "officialUrl": "https://www.amd.com/zh-cn/products/software/adrenalin.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "amd.no-beta",
+      "title": "谨慎使用 Beta 驱动",
+      "section": "使用习惯",
+      "body": "可选版（Optional/Beta）驱动针对新游戏优化，稳定性未经充分验证。日常使用选 Recommended（WHQL）版本，等可选版转正再升级。",
+      "officialUrl": "https://www.amd.com/zh-cn/support/download/drivers.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "amd.fan-curve",
+      "title": "风扇曲线与温度",
+      "section": "排障",
+      "body": "Adrenalin 的“性能 → 调整”可自定义风扇曲线。默认曲线偏静音，高负载下温度可能偏高。调整时逐步小幅度修改，每次改完跑一次负载确认稳定性。",
+      "officialUrl": "https://www.amd.com/zh-cn/products/software/adrenalin.html",
+      "contributor": "社区",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": true,
+      "riskLevel": "Advanced"
+    }
+  ]
+}

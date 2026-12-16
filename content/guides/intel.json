@@ -1,0 +1,86 @@
+{
+  "vendor": "Intel",
+  "vendorDisplayName": "Intel",
+  "updatedAt": "2026-12-14",
+  "note": "全部为官方链接，不分发任何安装包。",
+  "entries": [
+    {
+      "id": "intel.driver",
+      "title": "驱动下载",
+      "section": "驱动获取",
+      "body": "通过 Intel 下载中心按产品型号搜索，或用 Intel Driver & Support Assistant 自动检测。核显与 Arc 独显的驱动是同一套包，但安装时按硬件自动选择组件。",
+      "officialUrl": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      "secondaryUrl": "https://www.intel.cn/content/www/cn/zh/support/detect.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "intel.igpu-order",
+      "title": "核显与独显的安装顺序",
+      "section": "安装前准备",
+      "body": "双显卡笔记本建议先装 Intel 核显驱动再装独显驱动。核显驱动包含显示输出通路，顺序颠倒可能导致外接显示器或亮度调节异常。",
+      "officialUrl": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "intel.ddu",
+      "title": "彻底卸载旧驱动",
+      "section": "驱动卸载",
+      "body": "Intel 驱动更新频繁，偶发安装失败时用 DDU 清除残留。笔记本机型建议优先尝试厂商（OEM）提供的驱动，兼容性更稳。",
+      "officialUrl": "https://www.wagnardsoft.com/",
+      "contributor": "社区",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": true,
+      "riskLevel": "Advanced"
+    },
+    {
+      "id": "intel.arc-control",
+      "title": "Arc Control 设置",
+      "section": "面板设置",
+      "body": "Arc 独显用户可在 Arc Control 里调整性能配置与超采样。核显用户主要用到的是显示与色彩设置，性能项通常无需改动。",
+      "officialUrl": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "intel.xess",
+      "title": "XeSS 超采样",
+      "section": "面板设置",
+      "body": "XeSS 通过超采样提升帧率，支持 Arc 独显与部分核显。画质档位越高帧率收益越小，按显卡性能选择，不必一律开最高。",
+      "officialUrl": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "intel.wu-driver",
+      "title": "Windows Update 驱动的取舍",
+      "section": "使用习惯",
+      "body": "Windows Update 推送的 Intel 驱动通常版本较旧但经过充分验证。追求新特性可手动装官网版本，但要注意部分笔记本厂商锁定驱动版本，强装可能导致功能缺失。",
+      "officialUrl": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "intel.hdr",
+      "title": "花屏与 HDR 问题",
+      "section": "排障",
+      "body": "Arc 早期驱动对部分 HDR 显示器兼容不佳，表现为色彩异常或黑屏。先确认显示器 HDR 认证，再尝试回退驱动或关闭 HDR 排查。",
+      "officialUrl": "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      "contributor": "社区",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": true,
+      "riskLevel": "Advanced"
+    }
+  ]
+}

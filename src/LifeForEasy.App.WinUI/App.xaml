@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="LifeForEasy.App.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:LifeForEasy.App.WinUI.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <ResourceDictionary Source="ms-appx:///Themes/ContrastResources.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+
+            <x:String x:Key="CommonBackText">上一步</x:String>
+            <x:String x:Key="CommonNextText">下一步</x:String>
+            <x:String x:Key="CommonApplyText">应用更改</x:String>
+            <x:String x:Key="CommonRollbackText">全部还原</x:String>
+            <x:String x:Key="CommonRefreshText">重新检测</x:String>
+
+            <x:String x:Key="HardwareTitleText">硬件信息</x:String>
+            <x:String x:Key="HardwareCpuText">处理器</x:String>
+            <x:String x:Key="HardwareMemoryText">内存</x:String>
+            <x:String x:Key="HardwareOsText">系统</x:String>
+            <x:String x:Key="HardwareGpuText">显卡</x:String>
+            <x:String x:Key="HardwareNoGpuText">未检测到显卡信息</x:String>
+            <x:String x:Key="HardwareDetectingText">正在检测硬件…</x:String>
+            <x:String x:Key="HardwarePrivacyNoteText">以上信息仅在本机读取，不会上传。</x:String>
+
+            <x:String x:Key="NavHardwareText">硬件信息</x:String>
+            <x:String x:Key="NavOptimizeText">优化功能</x:String>
+            <x:String x:Key="NavGpuGuidesText">显卡引导</x:String>
+            <x:String x:Key="NavCatalogText">软件导航</x:String>
+            <x:String x:Key="NavNewsText">科技资讯</x:String>
+            <x:String x:Key="NavSettingsText">设置</x:String>
+
+            <x:String x:Key="PlaceholderText">该模块将在后续里程碑交付。</x:String>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,46 @@
+# 构建产物
+bin/
+obj/
+artifacts/
+AppPackages/
+*.user
+*.suo
+build/deep-state-backup.json
+
+# 发布与包
+publish/
+*.msix
+*.msixbundle
+*.msixupload
+*.appx
+*.cer
+*.pfx
+
+# 工具与缓存
+.vs/
+.idea/
+*.log
+TestResults/
+
+# 运行期数据（快照数据库等用户数据）
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# 本地环境与密钥
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+secrets.json
+
+# 系统与编辑器杂项
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="LifeForEasy.App.WinUI.Views.NewsFloatingWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:LifeForEasy.App.WinUI.ViewModels">
+
+    <!--
+    半透明只作用于背景层（BackgroundLayer），文字与内容保持不透明。
+
+    原因：对整窗设置 Opacity 会把文字一起削弱，实测固定态下
+    三级文本对比度会掉到 2.96:1，不满足 4.5:1 要求。
+    只淡化背景既能表达"锁定态"，又不牺牲可读性。
+-->
+<Grid x:Name="RootGrid">
+
+    <Border x:Name="BackgroundLayer"
+            Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}" />
+        <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="12">
+
+            <!-- 标题栏：可拖动区域 -->
+            <Grid x:Name="TitleBar" Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Padding="4,0,0,8">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <TextBlock x:Name="TitleText"
+                               Text="科技资讯"
+                               Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock Text="{x:Bind ViewModel.FreshnessText, Mode=OneWay}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- 固定按钮：固定态下仍然可点击，用于解除固定 -->
+                <Button Grid.Column="1"
+                        Content="{x:Bind ViewModel.PinButtonText, Mode=OneWay}"
+                        Click="OnPinClick"
+                        Margin="0,0,4,0"
+                        Style="{StaticResource AccentButtonStyle}" />
+
+                <Button Grid.Column="2" Content="✕" Click="OnCloseClick" />
+            </Grid>
+
+            <!-- 锁定态提示 -->
+            <InfoBar Grid.Row="1"
+                     IsOpen="{x:Bind ViewModel.IsContentLocked, Mode=OneWay}"
+                     IsClosable="False"
+                     Severity="Informational"
+                     Message="{x:Bind ViewModel.LockedHintText, Mode=OneWay}"
+                     Margin="0,0,0,8" />
+
+            <!-- 新闻列表 -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NewsItemViewModel">
+                            <Grid Margin="0,0,0,6">
+                                <Border Padding="10,8"
+                                        CornerRadius="6"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Bind Title}"
+                                                   TextWrapping="Wrap"
+                                                   MaxLines="3"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Style="{StaticResource CaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind PublishedText}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!--
+                                  点击层：固定态时禁用输入。
+                                  用 IsHitTestVisible 而不是 Visibility，
+                                  保证内容仍然可见、可实时更新。
+                                -->
+                                <Button HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Padding="0"
+                                        Click="OnItemClick"
+                                        Tag="{x:Bind}"
+                                        IsHitTestVisible="{x:Bind IsClickable}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="3"
+                       Margin="0,8,0,0"
+                       Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextTrimming="CharacterEllipsis" />
+        </Grid>
+    </Grid>
+</Window>

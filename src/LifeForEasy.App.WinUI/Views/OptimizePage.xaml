@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LifeForEasy.App.WinUI.Views.OptimizePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:LifeForEasy.App.WinUI.ViewModels"
+    NavigationCacheMode="Required">
+
+    <Grid Padding="32,24,32,24" RowDefinitions="Auto,Auto,*,Auto">
+        <!-- 标题区：常驻页面，不写"第 X 步"当主标题。 -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="优化功能" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="按分类平铺展示系统项。所有变更都会先存快照，可随时全部还原。"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+            <TextBlock Grid.Column="1"
+                       Text="{x:Bind ViewModel.TotalSelectedText, Mode=OneWay}"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                       VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- 可选分类标签：直接展示，默认全选，可单击取消/重新选中 -->
+        <ItemsRepeater Grid.Row="1"
+                       Margin="0,10,0,0"
+                       ItemsSource="{x:Bind ViewModel.Tags, Mode=OneWay}">
+            <ItemsRepeater.Layout>
+                <StackLayout Orientation="Horizontal" Spacing="6" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+                <DataTemplate x:DataType="vm:CategoryTagViewModel">
+                    <ToggleButton Content="{x:Bind DisplayText}"
+                                  IsChecked="{x:Bind IsSelected, Mode=TwoWay}"
+                                  Tag="{x:Bind}"
+                                  Click="OnCategoryTagClick"
+                                  CornerRadius="14"
+                                  MinWidth="0"
+                                  MinHeight="32"
+                                  Padding="10,4"
+                                  HorizontalAlignment="Left"
+                                  HorizontalContentAlignment="Center" />
+                </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+        </ItemsRepeater>
+
+        <!-- 分类列表：整体平铺，不再是一步一步点击 -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,16,0,12">
+            <StackPanel Spacing="12">
+
+                <InfoBar IsOpen="True"
+                         IsClosable="False"
+                         Severity="Informational"
+                         Title="深度进阶"
+                         Message="{x:Bind ViewModel.AdvancedHintText, Mode=OneWay}"
+                         Visibility="{x:Bind ViewModel.AdvancedHintVisibility, Mode=OneWay}" />
+
+                <!--
+                    磁贴风格（唯一风格）：类 Win10 圆角磁贴。
+                    鼠标悬浮时由页面最上层的 TilePreviewOverlay 从磁贴位置平滑放大出预览卡片，
+                    显示标题、实际执行操作、预览图与标签（见 OptimizePage.xaml.cs）。
+                -->
+                <ItemsRepeater x:Name="TileRepeater" ItemsSource="{x:Bind ViewModel.TileOptions, Mode=OneWay}">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout ItemsJustification="Start"
+                                           MinItemWidth="220"
+                                           MinRowSpacing="10"
+                                           MinColumnSpacing="10" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TweakOptionViewModel">
+                            <Button Padding="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    CornerRadius="8"
+                                    Tag="{x:Bind}"
+                                    Click="OnTileClick"
+                                    PointerEntered="OnTilePointerEntered"
+                                    PointerExited="OnTilePointerExited">
+                                <Border CornerRadius="8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <Grid Padding="16,14" RowDefinitions="Auto,Auto" RowSpacing="8">
+                                        <!-- 默认内容：名称 + 归类小标签（一个小标签对应一个大标签） -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{x:Bind Name}"
+                                                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                       TextWrapping="Wrap" />
+                                            <StackPanel Grid.Column="1"
+                                                        Orientation="Horizontal"
+                                                        Spacing="4"
+                                                        VerticalAlignment="Top">
+                                                <!-- 归类小标签：外观 / 性能 / 隐私 / 存储 / 系统 -->
+                                                <Border Padding="6,1"
+                                                        CornerRadius="3"
+                                                        Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                    <TextBlock Text="{x:Bind CategoryTagText}"
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                                </Border>
+                                                <!-- 深度项保留警示小标签 -->
+                                                <Border Padding="6,1"
+                                                        CornerRadius="3"
+                                                        Background="{ThemeResource LfeDangerBadgeBackgroundBrush}"
+                                                        Visibility="{x:Bind IsDeep, Converter={StaticResource BoolToVisibility}}">
+                                                    <TextBlock Text="深度"
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource LfeDangerBadgeForegroundBrush}" />
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <TextBlock Grid.Row="1"
+                                                   Text="{x:Bind Summary}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   MaxLines="3" />
+                                    </Grid>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+
+                <!-- 深度项提权提示：放在滚动内容末尾，不再悬浮遮挡折叠按钮 -->
+                <InfoBar IsOpen="{x:Bind ViewModel.NeedsElevation, Mode=OneWay}"
+                         IsClosable="False"
+                         Severity="Warning"
+                         Title="深度项"
+                         Message="{x:Bind ViewModel.ElevationHintText, Mode=OneWay}" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 底部操作 -->
+        <Grid Grid.Row="3" Margin="0,4,0,0" ColumnDefinitions="Auto,*,Auto">
+            <TextBlock Grid.Column="0"
+                       Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Content="{StaticResource CommonRollbackText}"
+                        Click="OnRollbackClick"
+                        IsEnabled="{x:Bind ViewModel.CanRollback, Mode=OneWay}" />
+                <Button Content="{StaticResource CommonApplyText}"
+                        Click="OnApplyClick"
+                        Style="{StaticResource AccentButtonStyle}"
+                        IsEnabled="{x:Bind ViewModel.CanApply, Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+
+        <ProgressBar Grid.Row="3"
+                     IsIndeterminate="True"
+                     VerticalAlignment="Top"
+                     Visibility="{x:Bind ViewModel.IsRunning, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+
+        <!--
+            磁贴悬浮预览层：覆盖在整页最上层，鼠标进入磁贴时从磁贴位置平滑放大出卡片。
+            IsHitTestVisible=False 让指针事件继续落到磁贴上，由磁贴的 Entered/Exited 控制显隐。
+        -->
+        <Canvas x:Name="TilePreviewOverlay"
+                Grid.Row="0" Grid.RowSpan="4"
+                IsHitTestVisible="False">
+            <Border x:Name="TilePreviewCard"
+                    Width="380"
+                    Visibility="Collapsed"
+                    RenderTransformOrigin="0.5,0.5">
+                <!--
+                    分两层：
+                    1) PreviewBackdrop 只承载底色与描边，做 scale 扩散动画；
+                    2) PreviewContent（文字与图片）只做 opacity 动画，从不被缩放，
+                       保证 hover 动画全程清晰、不被光栅化模糊。
+                -->
+                <Grid RenderTransformOrigin="0.5,0.5">
+                    <Border x:Name="PreviewBackdrop"
+                            CornerRadius="12"
+                            Background="{ThemeResource LfePreviewCardBackgroundBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <CompositeTransform />
+                        </Border.RenderTransform>
+                    </Border>
+
+                    <StackPanel x:Name="PreviewContent"
+                                Padding="20,16"
+                                Spacing="10">
+                        <!-- 预览图：固定 340×200 contain 容器，任意比例图片居中、等比、不变形 -->
+                        <Border x:Name="PreviewImageHost"
+                                Height="200"
+                                CornerRadius="8"
+                                Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                            <Image x:Name="PreviewImage"
+                                   Stretch="Uniform"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Width="340"
+                                   Height="200" />
+                        </Border>
+
+                        <!-- 标签栏：紧贴预览图片下方（下方才是标题与操作说明） -->
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Border x:Name="PreviewCategoryTag"
+                                    Padding="8,3" CornerRadius="4"
+                                    Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                <TextBlock x:Name="PreviewCategoryText"
+                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                            </Border>
+                            <Border x:Name="PreviewRiskTag"
+                                    Padding="8,3" CornerRadius="4"
+                                    Background="{ThemeResource LfeDangerBadgeBackgroundBrush}">
+                                <TextBlock x:Name="PreviewRiskText"
+                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource LfeDangerBadgeForegroundBrush}" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock x:Name="PreviewTitleText"
+                                   Style="{StaticResource BodyStrongTextBlockStyle}"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock x:Name="PreviewOperationText"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Canvas>
+    </Grid>
+</Page>

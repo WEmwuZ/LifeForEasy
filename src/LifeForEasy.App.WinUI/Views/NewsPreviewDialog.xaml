@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="LifeForEasy.App.WinUI.Views.NewsPreviewDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="新闻预览"
+    CloseButtonText="关闭"
+    DefaultButton="Close">
+
+    <StackPanel Spacing="12" MinWidth="420">
+        <TextBlock x:Name="TitleText"
+                   TextWrapping="Wrap"
+                   Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock x:Name="SourceText"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            <TextBlock x:Name="TimeText"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+        </StackPanel>
+
+        <TextBlock x:Name="SummaryText"
+                   TextWrapping="Wrap"
+                   Style="{StaticResource BodyTextBlockStyle}"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </StackPanel>
+</ContentDialog>

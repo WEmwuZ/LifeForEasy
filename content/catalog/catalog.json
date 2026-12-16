@@ -1,0 +1,171 @@
+{
+  "$schemaVersion": "1.0",
+  "updatedAt": "2026-12-14",
+  "note": "本目录只做导航：商店应用跳 PDP，其余跳官方网站或给出 winget 命令文本。不托管、不分发、不静默安装任何第三方软件。",
+  "items": [
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "开发工具",
+      "publisher": "Microsoft",
+      "sourceKind": "MicrosoftStore",
+      "storeProductId": "XP9KHM4BK9FZ7Q",
+      "officialUrl": "https://code.visualstudio.com/",
+      "licenseNote": "免费",
+      "description": "轻量代码编辑器，内置 Git 与调试支持。"
+    },
+    {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "category": "开发工具",
+      "publisher": "Microsoft",
+      "sourceKind": "MicrosoftStore",
+      "storeProductId": "9N0DX20HK701",
+      "officialUrl": "https://aka.ms/terminal",
+      "licenseNote": "免费",
+      "description": "多标签终端，支持 PowerShell、CMD 与 WSL。"
+    },
+    {
+      "id": "powertoys",
+      "name": "PowerToys",
+      "category": "系统工具",
+      "publisher": "Microsoft",
+      "sourceKind": "MicrosoftStore",
+      "storeProductId": "XP89DCGQ3K6VLD",
+      "officialUrl": "https://github.com/microsoft/PowerToys",
+      "licenseNote": "开源免费",
+      "description": "一组 Windows 效率增强工具，含窗口布局与快速启动。"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "category": "媒体播放",
+      "publisher": "VideoLAN",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://www.videolan.org/vlc/",
+      "wingetId": "VideoLAN.VLC",
+      "licenseNote": "开源免费",
+      "description": "几乎支持所有格式的媒体播放器。"
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "category": "压缩工具",
+      "publisher": "Igor Pavlov",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://www.7-zip.org/",
+      "wingetId": "7zip.7zip",
+      "licenseNote": "开源免费",
+      "description": "高压缩比的归档工具，支持 7z、zip、rar 解压。"
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "category": "浏览器",
+      "publisher": "Mozilla",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://www.mozilla.org/firefox/",
+      "wingetId": "Mozilla.Firefox",
+      "licenseNote": "开源免费",
+      "description": "独立内核的浏览器，扩展生态完整。"
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "category": "浏览器",
+      "publisher": "Google",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://www.google.com/chrome/",
+      "wingetId": "Google.Chrome",
+      "licenseNote": "免费",
+      "description": "Chromium 内核浏览器，兼容性最广。"
+    },
+    {
+      "id": "everything",
+      "name": "Everything",
+      "category": "系统工具",
+      "publisher": "voidtools",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://www.voidtools.com/",
+      "wingetId": "voidtools.Everything",
+      "licenseNote": "免费",
+      "description": "基于索引的文件搜索，结果即时出现。"
+    },
+    {
+      "id": "obs-studio",
+      "name": "OBS Studio",
+      "category": "录屏直播",
+      "publisher": "OBS Project",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://obsproject.com/",
+      "wingetId": "OBSProject.OBSStudio",
+      "licenseNote": "开源免费",
+      "description": "录制与直播工具，支持场景切换与多源合成。"
+    },
+    {
+      "id": "sharex",
+      "name": "ShareX",
+      "category": "截图录屏",
+      "publisher": "ShareX Team",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://getsharex.com/",
+      "wingetId": "ShareX.ShareX",
+      "licenseNote": "开源免费",
+      "description": "截图、录屏与自动化上传一体。"
+    },
+    {
+      "id": "dotnet-runtime",
+      "name": ".NET Desktop Runtime",
+      "category": "运行库",
+      "publisher": "Microsoft",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://dotnet.microsoft.com/download",
+      "wingetId": "Microsoft.DotNet.DesktopRuntime.10",
+      "licenseNote": "免费",
+      "description": "运行基于 .NET 的桌面程序所需的运行时。"
+    },
+    {
+      "id": "vcredist",
+      "name": "Visual C++ 运行库",
+      "category": "运行库",
+      "publisher": "Microsoft",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "licenseNote": "免费",
+      "description": "大量游戏与软件依赖的 C++ 运行库合集。"
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "category": "办公",
+      "publisher": "The Document Foundation",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://www.libreoffice.org/download/",
+      "wingetId": "TheDocumentFoundation.LibreOffice",
+      "licenseNote": "开源免费",
+      "description": "完整的办公套件，兼容 Office 文档格式。"
+    },
+    {
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "category": "文本编辑",
+      "publisher": "Don Ho",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://notepad-plus-plus.org/downloads/",
+      "wingetId": "Notepad++.Notepad++",
+      "licenseNote": "开源免费",
+      "description": "支持语法高亮的轻量文本编辑器。"
+    },
+    {
+      "id": "git",
+      "name": "Git for Windows",
+      "category": "开发工具",
+      "publisher": "Git Project",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://git-scm.com/download/win",
+      "wingetId": "Git.Git",
+      "licenseNote": "开源免费",
+      "description": "版本控制工具，附带 Git Bash。"
+    }
+  ]
+}

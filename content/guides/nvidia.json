@@ -1,0 +1,86 @@
+{
+  "vendor": "Nvidia",
+  "vendorDisplayName": "NVIDIA",
+  "updatedAt": "2026-12-14",
+  "note": "全部为官方链接，不分发任何安装包。内容含作者预置与社区贡献，已标注来源。",
+  "entries": [
+    {
+      "id": "nvidia.driver",
+      "title": "驱动下载",
+      "section": "驱动获取",
+      "body": "官方驱动通过 NVIDIA 官网或 NVIDIA App 获取。官网可按显卡型号、操作系统精确筛选，适合已知型号的情况；NVIDIA App 会自动识别硬件并推送对应版本。",
+      "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "secondaryUrl": "https://www.nvidia.cn/software/nvidia-app/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.clean-install",
+      "title": "干净安装",
+      "section": "安装前准备",
+      "body": "升级大版本驱动时建议勾选“执行清洁安装”，会清除旧版配置避免残留冲突。跨代升级（如从 5xx 到 6xx）尤其需要。小版本更新通常无需。",
+      "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.ddu",
+      "title": "彻底卸载旧驱动",
+      "section": "驱动卸载",
+      "body": "遇到花屏、掉驱、驱动安装失败时，用 DDU 在安全模式下彻底清除驱动残留。这是社区长期验证最可靠的手段，NVIDIA 官方也认可在疑难场景使用。DDU 只从官网下载。",
+      "officialUrl": "https://www.wagnardsoft.com/",
+      "contributor": "社区",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": true,
+      "riskLevel": "Advanced"
+    },
+    {
+      "id": "nvidia.panel-3d",
+      "title": "3D 设置与低延迟",
+      "section": "面板设置",
+      "body": "NVIDIA 控制面板 → 管理 3D 设置。追求响应速度可把“低延迟模式”设为“开”或“超高”，代价是可能轻微降低帧率。玩竞技类游戏时收益明显，单机大作建议保持默认。",
+      "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.gsync",
+      "title": "G-SYNC 与刷新率",
+      "section": "面板设置",
+      "body": "支持 G-SYNC 的显示器需在面板中启用，并在 Windows 显示设置里把刷新率调到显示器支持的最高值。两步都做才生效，只开一边是常见误区。",
+      "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.no-mix",
+      "title": "不要混装 Studio 与 Game Ready",
+      "section": "使用习惯",
+      "body": "两类驱动面向不同场景（创作 vs 游戏），混装容易出现组件版本不一致。选定一类长期使用，切换时走清洁安装。",
+      "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.tdr",
+      "title": "掉驱与 TDR 处理",
+      "section": "排障",
+      "body": "画面黑一下又恢复、事件日志出现 Display driver stopped responding，属于 TDR。先查温度与供电，再考虑降频或回退到上个稳定版本。频繁出现时应检查电源是否足够。",
+      "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "社区",
+      "verifiedOn": "2026-12-14",
+      "isCommunity": true,
+      "riskLevel": "Advanced"
+    }
+  ]
+}

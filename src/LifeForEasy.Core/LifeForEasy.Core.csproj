@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <RootNamespace>LifeForEasy.Core</RootNamespace>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WMI 用于硬件探测 -->
+    <PackageReference Include="System.Management" Version="9.0.0" />
+    <!-- SQLite 用于快照持久化 -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <!--
+      显式提升 SQLite 原生库版本。默认传递依赖 2.1.11 带有已知高危漏洞
+      GHSA-2m69-gcr7-jv3q，这里固定到已修复版本。
+    -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+  </ItemGroup>
+
+</Project>

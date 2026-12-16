@@ -1,0 +1,319 @@
+{
+  "$schemaVersion": "1.1",
+  "currentVersion": "A0.012-fix3",
+  "versions": [
+    {
+      "version": "A0.012-fix3",
+      "releasedAt": "2026-12-16",
+      "isCurrent": true,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "磁贴右侧显示归类小标签，标注该磁贴所属的外观 / 性能 / 隐私 / 存储 / 系统分类" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "执行优化项时提示「attempt to write a readonly database」：数据库改用账户可写目录、显式读写连接，并校验 WAL 侧文件能力" },
+            { "title": "首次启动未选择任何标签时，默认优化功能仍打开对应分类标签" },
+            { "title": "最左侧磁贴展开的预览窗被左侧菜单栏遮挡" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "磁贴详情弹窗改为 Windows 11 圆角，内容按标签、标题与正文分区呈现" },
+            { "title": "移除详情弹窗中无用的“可能会影响什么”区块" }
+          ]
+        },
+        {
+          "type": "removed",
+          "items": [
+            { "title": "优化功能整套抽屉风格逻辑与设置里的布局切换项，默认且唯一风格为磁贴风格" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.012-fix2",
+      "releasedAt": "2026-12-16",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "点击分类标签后抽屉内容出现空白" },
+            { "title": "抽屉风格改为双列排布，一页显示更多功能" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "磁贴预览窗改为按磁贴中心定位，可超出模块边界" },
+            { "title": "清理无法生效或不支持的优化功能选项" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.012-fix",
+      "releasedAt": "2026-12-16",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "improved",
+          "items": [
+            { "title": "磁贴预览窗改为视口居中、从中心弹出，动画改为背景先扩散后内容淡入" },
+            { "title": "抽屉风格改为紧凑布局并加入展开过渡动画" },
+            { "title": "修复分类标签与磁贴标题被截断" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.012",
+      "releasedAt": "2026-12-16",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "improved",
+          "items": [
+            { "title": "首次启动弹窗改为 Windows 11 风格圆角" },
+            { "title": "预览窗改为以对应磁贴中心为基准弹出放大" },
+            { "title": "预览窗文字与图片延迟淡入，与底层动画节奏同步" }
+          ]
+        },
+        {
+          "type": "removed",
+          "items": [
+            { "title": "设置页外观、可选功能、优化功能区域的全部说明小字" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.011",
+      "releasedAt": "2026-12-16",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "improved",
+          "items": [
+            { "title": "优化功能标签栏更紧凑的间距与内边距" },
+            { "title": "预览窗 hover 动画改为裁剪+透明度方式，文字图片全程清晰" },
+            { "title": "预览窗居中定位，图片等比 contain 显示" },
+            { "title": "预览图改用清晰的彩色占位原图" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "优化功能全部分类关闭时仍显示已弃用的旧空态提示" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.010",
+      "releasedAt": "2026-12-16",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "优化功能页直接展示可选分类标签，默认全选，可取消" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "磁贴弹窗底层改为完全不透明" },
+            { "title": "磁贴弹窗以原磁贴为中心向外扩散，弹出动画放慢" },
+            { "title": "磁贴弹窗标签栏移到预览图片下方" },
+            { "title": "移除各功能模块弹窗的说明小字" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.006",
+      "releasedAt": "2026-12-15",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "磁贴风格悬浮预览框：标题、预览图、实际操作内容与标签" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "A0.005",
+      "releasedAt": "2026-12-15",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "优化功能磁贴布局与详细信息界面" },
+            { "title": "设置内优化功能布局选项：抽屉风格 / 磁贴风格" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "HWINFO 弹窗改用 Win11 圆角风格" },
+            { "title": "优化功能细节调整与深度项提示布局优化" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "深度项警告提示遮挡最下方分类的折叠按钮" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Alpha-0.004-fix",
+      "releasedAt": "2026-12-15",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "设置可选功能中的硬件信息开启按钮" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "设置里开启硬件信息需经 HWINFO 弹窗确认，拒绝后保持关闭" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Alpha-0.004",
+      "releasedAt": "2026-12-15",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "HWINFO 硬件信息读取许可弹窗" },
+            { "title": "首次启动「感兴趣的内容」标签弹窗" },
+            { "title": "设置内「启用未在标签页点击感兴趣的内容」复选框" },
+            { "title": "硬件信息许可门控，拒绝后不加载模块也不读取任何硬件信息" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "首次启动弹窗标题上移、主按钮居中并改为「让我们开始」" },
+            { "title": "首次启动弹窗去除小字说明并更新主文案" },
+            { "title": "优化功能改为分类平铺展示，支持折叠与 OOBE 中禁用" },
+            { "title": "优化功能按兴趣标签筛选展示分类" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "不允许读取硬件信息时仍可能加载硬件信息模块" },
+            { "title": "首次启动弹窗标题未与内容顶部对齐" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Alpha-0.003",
+      "releasedAt": "2026-12-15",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "优化功能模块，默认启用安全项" },
+            { "title": "设置内的深度进阶开关与风险确认弹窗" },
+            { "title": "首次启动弹窗的 Skip 跳过入口" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "显卡引导与科技资讯改为可选功能，默认关闭" },
+            { "title": "扩展功能更名为可选功能" },
+            { "title": "初始化改为首次启动弹窗，不再是独立界面" },
+            { "title": "版本号移到软件名下方并使用更小字号" },
+            { "title": "科技资讯导航改用信息图标" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "数据与隐私说明仍指向已取消的「初始化」页" },
+            { "title": "关闭可选功能后导航项与资讯悬浮窗仍有残留" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Alpha-0.002",
+      "releasedAt": "2026-12-15",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "数据与隐私说明弹窗" },
+            { "title": "版本历史入口按钮" }
+          ]
+        },
+        {
+          "type": "fixed",
+          "items": [
+            { "title": "浅色主题下切换外观会让界面变成灰白色" },
+            { "title": "用键盘方向键切换主题选项时会未经确认直接应用" },
+            { "title": "科技资讯模块对比度不满足 AA 要求" },
+            { "title": "悬浮窗固定态文字对比度不足" },
+            { "title": "社区贡献来源标注可能不显示" },
+            { "title": "回滚会覆盖用户原有设置" },
+            { "title": "深度项提权时不弹出 UAC 确认" },
+            { "title": "非打包运行时界面显示资源键名" },
+            { "title": "不同来源的相同条目被误判为重复" }
+          ]
+        },
+        {
+          "type": "improved",
+          "items": [
+            { "title": "设置页面布局调整，关于区域集中版本与隐私入口" },
+            { "title": "版本历史精简为只显示变更标题" }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "Alpha-0.001",
+      "releasedAt": "2026-12-14",
+      "isCurrent": false,
+      "sections": [
+        {
+          "type": "added",
+          "items": [
+            { "title": "初始化向导" },
+            { "title": "快照与一键还原" },
+            { "title": "深度项的提权执行" },
+            { "title": "硬件自动识别" },
+            { "title": "显卡引导" },
+            { "title": "官方软件导航" },
+            { "title": "科技资讯与悬浮窗" },
+            { "title": "主题与无障碍对比度校验" }
+          ]
+        }
+      ]
+    }
+  ]
+}

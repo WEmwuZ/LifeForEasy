@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="App.Title" xml:space="preserve">
+    <value>LifeForEasy</value>
+  </data>
+
+  <data name="Welcome.Title" xml:space="preserve">
+    <value>先按你的习惯把系统配好</value>
+  </data>
+  <data name="Welcome.Body" xml:space="preserve">
+    <value>“LifeForEasy” 是一个使用 Vibecoding 编程的 Windows 初始化工具，其主要目的是方便 PC 用户在首次启用时能更好地自定义你的 PC，并且查找社区分享的有关技术内容。</value>
+  </data>
+  <data name="Welcome.Start" xml:space="preserve">
+    <value>让我们开始</value>
+  </data>
+  <data name="Welcome.Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="Welcome.SkipHint" xml:space="preserve">
+    <value>跳过后不会修改任何系统设置</value>
+  </data>
+
+  <data name="Nav.Setup" xml:space="preserve">
+    <value>初始化</value>
+  </data>
+  <data name="Nav.Hardware" xml:space="preserve">
+    <value>硬件信息</value>
+  </data>
+  <data name="Nav.GpuGuides" xml:space="preserve">
+    <value>显卡引导</value>
+  </data>
+  <data name="Nav.News" xml:space="preserve">
+    <value>科技资讯</value>
+  </data>
+  <data name="Nav.Catalog" xml:space="preserve">
+    <value>软件导航</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+
+  <data name="Step.Appearance.Title" xml:space="preserve">
+    <value>外观与交互</value>
+  </data>
+  <data name="Step.Appearance.Desc" xml:space="preserve">
+    <value>资源管理器的显示方式、文件扩展名等日常高频项。</value>
+  </data>
+  <data name="Step.Performance.Title" xml:space="preserve">
+    <value>性能与电源</value>
+  </data>
+  <data name="Step.Performance.Desc" xml:space="preserve">
+    <value>电源计划与视觉效果取舍。</value>
+  </data>
+  <data name="Step.Privacy.Title" xml:space="preserve">
+    <value>隐私与通知</value>
+  </data>
+  <data name="Step.Privacy.Desc" xml:space="preserve">
+    <value>遥测、通知与建议内容的开关。</value>
+  </data>
+  <data name="Step.Storage.Title" xml:space="preserve">
+    <value>存储与维护</value>
+  </data>
+  <data name="Step.Storage.Desc" xml:space="preserve">
+    <value>临时文件、存储感知与索引设置。</value>
+  </data>
+  <data name="Step.DeepSystem.Title" xml:space="preserve">
+    <value>深度系统项</value>
+  </data>
+  <data name="Step.DeepSystem.Desc" xml:space="preserve">
+    <value>需要管理员权限的系统级变更，默认全部不勾选，请逐项确认后再启用。</value>
+  </data>
+
+<data name="Tweak.ShowFileExtensions.Summary" xml:space="preserve">
+    <value>避免误改文件类型，也更容易识别可疑文件。</value>
+  </data>
+<data name="Tweak.ShowHiddenFiles.Summary" xml:space="preserve">
+    <value>让隐藏的系统文件与配置文件可见。</value>
+  </data>
+<data name="Tweak.OpenToThisPc.Summary" xml:space="preserve">
+    <value>直接进入磁盘视图，而不是"快速访问"。</value>
+  </data>
+
+  <data name="Tweak.ShowFileExtensions.Name" xml:space="preserve">
+    <value>显示文件扩展名</value>
+  </data>
+  <data name="Tweak.ShowHiddenFiles.Name" xml:space="preserve">
+    <value>显示隐藏文件</value>
+  </data>
+  <data name="Tweak.OpenToThisPc.Name" xml:space="preserve">
+    <value>打开资源管理器时显示“此电脑”</value>
+  </data>
+  <data name="Tweak.ShowFullPathInTitle.Name" xml:space="preserve">
+    <value>标题栏显示完整路径</value>
+  </data>
+  <data name="Tweak.ShowFullPathInTitle.Summary" xml:space="preserve">
+    <value>窗口标题显示完整路径，而不是仅显示文件夹名。</value>
+  </data>
+  <data name="Tweak.DisableTaskbarAnimations.Name" xml:space="preserve">
+    <value>关闭任务栏动画</value>
+  </data>
+  <data name="Tweak.DisableTaskbarAnimations.Summary" xml:space="preserve">
+    <value>减少动画开销，切换窗口更干脆。</value>
+  </data>
+  <data name="Tweak.EnableThumbnails.Name" xml:space="preserve">
+    <value>显示缩略图预览</value>
+  </data>
+  <data name="Tweak.EnableThumbnails.Summary" xml:space="preserve">
+    <value>文件夹中显示图片和视频的缩略图，而不是统一图标。</value>
+  </data>
+  <data name="Tweak.FasterMenuDelay.Name" xml:space="preserve">
+    <value>加快菜单弹出</value>
+  </data>
+  <data name="Tweak.FasterMenuDelay.Summary" xml:space="preserve">
+    <value>把菜单展开延迟从默认值调低到 100 毫秒，操作更跟手。</value>
+  </data>
+  <data name="Tweak.DisableSuggestedContent.Name" xml:space="preserve">
+    <value>关闭“建议内容”</value>
+  </data>
+  <data name="Tweak.DisableSuggestedContent.Summary" xml:space="preserve">
+    <value>不再在设置与开始菜单中推送推荐应用。</value>
+  </data>
+  <data name="Tweak.DisableSoftLanding.Name" xml:space="preserve">
+    <value>关闭“提示与技巧”</value>
+  </data>
+  <data name="Tweak.DisableSoftLanding.Summary" xml:space="preserve">
+    <value>不再弹出首次使用引导与技巧提示。</value>
+  </data>
+  <data name="Tweak.DisableSyncProviderNotification.Name" xml:space="preserve">
+    <value>关闭同步提供程序通知</value>
+  </data>
+  <data name="Tweak.DisableSyncProviderNotification.Summary" xml:space="preserve">
+    <value>资源管理器中不再提示“你的手机”等同步服务。</value>
+  </data>
+  <data name="Tweak.ConfirmBeforeDelete.Name" xml:space="preserve">
+    <value>删除文件前确认</value>
+  </data>
+  <data name="Tweak.ConfirmBeforeDelete.Summary" xml:space="preserve">
+    <value>删除到回收站前弹出确认对话框，降低误删风险。</value>
+  </data>
+  <data name="Tweak.ShowStatusBar.Name" xml:space="preserve">
+    <value>显示状态栏</value>
+  </data>
+  <data name="Tweak.ShowStatusBar.Summary" xml:space="preserve">
+    <value>资源管理器底部显示选中项目数量与大小。</value>
+  </data>  <data name="Tweak.LimitDiagnosticData.Name" xml:space="preserve">
+    <value>诊断数据限制为“仅必需”</value>
+  </data>
+  <data name="Tweak.LimitDiagnosticData.Summary" xml:space="preserve">
+    <value>按微软官方策略把诊断数据级别调到最低可用档。不关闭任何安全组件。</value>
+  </data>
+  <data name="Tweak.DisableWebSearchInStart.Name" xml:space="preserve">
+    <value>关闭开始菜单的联网搜索</value>
+  </data>
+  <data name="Tweak.DisableWebSearchInStart.Summary" xml:space="preserve">
+    <value>搜索框只搜本机内容，不再请求网络结果。</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Common.Apply" xml:space="preserve">
+    <value>应用更改</value>
+  </data>
+  <data name="Common.Refresh" xml:space="preserve">
+    <value>重新检测</value>
+  </data>
+  <data name="Common.NoneSelected" xml:space="preserve">
+    <value>尚未勾选任何项目</value>
+  </data>
+  <data name="Common.SelectedCount" xml:space="preserve">
+    <value>已勾选 {0} 项</value>
+  </data>
+
+  <data name="Hardware.Title" xml:space="preserve">
+    <value>硬件信息</value>
+  </data>
+  <data name="Hardware.Detecting" xml:space="preserve">
+    <value>正在检测硬件…</value>
+  </data>
+  <data name="Hardware.Cpu" xml:space="preserve">
+    <value>处理器</value>
+  </data>
+  <data name="Hardware.Memory" xml:space="preserve">
+    <value>内存</value>
+  </data>
+  <data name="Hardware.Os" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="Hardware.Gpu" xml:space="preserve">
+    <value>显卡</value>
+  </data>
+  <data name="Hardware.NoGpu" xml:space="preserve">
+    <value>未检测到显卡信息</value>
+  </data>
+  <data name="Hardware.PrivacyNote" xml:space="preserve">
+    <value>以上信息仅在本机读取，不会上传。</value>
+  </data>
+
+  <data name="Result.Title" xml:space="preserve">
+    <value>执行结果</value>
+  </data>
+  <data name="Result.Success" xml:space="preserve">
+    <value>全部完成</value>
+  </data>
+  <data name="Result.Partial" xml:space="preserve">
+    <value>部分项目失败</value>
+  </data>
+  <data name="Result.Rollback" xml:space="preserve">
+    <value>全部还原</value>
+  </data>
+</root>
