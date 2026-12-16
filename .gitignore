@@ -44,3 +44,7 @@ Desktop.ini
 .DS_Store
 *.tmp
 *.bak
+
+# 本地 Agent 规则与项目文档（仅保留在本机，不纳入远端）
+AGENTS.md
+docs/
