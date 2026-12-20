@@ -19,34 +19,54 @@
         <StackPanel Spacing="16" Padding="0,0,12,0">
 
             <TextBlock Text="本机数据" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <TextBlock Text="所有配置变更都会先记录原始值并存到本机快照库，可在「优化功能」页一键还原。快照只保存在这台电脑上，不会上传到任何服务器。"
+            <TextBlock Text="执行优化前会先读取并记录配置项的原始值，保存到本机 SQLite 快照库，供你在「优化功能」页还原。偏好设置与快照只在本机处理，不会上传到我们的服务器。"
                        Style="{StaticResource BodyTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        TextWrapping="Wrap" />
 
-            <TextBlock Text="硬件信息" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <TextBlock Text="处理器、内存、系统版本与显示适配器信息仅在启动时于本机读取，用于匹配显卡引导内容。这些信息不会被收集、存储或上传。显卡引导为可选功能，默认关闭。"
+            <TextBlock Text="硬件与系统信息" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <TextBlock Text="仅在你允许读取硬件信息后，打开「硬件信息」页、使用「显卡引导」或主动申请管理员只读采集时，才于本机读取处理器、内存、主板、存储、显示适配器与显示器、系统版本及安全/虚拟化状态等（以页面实际显示为准）。这些信息仅用于本机展示与显卡/驱动建议，只驻留在进程内存中，不写入数据库、不上传。你可以随时在设置中关闭硬件信息许可。"
                        Style="{StaticResource BodyTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        TextWrapping="Wrap" />
 
             <TextBlock Text="科技资讯" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <TextBlock Text="该功能为可选功能，默认关闭。资讯内容来自公开的 RSS 源，读取时只会发起普通的 HTTPS 请求，不携带任何身份信息。应用只展示标题、来源与时间，不做全文转载，点击后跳转至原站阅读。"
+            <TextBlock Text="可选功能；首次引导可勾选，跳过初始化时默认启用。只有启用「科技资讯」模块时才会发起 HTTPS 请求，读取 IT之家（https://www.ithome.com/rss/）与快科技（https://rss.mydrivers.com/rss.aspx?Tid=1）的公开 RSS。启用后立即刷新，之后约每 15 分钟一次；单个来源连续失败时约 60 分钟退避。请求使用 User-Agent「Mozilla/5.0 (Windows NT 10.0; Win64; x64) LifeForEasy/1.0」，不附加账号、设备标识或广告标识；源站会收到你的 IP、时间与常规请求头。应用只展示标题、来源与时间，点击后跳转原文，不转载全文。关闭模块会停止后续刷新并清空内存缓存；退出应用后同样清空。"
                        Style="{StaticResource BodyTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        TextWrapping="Wrap" />
 
             <TextBlock Text="软件导航" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <TextBlock Text="该功能默认关闭。启用后仅提供官方下载入口的跳转链接与可复制的命令行文本，本应用不下载、不安装、不分发任何第三方软件，也不采集你的安装记录。"
+            <TextBlock Text="可选功能；跳过初始化时默认启用。启用后只提供 Microsoft Store 或软件厂商官网的跳转链接与可复制的命令文本，本应用不下载、不安装、不分发第三方软件，也不采集安装记录。点击后由浏览器或商店打开，外部网站按其自身隐私政策处理。"
                        Style="{StaticResource BodyTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        TextWrapping="Wrap" />
 
-            <TextBlock Text="本地存储位置" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <TextBlock Text="快照数据库与偏好设置保存在当前用户的应用数据目录下，卸载应用时会一并清除。"
+            <TextBlock Text="本地存储与清除" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <TextBlock Text="偏好保存在当前用户应用数据 LocalSettings；快照库优先位于 %LOCALAPPDATA%\LifeForEasy，不可写时回退 %APPDATA%\LifeForEasy 或应用包 LocalFolder；崩溃日志位于 %TEMP%\LifeForEasy-crash.log。卸载应用通常会清除应用设置，但上述独立快照目录与临时日志可能残留，退出应用后可手动删除。删除快照库前请先在应用内还原需要保留的优化项。"
                        Style="{StaticResource BodyTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        TextWrapping="Wrap" />
+
+            <TextBlock Text="隐私政策与联系" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <TextBlock Text="完整说明（含第三方组件与许可声明、本地数据清理、用户权利）见公网隐私政策；隐私问题可发送邮件联系我们。"
+                       Style="{StaticResource BodyTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap" />
+            <HyperlinkButton x:Name="PrivacyPolicyLink"
+                             Content="查看完整隐私政策（GitHub Pages）"
+                             Padding="0"
+                             HorizontalAlignment="Left" />
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="联系邮箱："
+                           Style="{StaticResource BodyTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           VerticalAlignment="Center" />
+                <HyperlinkButton x:Name="ContactEmailLink"
+                                 Content="lfe_main_01@outlook.com"
+                                 Padding="0"
+                                 VerticalAlignment="Center" />
+            </StackPanel>
 
         </StackPanel>
     </ScrollViewer>

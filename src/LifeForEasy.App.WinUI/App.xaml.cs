@@ -14,10 +14,9 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        // 新闻刷新定时器随应用启动，避免用户首次进资讯页要等。
-        Services.AppServices.Current.News.Start();
-
         // 加载并应用主题偏好。
+        // 资讯刷新由 MainWindow.ApplyModuleVisibility 按“科技资讯”模块开关启动/停止，
+        // 关闭模块时不会发起 RSS 定时请求。
         Services.AppServices.Current.Theme.Initialize(Services.AppServices.Current.Preferences);
 
         var mainWindow = new MainWindow();
@@ -32,5 +31,5 @@ public partial class App : Application
     public void RefreshModuleVisibility() => MainWindow?.ApplyModuleVisibility();
 
     /// <summary>当前打开的悬浮窗，供主题切换时同步。</summary>
-    public Views.NewsFloatingWindow? FloatingWindow => MainWindow?.FloatingNewsWindow;
+    public Views.NewsGlassFloatingWindow? FloatingWindow => MainWindow?.FloatingNewsWindow;
 }

@@ -11,16 +11,45 @@
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <StackPanel Grid.Column="0" Spacing="4">
                 <TextBlock Text="优化功能" Style="{StaticResource TitleTextBlockStyle}" />
-                <TextBlock Text="按分类平铺展示系统项。所有变更都会先存快照，可随时全部还原。"
+                <TextBlock Text="按分类平铺展示系统项。点开磁贴确认后立即执行；右键可收藏或隐藏。"
                            Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource LfeTextTertiaryBrush}"
                            TextWrapping="Wrap" />
             </StackPanel>
-            <TextBlock Grid.Column="1"
-                       Text="{x:Bind ViewModel.TotalSelectedText, Mode=OneWay}"
-                       Style="{StaticResource CaptionTextBlockStyle}"
-                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                       VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{x:Bind ViewModel.TotalVisibleText, Mode=OneWay}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                           VerticalAlignment="Center" />
+                <!-- 优化风格功能默认隐藏，仅开发者模式开启“显示优化风格功能”后显示（含下拉选择与按风格执行）。 -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center"
+                            Visibility="{x:Bind ViewModel.StyleFeaturesVisibility, Mode=OneWay}">
+                    <!-- 优化风格：右上角下拉菜单 Button（选择即切换，不执行）。 -->
+                    <DropDownButton x:Name="OptimizeStyleButton"
+                                    Content="{x:Bind ViewModel.SelectedStyleText, Mode=OneWay}"
+                                    AutomationProperties.Name="优化风格选择"
+                                    ToolTipService.ToolTip="选择优化风格">
+                        <DropDownButton.Flyout>
+                            <MenuFlyout Placement="BottomEdgeAlignedRight" Opening="OnOptimizeStyleMenuOpening">
+                                <RadioMenuFlyoutItem Text="简单优化" GroupName="OptimizeStyle" Tag="Simple" Click="OnOptimizeStyleClick" />
+                                <RadioMenuFlyoutItem Text="性能优化" GroupName="OptimizeStyle" Tag="Performance" Click="OnOptimizeStyleClick" />
+                                <RadioMenuFlyoutItem Text="功耗优化" GroupName="OptimizeStyle" Tag="Power" Click="OnOptimizeStyleClick" />
+                                <RadioMenuFlyoutItem Text="静音优化" GroupName="OptimizeStyle" Tag="Quiet" Click="OnOptimizeStyleClick" />
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                    <!-- 按风格执行：先弹出确认窗口，仅「允许」时才执行对应风格。 -->
+                    <Button x:Name="ExecuteByStyleButton"
+                            Content="按风格执行"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="OnExecuteByStyleClick" />
+                </StackPanel>
+            </StackPanel>
         </Grid>
 
         <!-- 可选分类标签：直接展示，默认全选，可单击取消/重新选中 -->
@@ -50,6 +79,7 @@
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,16,0,12">
             <StackPanel Spacing="12">
 
+                <!-- 进阶开关说明条：属于设置开关的说明，不随深度项提示移除。 -->
                 <InfoBar IsOpen="True"
                          IsClosable="False"
                          Severity="Informational"
@@ -76,52 +106,77 @@
                                     VerticalAlignment="Stretch"
                                     HorizontalContentAlignment="Stretch"
                                     VerticalContentAlignment="Stretch"
-                                    CornerRadius="8"
-                                    Tag="{x:Bind}"
-                                    Click="OnTileClick"
-                                    PointerEntered="OnTilePointerEntered"
-                                    PointerExited="OnTilePointerExited">
+                                     CornerRadius="8"
+                                     Tag="{x:Bind}"
+                                     Click="OnTileClick"
+                                     ContextRequested="OnTileContextRequested"
+                                     PointerEntered="OnTilePointerEntered"
+                                     PointerExited="OnTilePointerExited">
+                                <!--
+                                    原生声明式上下文菜单：右键/菜单键由框架直接以 Standard 展开态打开，
+                                    菜单项在 Opening 时按此磁贴的最新状态重建（立即执行 / 还原 /
+                                    收藏或取消收藏 / 隐藏），全部为直属 MenuFlyoutItem，无子菜单。
+                                -->
+                                <Button.ContextFlyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedLeft"
+                                                ShowMode="Standard"
+                                                Opening="OnTileContextMenuOpening" />
+                                </Button.ContextFlyout>
                                 <Border CornerRadius="8"
                                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                                         BorderThickness="1">
-                                    <Grid Padding="16,14" RowDefinitions="Auto,Auto" RowSpacing="8">
-                                        <!-- 默认内容：名称 + 归类小标签（一个小标签对应一个大标签） -->
-                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <!--
+                                        三行都是 Auto：磁贴高度随内容增长，不设固定高度、MaxHeight、
+                                        MaxLines 或省略号，文本一律自然换行，任何长度都不会被切掉。
+                                    -->
+                                    <Grid Padding="16,14" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" MinWidth="0">
+                                        <!-- 第 1 行：收藏星标 + 名称。名称独占剩余宽度并允许换行。 -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="4" MinWidth="0">
                                             <TextBlock Grid.Column="0"
+                                                       Text="★"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                                       VerticalAlignment="Top"
+                                                       Visibility="{x:Bind IsFavorite, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Grid.Column="1"
                                                        Text="{x:Bind Name}"
                                                        Style="{StaticResource BodyStrongTextBlockStyle}"
-                                                       TextWrapping="Wrap" />
-                                            <StackPanel Grid.Column="1"
-                                                        Orientation="Horizontal"
-                                                        Spacing="4"
-                                                        VerticalAlignment="Top">
-                                                <!-- 归类小标签：外观 / 性能 / 隐私 / 存储 / 系统 -->
-                                                <Border Padding="6,1"
-                                                        CornerRadius="3"
-                                                        Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
-                                                    <TextBlock Text="{x:Bind CategoryTagText}"
-                                                               Style="{StaticResource CaptionTextBlockStyle}"
-                                                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
-                                                </Border>
-                                                <!-- 深度项保留警示小标签 -->
-                                                <Border Padding="6,1"
-                                                        CornerRadius="3"
-                                                        Background="{ThemeResource LfeDangerBadgeBackgroundBrush}"
-                                                        Visibility="{x:Bind IsDeep, Converter={StaticResource BoolToVisibility}}">
-                                                    <TextBlock Text="深度"
-                                                               Style="{StaticResource CaptionTextBlockStyle}"
-                                                               Foreground="{ThemeResource LfeDangerBadgeForegroundBrush}" />
-                                                </Border>
-                                            </StackPanel>
+                                                       TextWrapping="Wrap"
+                                                       TextTrimming="None"
+                                                       IsTextSelectionEnabled="False" />
                                         </Grid>
 
-                                        <TextBlock Grid.Row="1"
+                                        <!-- 第 2 行：归类小标签与深度标签。标签按内容宽度排布，不挤压标题。 -->
+                                        <StackPanel Grid.Row="1"
+                                                    Orientation="Horizontal"
+                                                    Spacing="4"
+                                                    MinWidth="0"
+                                                    HorizontalAlignment="Left">
+                                            <Border Padding="6,1"
+                                                    CornerRadius="3"
+                                                    Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                <TextBlock Text="{x:Bind CategoryTagText}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                            </Border>
+                                            <Border Padding="6,1"
+                                                    CornerRadius="3"
+                                                    Background="{ThemeResource LfeDangerBadgeBackgroundBrush}"
+                                                    Visibility="{x:Bind IsDeep, Converter={StaticResource BoolToVisibility}}">
+                                                <TextBlock Text="深度"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeDangerBadgeForegroundBrush}" />
+                                            </Border>
+                                        </StackPanel>
+
+                                        <!-- 第 3 行：说明。取消行数上限与省略号，长文本完整换行显示。 -->
+                                        <TextBlock Grid.Row="2"
                                                    Text="{x:Bind Summary}"
                                                    Style="{StaticResource CaptionTextBlockStyle}"
                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                    TextWrapping="Wrap"
-                                                   MaxLines="3" />
+                                                   TextTrimming="None" />
                                     </Grid>
                                 </Border>
                             </Button>
@@ -129,34 +184,20 @@
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
 
-                <!-- 深度项提权提示：放在滚动内容末尾，不再悬浮遮挡折叠按钮 -->
-                <InfoBar IsOpen="{x:Bind ViewModel.NeedsElevation, Mode=OneWay}"
-                         IsClosable="False"
-                         Severity="Warning"
-                         Title="深度项"
-                         Message="{x:Bind ViewModel.ElevationHintText, Mode=OneWay}" />
-
             </StackPanel>
         </ScrollViewer>
 
-        <!-- 底部操作 -->
-        <Grid Grid.Row="3" Margin="0,4,0,0" ColumnDefinitions="Auto,*,Auto">
-            <TextBlock Grid.Column="0"
+        <!-- 底部状态栏：不再提供全局应用 / 还原按钮，操作在磁贴内确认后直接执行 -->
+        <Grid Grid.Row="3" Margin="0,4,0,0" ColumnDefinitions="*">
+            <TextBlock x:Name="DebugStatusText"
+                       Grid.Column="0"
                        Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
                        VerticalAlignment="Center"
-                       TextTrimming="CharacterEllipsis"
+                       TextWrapping="Wrap"
+                       TextTrimming="None"
                        Style="{StaticResource CaptionTextBlockStyle}"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
-                <Button Content="{StaticResource CommonRollbackText}"
-                        Click="OnRollbackClick"
-                        IsEnabled="{x:Bind ViewModel.CanRollback, Mode=OneWay}" />
-                <Button Content="{StaticResource CommonApplyText}"
-                        Click="OnApplyClick"
-                        Style="{StaticResource AccentButtonStyle}"
-                        IsEnabled="{x:Bind ViewModel.CanApply, Mode=OneWay}" />
-            </StackPanel>
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Visibility="Collapsed" />
         </Grid>
 
         <ProgressBar Grid.Row="3"

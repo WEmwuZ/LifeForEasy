@@ -1,0 +1,45 @@
+<Project>
+  <!--
+    兜底部署校正：确保输出根目录的 System.Management.dll 是真实实现，且 deps.json 声明的路径实际存在。
+    System.Management 9.0.0 的 NuGet 包中 lib/net9.0 仅为 74KB 占位程序集，
+    真实实现（约 313KB）位于 runtimes/win/lib/net9.0。
+    带 RuntimeIdentifier 的项目（WinUI 主程序、提权助手）由 SDK 直接展开根目录；
+    未指定 RID 的项目（类库、测试运行器等）SDK 会把占位 DLL 放在根目录，
+    真实 DLL 放在 runtimes/win/lib/net9.0 子目录。本目标在复制完成后：
+      1) 用 NuGet 包里的真实实现覆盖根目录的占位文件；
+      2) 若 runtimes/win/lib/net9.0 子目录缺失则补齐真实实现，使 deps.json 中
+         runtimes/win/lib/net9.0/System.Management.dll 的声明路径实际存在；
+      3) SkipUnchangedFiles 保证根目录已是真实实现时不会重复写入，增量构建稳定。
+  -->
+  <Target Name="LfeNormalizeSystemManagementRuntimeAsset"
+          AfterTargets="CopyFilesToOutputDirectory"
+          Condition="'$(OS)' == 'Windows_NT' and '$(OutDir)' != ''">
+    <PropertyGroup>
+      <_LfeRealSystemManagementPackage>$(NuGetPackageRoot)system.management\9.0.0\runtimes\win\lib\net9.0\System.Management.dll</_LfeRealSystemManagementPackage>
+      <_LfeRealSystemManagementOut>$(OutDir)runtimes\win\lib\net9.0\System.Management.dll</_LfeRealSystemManagementOut>
+      <_LfeRootSystemManagement>$(OutDir)System.Management.dll</_LfeRootSystemManagement>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <!-- 优先使用 NuGet 全局包里的真实实现（不受输出目录是否被清理影响）。 -->
+      <_LfeRealSystemManagementSource Include="$(_LfeRealSystemManagementPackage)"
+                                       Condition="Exists('$(_LfeRealSystemManagementPackage)')" />
+      <!-- 未找到全局包根时退回到输出子目录中的真实实现。 -->
+      <_LfeRealSystemManagementSource Include="$(_LfeRealSystemManagementOut)"
+                                       Condition="'@(_LfeRealSystemManagementSource)' == '' and Exists('$(_LfeRealSystemManagementOut)')" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_LfeRealSystemManagementSource)"
+          DestinationFiles="$(_LfeRootSystemManagement)"
+          Condition="'@(_LfeRealSystemManagementSource)' != ''"
+          OverwriteReadOnlyFiles="true"
+          SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="@(_LfeRealSystemManagementSource)"
+          DestinationFiles="$(_LfeRealSystemManagementOut)"
+          Condition="'@(_LfeRealSystemManagementSource)' != ''"
+          OverwriteReadOnlyFiles="true"
+          SkipUnchangedFiles="true" />
+    <!-- 确保 NuGet 还原前的空 runtimes 目录不会造成误导；Copy 会自动创建目标目录。 -->
+  </Target>
+</Project>

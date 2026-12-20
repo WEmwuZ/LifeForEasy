@@ -26,7 +26,7 @@
 
         <TextBlock Grid.Row="1"
                    Margin="0,12,0,12"
-                   Text="只显示标题、来源与时间，点击可查看摘要并跳转原文。内容来自公开 RSS，不做全文转载。"
+                   Text="只显示标题、来源与时间，点击直接打开原文。内容来自公开 RSS，不做全文转载。"
                    Style="{StaticResource CaptionTextBlockStyle}"
                    Foreground="{ThemeResource LfeTextTertiaryBrush}"
                    TextWrapping="Wrap" />
@@ -48,6 +48,7 @@
                                         Background="Transparent"
                                         BorderThickness="0"
                                         Padding="0"
+                                        IsEnabled="{x:Bind IsClickable}"
                                         Click="OnItemClick"
                                         Tag="{x:Bind}">
                                     <StackPanel Spacing="4">
@@ -80,11 +81,13 @@
             </StackPanel>
         </ScrollViewer>
 
-        <TextBlock Grid.Row="3"
+        <TextBlock x:Name="DebugStatusText"
+                   Grid.Row="3"
                    Margin="0,12,0,0"
                    Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
                    Style="{StaticResource CaptionTextBlockStyle}"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   TextTrimming="CharacterEllipsis" />
+                   TextTrimming="CharacterEllipsis"
+                   Visibility="Collapsed" />
     </Grid>
 </Page>

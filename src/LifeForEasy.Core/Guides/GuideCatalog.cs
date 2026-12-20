@@ -41,8 +41,18 @@ public sealed class GuideCatalog
     public IReadOnlyList<GuideEntry> ForSnapshot(HardwareSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
+        return ForVendors(snapshot.DetectedVendors);
+    }
+
+    /// <summary>
+    /// 按厂商列表返回应展示的内容，顺序与传入的厂商顺序一致。
+    /// 诊断结果可用 <see cref="GpuGuideDiagnosis.RelevantVendors"/> 作为来源（含注册表兜底命中的厂商）。
+    /// </summary>
+    public IReadOnlyList<GuideEntry> ForVendors(IReadOnlyList<GpuVendor> vendors)
+    {
+        ArgumentNullException.ThrowIfNull(vendors);
         var result = new List<GuideEntry>();
-        foreach (var vendor in snapshot.DetectedVendors)
+        foreach (var vendor in vendors)
         {
             result.AddRange(ForVendor(vendor));
         }

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="LifeForEasy.App.WinUI.Views.DeveloperModeSection"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        可供 SettingsPage 直接嵌入的开发者模式区域。
+        非开发者模式：DeveloperArea 折叠，不出现任何开发者/社区教程文字或入口；
+        隐藏入口已迁至 SettingsPage「关于」区域的 LifeForEasy 文本按钮。
+        开发者模式：展示状态、退出按钮、模块开关、仅当模块启用时可见的“打开社区教程”入口、
+        默认关闭的界面/功能调试开关（旧列表模式、完整更新公告、操作调试信息、优化风格功能），
+        以及当前版本、运行目录、崩溃日志位置、当前进程是否管理员等真实开发者信息。
+    -->
+    <Grid>
+        <StackPanel x:Name="DeveloperArea" Spacing="8" Visibility="Collapsed">
+            <TextBlock Text="开发者模式" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+            <Border Padding="20"
+                    CornerRadius="8"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="开发者模式状态" Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock x:Name="DeveloperStateText"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                x:Name="ExitButton"
+                                Content="退出开发者模式"
+                                VerticalAlignment="Center"
+                                Click="OnExitDeveloperModeClick" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="社区教程"
+                                       Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock x:Name="ModuleStateText"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      x:Name="ModuleToggle"
+                                      OnContent="已启用"
+                                      OffContent="已关闭"
+                                      Toggled="OnModuleToggled" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <!-- 开发者调试：显卡模拟读取下拉（本机 / Nvidia / Intel / AMD）。只影响显卡引导模块展示。 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="显卡模拟读取（调试）"
+                                       Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="仅影响显卡引导模块的识别与建议展示，不读取真实硬件、不改系统设置。"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1"
+                                  x:Name="GpuSimulationCombo"
+                                  AutomationProperties.Name="显卡模拟读取"
+                                  MinWidth="120"
+                                  VerticalAlignment="Center"
+                                  SelectionChanged="OnGpuSimulationSelectionChanged">
+                            <ComboBoxItem Content="本机" Tag="Local" />
+                            <ComboBoxItem Content="Nvidia" Tag="Nvidia" />
+                            <ComboBoxItem Content="Intel" Tag="Intel" />
+                            <ComboBoxItem Content="AMD" Tag="Amd" />
+                        </ComboBox>
+                    </Grid>
+
+                    <Button x:Name="OpenTutorialButton"
+                            Content="打开社区教程"
+                            Style="{StaticResource AccentButtonStyle}"
+                            HorizontalAlignment="Left"
+                            Visibility="Collapsed"
+                            Click="OnOpenCommunityTutorialClick" />
+
+                    <InfoBar x:Name="DeveloperNotice"
+                             IsOpen="False"
+                             IsClosable="True"
+                             Severity="Informational" />
+                </StackPanel>
+            </Border>
+
+            <!-- 开发者调试开关：默认全部关闭，只在开发者模式显示；用于显式恢复旧布局或显示默认隐藏的调试信息/功能。 -->
+            <TextBlock Text="开发者调试选项" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+            <Border Padding="20"
+                    CornerRadius="8"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="软件导航 · 旧列表模式（调试）"
+                                       Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="默认关闭，软件导航使用磁贴样式；开启后恢复旧列表布局。"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      x:Name="CatalogLegacyListToggle"
+                                      OnContent="已开启"
+                                      OffContent="已关闭"
+                                      AutomationProperties.Name="软件导航旧列表模式"
+                                      Toggled="OnCatalogLegacyListToggled" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="显示完整更新公告（调试）"
+                                       Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="默认关闭，更新历史只展示最近 5 个版本；开启后重新打开更新历史可查看全部版本。"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      x:Name="FullChangelogToggle"
+                                      OnContent="已开启"
+                                      OffContent="已关闭"
+                                      AutomationProperties.Name="显示完整更新公告"
+                                      Toggled="OnFullChangelogToggled" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="显示操作调试信息（调试）"
+                                       Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="默认关闭，隐藏各主界面底部的操作状态/调试文本；开启后在页面底部显示。"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      x:Name="ShowDebugStatusToggle"
+                                      OnContent="已开启"
+                                      OffContent="已关闭"
+                                      AutomationProperties.Name="显示操作调试信息"
+                                      Toggled="OnShowDebugStatusToggled" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="显示优化风格功能（调试）"
+                                       Style="{StaticResource BodyTextBlockStyle}" />
+                            <TextBlock Text="默认关闭，隐藏优化功能右上角的优化风格选择与按风格执行按钮；开启后显示。"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      x:Name="ShowOptimizeStyleToggle"
+                                      OnContent="已开启"
+                                      OffContent="已关闭"
+                                      AutomationProperties.Name="显示优化风格功能"
+                                      Toggled="OnShowOptimizeStyleToggled" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 开发者信息：与用户模式明显不同，仅开发者模式可见；只展示当前进程的真实值。 -->
+            <TextBlock Text="开发者信息" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+            <Border Padding="20"
+                    CornerRadius="8"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <TextBlock Grid.Column="0"
+                                   Text="当前版本"
+                                   Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock Grid.Column="1"
+                                   x:Name="InfoVersionText"
+                                   Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <TextBlock Grid.Column="0"
+                                   Text="当前进程权限"
+                                   Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock Grid.Column="1"
+                                   x:Name="InfoElevationText"
+                                   Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <TextBlock Grid.Column="0"
+                                   Text="运行目录"
+                                   Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock Grid.Column="1"
+                                   x:Name="InfoBaseDirectoryText"
+                                   Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="120,*" ColumnSpacing="12">
+                        <TextBlock Grid.Column="0"
+                                   Text="崩溃日志位置"
+                                   Style="{StaticResource BodyTextBlockStyle}" />
+                        <TextBlock Grid.Column="1"
+                                   x:Name="InfoCrashLogText"
+                                   Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True" />
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="OpenBaseDirectoryButton"
+                                Content="打开运行目录"
+                                Click="OnOpenBaseDirectoryClick" />
+                        <Button x:Name="OpenLogLocationButton"
+                                Content="打开日志位置"
+                                Click="OnOpenLogLocationClick" />
+                    </StackPanel>
+
+                    <TextBlock Text="以上为当前进程的实时值；管理员授权由独立的提权助手完成，不会改变主进程权限。"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                               TextWrapping="Wrap" />
+
+                    <InfoBar x:Name="InfoActionNotice"
+                             IsOpen="False"
+                             IsClosable="True"
+                             Severity="Informational" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -6,17 +6,17 @@
 
     <!--
         首次启动弹窗。
-        1. 「先按你的习惯把系统配好」放在最上方，作为窗口标题；
-        2. 右上角 Skip 完全跳过后续步骤；
+        1. 「首次使用」放在最上方，作为窗口标题；
+        2. 右上角「跳过初始化」完全跳过后续步骤；
         3. 「让我们开始」放在弹窗正中间，不使用 ContentDialog 底部按钮区。
     -->
     <Grid MinWidth="440" RowDefinitions="Auto,Auto,Auto" RowSpacing="16">
 
-        <!-- 标题行：标题上移到内容区最上方，右侧保留 Skip -->
+        <!-- 标题行：标题上移到内容区最上方，右侧保留「跳过初始化」 -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
             <TextBlock x:Name="TitleText"
                        Grid.Column="0"
-                       Text="先按你的习惯把系统配好"
+                       Text="首次使用"
                        Style="{StaticResource SubtitleTextBlockStyle}"
                        VerticalAlignment="Center"
                        TextWrapping="Wrap" />
@@ -24,7 +24,7 @@
             <!-- 右上角跳过：点了就完全跳过初始化，之后不再自动出现 -->
             <Button x:Name="SkipButton"
                     Grid.Column="1"
-                    Content="Skip"
+                    Content="跳过初始化"
                     VerticalAlignment="Top"
                     Padding="10,4"
                     Click="OnSkipClick" />

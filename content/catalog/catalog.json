@@ -1,6 +1,6 @@
 {
   "$schemaVersion": "1.0",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-20",
   "note": "本目录只做导航：商店应用跳 PDP，其余跳官方网站或给出 winget 命令文本。不托管、不分发、不静默安装任何第三方软件。",
   "items": [
     {
@@ -166,6 +166,38 @@
       "wingetId": "Git.Git",
       "licenseNote": "开源免费",
       "description": "版本控制工具，附带 Git Bash。"
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "category": "即时通讯",
+      "publisher": "腾讯",
+      "sourceKind": "MicrosoftStore",
+      "storeProductId": "XPFCKBRNFZQ62G",
+      "officialUrl": "https://weixin.qq.com/",
+      "licenseNote": "免费",
+      "description": "微信 Windows 版，支持聊天、语音视频通话、文件传输与朋友圈。"
+    },
+    {
+      "id": "qq",
+      "name": "QQ",
+      "category": "即时通讯",
+      "publisher": "腾讯",
+      "sourceKind": "OfficialWebsite",
+      "officialUrl": "https://im.qq.com/pcqq/index.shtml",
+      "licenseNote": "免费",
+      "description": "QQ Windows 版，支持好友聊天、群聊、文件传输与音视频通话。"
+    },
+    {
+      "id": "bilibili",
+      "name": "哔哩哔哩",
+      "category": "视频娱乐",
+      "publisher": "哔哩哔哩",
+      "sourceKind": "MicrosoftStore",
+      "storeProductId": "XPDDVC6XTQQKMM",
+      "officialUrl": "https://www.bilibili.com/",
+      "licenseNote": "免费",
+      "description": "哔哩哔哩 Windows 客户端，提供视频、番剧、直播与动态内容。"
     }
   ]
 }

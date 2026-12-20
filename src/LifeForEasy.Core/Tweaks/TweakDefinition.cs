@@ -46,6 +46,17 @@ public sealed class TweakDefinition
     /// </summary>
     public ValueBinding? Binding { get; init; }
 
+    /// <summary>
+    /// 附加的声明式值绑定。用于一个配置项需要同时写入多个注册表值的场景
+    /// （例如完整右键菜单需要写入两个 CLSID 的 InprocServer32 默认值）。
+    /// 仅在设置了 <see cref="Binding"/>（主绑定）时有效；全部绑定作为一个整体检测、应用与回滚。
+    /// </summary>
+    public IReadOnlyList<ValueBinding> AdditionalBindings { get; init; } = [];
+
+    /// <summary>全部声明式绑定：主绑定在前，附加绑定按声明顺序跟随；委托式项为空。</summary>
+    public IReadOnlyList<ValueBinding> AllBindings
+        => Binding is null ? [] : [Binding, .. AdditionalBindings];
+
     /// <summary>检测当前状态（委托式）。</summary>
     public Func<ITweakContext, TweakState>? Detect { get; init; }
 
@@ -63,7 +74,7 @@ public sealed class TweakDefinition
 
     /// <summary>是否可执行。</summary>
     public bool IsActionable
-        => Binding is not null
+        => AllBindings.Count > 0
            || (Detect is not null && Apply is not null && Revert is not null);
 
     /// <summary>是否为声明式配置项。</summary>

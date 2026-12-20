@@ -119,10 +119,23 @@ public sealed class NewsAggregator
 
         if (attempted > 0 && failures.Count < attempted)
         {
-            LastUpdatedAt = now;
+            lock (_gate)
+            {
+                LastUpdatedAt = now;
+            }
         }
 
         return new NewsRefreshReport(added, Items.Count, failures, LastUpdatedAt);
+    }
+
+    /// <summary>清空已缓存的资讯条目与最近更新时间（模块停用或退出时使用）。</summary>
+    public void Clear()
+    {
+        lock (_gate)
+        {
+            _items.Clear();
+            LastUpdatedAt = null;
+        }
     }
 
     /// <summary>把新条目合并进缓存，按 Id 去重，并裁剪到上限。</summary>

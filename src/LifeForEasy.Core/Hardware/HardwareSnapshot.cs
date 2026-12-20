@@ -10,7 +10,13 @@ public sealed record HardwareSnapshot(
     int LogicalProcessorCount,
     long TotalPhysicalMemoryBytes,
     IReadOnlyList<GpuInfo> Gpus,
-    DateTimeOffset CapturedAt)
+    DateTimeOffset CapturedAt,
+    MainboardInfo? Mainboard = null,
+    MemoryInfo? Memory = null,
+    WindowsVersionInfo? WindowsVersion = null,
+    string? BootMode = null,
+    SecurityInfo? Security = null,
+    IReadOnlyList<MonitorInfo>? Monitors = null)
 {
     /// <summary>
     /// 空快照。用户不允许读取硬件信息时，门控探测器返回它，
@@ -23,7 +29,13 @@ public sealed record HardwareSnapshot(
         0,
         0,
         [],
-        default);
+        default,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null);
 
     /// <summary>是否为双显卡机型（核显 + 独显）。</summary>
     public bool HasDualGpu

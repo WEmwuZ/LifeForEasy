@@ -8,6 +8,16 @@
     <AssemblyName>LifeForEasy.Elevated</AssemblyName>
     <!-- 声明 requireAdministrator，写 HKLM 必须以此为前提 -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!--
+      显式指定 RID，让 NuGet 按 win-x64 展开运行时资产：
+      System.Management 9.0.0 的 lib/net9.0 只是约 74KB 的占位/引用程序集，
+      真实实现位于 runtimes/win/lib/net9.0/System.Management.dll（约 313KB）。
+      无 RID 时 SDK 会把占位 DLL 放到输出根目录，真实 DLL 留在 runtimes 子目录；
+      有 RID 时根目录直接得到真实实现，避免管理员助手加载失败。
+      输出仍保持在 net10.0-windows10.0.17763.0 目录（不额外追加 win-x64）。
+    -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

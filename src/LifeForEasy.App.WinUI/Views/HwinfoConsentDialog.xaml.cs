@@ -1,6 +1,4 @@
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
 
 namespace LifeForEasy.App.WinUI.Views;
 
@@ -14,40 +12,6 @@ public sealed partial class HwinfoConsentDialog : ContentDialog
     public HwinfoConsentDialog()
     {
         InitializeComponent();
-        Loaded += OnLoaded;
-    }
-
-    /// <summary>
-    /// Win11 风格圆角。ContentDialog 的默认模板背景容器是直角矩形，
-    /// 加载后从自身视觉树里找到承载背景的 Border，改成 8px 圆角。
-    /// 只从对话框自身向下找，避免改到窗口根容器。
-    /// </summary>
-    private void OnLoaded(object sender, RoutedEventArgs e)
-    {
-        ApplyWin11Corner(this, 0);
-    }
-
-    private static void ApplyWin11Corner(DependencyObject node, int depth)
-    {
-        if (depth > 8)
-        {
-            return;
-        }
-
-        var count = VisualTreeHelper.GetChildrenCount(node);
-        for (var i = 0; i < count; i++)
-        {
-            var child = VisualTreeHelper.GetChild(node, i);
-
-            // ContentDialog 模板里承载圆角的 Border：背景非空、且当前无圆角。
-            if (child is Border border
-                && border.Background is not null
-                && border.CornerRadius == default)
-            {
-                border.CornerRadius = new CornerRadius(8);
-            }
-
-            ApplyWin11Corner(child, depth + 1);
-        }
+        Win11DialogChrome.ApplyOnLoaded(this);
     }
 }

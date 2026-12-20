@@ -1,18 +1,30 @@
 {
   "vendor": "Amd",
   "vendorDisplayName": "AMD",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-17",
   "note": "全部为官方链接，不分发任何安装包。",
   "entries": [
     {
       "id": "amd.driver",
       "title": "驱动下载",
       "section": "驱动获取",
-      "body": "通过 AMD 支持页按产品类型（集显/独显）筛选，或使用 Adrenalin 软件自动检测。核显用户建议按 CPU 型号选择，独显用户按显卡型号选择。",
+      "body": "通过 AMD 支持页按产品类型（集显/独显）筛选，或使用 Adrenalin 软件自动检测。核显用户建议按 CPU 型号选择，独显用户按显卡型号选择。日常使用选 Recommended（WHQL）版，可选版（Optional）用于追新特性。AMD Software: Adrenalin Edition 安装包同时包含显示驱动与控制面板（RadeonSoftware.exe）；Radeon PRO 分支用户请按产品筛选 PRO 版驱动，不要与 Adrenalin 混装。",
       "officialUrl": "https://www.amd.com/zh-cn/support/download/drivers.html",
       "secondaryUrl": "https://www.amd.com/zh-cn/products/software/adrenalin.html",
       "contributor": "预置",
       "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "amd.adrenalin-edition",
+      "title": "AMD Software: Adrenalin Edition（控制面板）",
+      "section": "面板设置",
+      "body": "AMD Software: Adrenalin Edition 是 AMD 官方的显卡控制面板，随驱动一体包安装。主程序位于 %ProgramFiles%\\AMD\\CNext\\CNext\\RadeonSoftware.exe，开始菜单快捷方式名为“AMD Software꞉ Adrenalin Edition”。注意：AMD Install Manager、AMD Software Installer（AMDSoftwareInstaller.exe）、AMD Install Manager（AMDInstallManager.exe）、AMD DVR、AMD Settings、AMD WVR 与芯片组组件都不是控制面板本体；如果只检测到这些组件而没有 RadeonSoftware.exe 或“AMD Software”正式卸载项，说明控制面板未安装或已损坏，请从 AMD 驱动下载页按型号重新安装 Adrenalin 一体包。",
+      "officialUrl": "https://www.amd.com/zh-cn/support/download/drivers.html",
+      "secondaryUrl": "https://www.amd.com/zh-cn/products/software/adrenalin.html",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-17",
       "isCommunity": false,
       "riskLevel": "Safe"
     },

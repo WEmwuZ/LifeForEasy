@@ -6,107 +6,1202 @@
     xmlns:vm="using:LifeForEasy.App.WinUI.ViewModels"
     NavigationCacheMode="Required">
 
-    <Grid Padding="32,24,32,24" RowDefinitions="Auto,Auto,*,Auto">
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-            <TextBlock Grid.Column="0"
-                       Text="{StaticResource HardwareTitleText}"
-                       Style="{StaticResource TitleTextBlockStyle}" />
-            <Button Grid.Column="1"
-                    Content="{StaticResource CommonRefreshText}"
-                    Click="OnRefreshClick" />
+    <!--
+        硬件信息页：默认「仪表盘布局」（StyleKit 仪表盘布局风格），可由页头模块内按钮关闭后回到原经典分组卡片视图。
+        仅新增该页面专属资源（HwDash 前缀），不改 App.xaml / ContrastResources.xaml。
+
+        主题适配：
+          - 浅色主题按 StyleKit 规范：Near Black #111827 标题/主数字、Mist #f9fafb 画布、Card White #ffffff、
+            Indigo #6366f1 唯一强调色、Positive Green #10b981 / Negative Red #ef4444 状态色；
+            小号文字与状态 chip 的文字使用同色系加深色（如 #047857 / #B91C1C），保证 4.5:1 文字对比度。
+          - 深色主题在 ThemeDictionaries 的 Dark 中给出等效暗色（画布 #0b1220、卡片 #1f2937、描边 #374151、
+            主文字 #f9fafb、强调 #818cf8、状态色提亮），不沿用浅色白底。
+          - 高对比度主题（HighContrast）全部改用系统色（SystemColor*），不硬编码颜色。
+          - 颜色一律通过 ThemeResource 引用，主题切换时由 WinUI 自动重新解析。
+    -->
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+
+                <!-- 浅色主题（StyleKit 规范色） -->
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="HwDashCanvasBrush" Color="#FFF9FAFB" />
+                    <SolidColorBrush x:Key="HwDashCardBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashCardBorderBrush" Color="#FFF3F4F6" />
+                    <SolidColorBrush x:Key="HwDashPrimaryTextBrush" Color="#FF111827" />
+                    <SolidColorBrush x:Key="HwDashSecondaryTextBrush" Color="#FF4B5563" />
+                    <SolidColorBrush x:Key="HwDashTertiaryTextBrush" Color="#FF6B7280" />
+                    <SolidColorBrush x:Key="HwDashAccentBrush" Color="#FF6366F1" />
+                    <SolidColorBrush x:Key="HwDashAccentStrongTextBrush" Color="#FF4F46E5" />
+                    <SolidColorBrush x:Key="HwDashTrackBrush" Color="#FFF3F4F6" />
+                    <SolidColorBrush x:Key="HwDashRowHoverBrush" Color="#FFF9FAFB" />
+                    <SolidColorBrush x:Key="HwDashTableHeaderBrush" Color="#FFF9FAFB" />
+                    <SolidColorBrush x:Key="HwDashPositiveBrush" Color="#FF10B981" />
+                    <SolidColorBrush x:Key="HwDashPositiveTextBrush" Color="#FF047857" />
+                    <SolidColorBrush x:Key="HwDashPositiveBackgroundBrush" Color="#FFE6F7F1" />
+                    <SolidColorBrush x:Key="HwDashNegativeBrush" Color="#FFEF4444" />
+                    <SolidColorBrush x:Key="HwDashNegativeTextBrush" Color="#FFB91C1C" />
+                    <SolidColorBrush x:Key="HwDashNegativeBackgroundBrush" Color="#FFFEE2E2" />
+                    <SolidColorBrush x:Key="HwDashNeutralBrush" Color="#FF9CA3AF" />
+                    <SolidColorBrush x:Key="HwDashNeutralTextBrush" Color="#FF4B5563" />
+                    <SolidColorBrush x:Key="HwDashNeutralBackgroundBrush" Color="#FFF3F4F6" />
+                    <SolidColorBrush x:Key="HwDashPrimaryButtonBackgroundBrush" Color="#FF4F46E5" />
+                    <SolidColorBrush x:Key="HwDashPrimaryButtonForegroundBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailBackgroundBrush" Color="#FF111827" />
+                    <SolidColorBrush x:Key="HwDashRailTextBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailSelectedTextBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailMutedTextBrush" Color="#B3FFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailDividerBrush" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailHoverBrush" Color="#0FFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailSelectedBrush" Color="#1AFFFFFF" />
+                </ResourceDictionary>
+
+                <!-- 深色主题：等效暗色适配（对比度优先，强调色/状态色在暗底上提亮） -->
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="HwDashCanvasBrush" Color="#FF0B1220" />
+                    <SolidColorBrush x:Key="HwDashCardBrush" Color="#FF1F2937" />
+                    <SolidColorBrush x:Key="HwDashCardBorderBrush" Color="#FF374151" />
+                    <SolidColorBrush x:Key="HwDashPrimaryTextBrush" Color="#FFF9FAFB" />
+                    <SolidColorBrush x:Key="HwDashSecondaryTextBrush" Color="#FFD1D5DB" />
+                    <SolidColorBrush x:Key="HwDashTertiaryTextBrush" Color="#FF9CA3AF" />
+                    <SolidColorBrush x:Key="HwDashAccentBrush" Color="#FF818CF8" />
+                    <SolidColorBrush x:Key="HwDashAccentStrongTextBrush" Color="#FFA5B4FC" />
+                    <SolidColorBrush x:Key="HwDashTrackBrush" Color="#FF374151" />
+                    <SolidColorBrush x:Key="HwDashRowHoverBrush" Color="#FF273244" />
+                    <SolidColorBrush x:Key="HwDashTableHeaderBrush" Color="#FF273244" />
+                    <SolidColorBrush x:Key="HwDashPositiveBrush" Color="#FF34D399" />
+                    <SolidColorBrush x:Key="HwDashPositiveTextBrush" Color="#FF6EE7B7" />
+                    <SolidColorBrush x:Key="HwDashPositiveBackgroundBrush" Color="#FF123B2E" />
+                    <SolidColorBrush x:Key="HwDashNegativeBrush" Color="#FFF87171" />
+                    <SolidColorBrush x:Key="HwDashNegativeTextBrush" Color="#FFFCA5A5" />
+                    <SolidColorBrush x:Key="HwDashNegativeBackgroundBrush" Color="#FF3F1D20" />
+                    <SolidColorBrush x:Key="HwDashNeutralBrush" Color="#FF9CA3AF" />
+                    <SolidColorBrush x:Key="HwDashNeutralTextBrush" Color="#FFD1D5DB" />
+                    <SolidColorBrush x:Key="HwDashNeutralBackgroundBrush" Color="#FF374151" />
+                    <SolidColorBrush x:Key="HwDashPrimaryButtonBackgroundBrush" Color="#FF818CF8" />
+                    <SolidColorBrush x:Key="HwDashPrimaryButtonForegroundBrush" Color="#FF111827" />
+                    <SolidColorBrush x:Key="HwDashRailBackgroundBrush" Color="#FF0F172A" />
+                    <SolidColorBrush x:Key="HwDashRailTextBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailSelectedTextBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailMutedTextBrush" Color="#B3FFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailDividerBrush" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailHoverBrush" Color="#0FFFFFFF" />
+                    <SolidColorBrush x:Key="HwDashRailSelectedBrush" Color="#1AFFFFFF" />
+                </ResourceDictionary>
+
+                <!-- 高对比度主题：全部改用系统色，不自定义配色 -->
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="HwDashCanvasBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="HwDashCardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="HwDashCardBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HwDashPrimaryTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HwDashSecondaryTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HwDashTertiaryTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HwDashAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HwDashAccentStrongTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HwDashTrackBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashRowHoverBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashTableHeaderBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashPositiveBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HwDashPositiveTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HwDashPositiveBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashNegativeBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HwDashNegativeTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HwDashNegativeBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashNeutralBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HwDashNeutralTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HwDashNeutralBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashPrimaryButtonBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="HwDashPrimaryButtonForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="HwDashRailBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashRailTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HwDashRailSelectedTextBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="HwDashRailMutedTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="HwDashRailDividerBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="HwDashRailHoverBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="HwDashRailSelectedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- 侧栏导航项：透明底、hover 白 6%、圆角 8、高 40；选中态由内容层的白色 10% 底 + 纯白文字表示 -->
+            <Style x:Key="HwDashRailNavStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="40" />
+                <Setter Property="Height" Value="40" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="RootGrid">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource HwDashRailHoverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource HwDashRailHoverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Opacity" Value="0.5" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="RootBorder"
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="8" />
+                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  HorizontalAlignment="Stretch"
+                                                  VerticalAlignment="Stretch"
+                                                  HorizontalContentAlignment="Stretch"
+                                                  VerticalContentAlignment="Stretch" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- KPI 卡片：白底、12px 圆角、1px 描边、padding 20、hover 底色 #f9fafb -->
+            <Style x:Key="HwDashCardStyle" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource HwDashCardBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource HwDashCardBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="20" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="RootGrid">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource HwDashRowHoverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource HwDashRowHoverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Opacity" Value="0.55" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="RootBorder"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="{TemplateBinding CornerRadius}" />
+                                <Border Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      HorizontalAlignment="Stretch"
+                                                      VerticalAlignment="Stretch"
+                                                      HorizontalContentAlignment="Stretch"
+                                                      VerticalContentAlignment="Stretch" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- 明细表行：最小高 44、行间 1px 分隔线、hover #f9fafb；非交互，不进入 Tab 顺序 -->
+            <Style x:Key="HwDashTableRowStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="20,0" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="44" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="RootGrid">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource HwDashRowHoverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Background" Value="{ThemeResource HwDashRowHoverBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Opacity" Value="0.55" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="RootBorder"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{ThemeResource HwDashCardBorderBrush}"
+                                        BorderThickness="0,0,0,1" />
+                                <Border Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      HorizontalAlignment="Stretch"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalContentAlignment="Stretch"
+                                                      VerticalContentAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- 仪表盘页头的「仪表盘布局：已开启」主按钮（Indigo 强调，对比度安全） -->
+            <Style x:Key="HwDashPrimaryButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource HwDashPrimaryButtonBackgroundBrush}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="14,7" />
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid x:Name="RootGrid">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Opacity" Value="0.9" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Opacity" Value="0.8" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootBorder.Opacity" Value="0.45" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="RootBorder"
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="{TemplateBinding CornerRadius}" />
+                                <Border Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      HorizontalAlignment="Stretch"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalContentAlignment="Center"
+                                                      VerticalContentAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid>
+        <!-- =====================================================================================
+             经典视图（仪表盘布局关闭时显示）：保留原页面全部结构、绑定与交互，仅新增页头的布局开关按钮。
+             ===================================================================================== -->
+        <Grid x:Name="ClassicRoot"
+              Padding="32,24,32,24"
+              RowDefinitions="Auto,Auto,*,Auto"
+              Visibility="{x:Bind ViewModel.IsClassicLayoutEnabled, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                <TextBlock Grid.Column="0"
+                           Text="{StaticResource HardwareTitleText}"
+                           Style="{StaticResource TitleTextBlockStyle}"
+                           VerticalAlignment="Center" />
+                <!-- 模块内页头开关：文案表明当前状态（关闭 → 点击启开仪表盘布局） -->
+                <Button Grid.Column="1"
+                        Content="仪表盘布局：已关闭"
+                        VerticalAlignment="Center"
+                        CornerRadius="8"
+                        ToolTipService.ToolTip="切换硬件信息页的展示布局"
+                        AutomationProperties.Name="仪表盘布局：已关闭，点击切换为仪表盘布局"
+                        Click="OnToggleDashboardLayoutClick" />
+                <!-- 仅当权限状态为 Denied（存在因权限不足读不到的安全字段）时显示 -->
+                <Button Grid.Column="2"
+                        Content="申请权限"
+                        VerticalAlignment="Center"
+                        Visibility="{x:Bind ViewModel.HasPermissionDenied, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                        IsEnabled="{x:Bind ViewModel.CanRequestAdmin, Mode=OneWay}"
+                        Click="OnRequestPermissionClick" />
+                <Button Grid.Column="3"
+                        Content="{StaticResource CommonRefreshText}"
+                        VerticalAlignment="Center"
+                        Click="OnRefreshClick" />
+            </Grid>
+
+            <StackPanel Grid.Row="1" Margin="0,8,0,16" Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="{x:Bind ViewModel.CapturedText, Mode=OneWay}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                    <!-- 权限状态（Unknown / Granted / Denied / NotRequired / Unavailable）的文字展示 -->
+                    <TextBlock Text="{x:Bind ViewModel.PermissionStateText, Mode=OneWay}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                    <!-- 采集状态（正常 / 正在检测 / 需要管理员权限 / 组件不可用 / 查询失败 / 采集失败） -->
+                    <TextBlock x:Name="ClassicCollectionStatusText"
+                               Text="{x:Bind ViewModel.CollectionStatusText, Mode=OneWay}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                               Visibility="Collapsed" />
+                </StackPanel>
+
+                <!-- 布局切换反馈（独立于检测状态文本） -->
+                <TextBlock Text="{x:Bind ViewModel.DashboardLayoutFeedbackText, Mode=OneWay}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                           TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" />
+
+                <!-- 权限不足时的说明：列出受限字段与原因 -->
+                <InfoBar IsOpen="{x:Bind ViewModel.HasPermissionDenied, Mode=OneWay}"
+                         IsClosable="False"
+                         Severity="Warning"
+                         Title="{x:Bind ViewModel.PermissionTitleText, Mode=OneWay}"
+                         Message="{x:Bind ViewModel.PermissionHintText, Mode=OneWay}" />
+
+                <!-- 有限模式（首次许可点「不允许」/关闭弹窗，或 UAC 未通过）：突出提示进阶内容需要管理员权限 -->
+                <InfoBar IsOpen="{x:Bind ViewModel.IsLimitedMode, Mode=OneWay}"
+                         IsClosable="False"
+                         Severity="Informational"
+                         Title="{x:Bind ViewModel.LimitedModeTitleText, Mode=OneWay}"
+                         Message="{x:Bind ViewModel.LimitedModeHintText, Mode=OneWay}" />
+
+                <!-- 采集异常（组件不可用 / WMI 查询失败 / 其它采集失败）：不显示底层异常消息，提示重试 -->
+                <InfoBar IsOpen="{x:Bind ViewModel.HasCollectionFailure, Mode=OneWay}"
+                         IsClosable="False"
+                         Severity="Error"
+                         Title="{x:Bind ViewModel.CollectionFailureTitleText, Mode=OneWay}"
+                         Message="{x:Bind ViewModel.CollectionFailureHintText, Mode=OneWay}" />
+
+                <!-- 申请权限/重新采集的结果反馈 -->
+                <TextBlock x:Name="ClassicStatusText"
+                           Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed" />
+            </StackPanel>
+
+            <!--
+                分组同级展示：system / processor / board / memory / display / security。
+                显卡与显示器合并在 display 分组内；固件分组已移除，启动模式在 system 分类中。
+                每张卡片内部是固定两列表格，字段值一律换行显示，不截断。
+            -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12">
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HardwareGroupViewModel">
+                                <Border Margin="0,0,0,12"
+                                        Padding="20"
+                                        CornerRadius="8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <StackPanel Spacing="10">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{x:Bind Title}"
+                                                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                       VerticalAlignment="Center" />
+                                            <Button Grid.Column="1"
+                                                    Padding="6"
+                                                    MinWidth="0"
+                                                    MinHeight="0"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Center"
+                                                    ToolTipService.ToolTip="非 Retail 渠道说明"
+                                                    Visibility="{x:Bind ShowChannelInfo, Converter={StaticResource BoolToVisibility}}"
+                                                    Click="OnNonRetailInfoClick">
+                                                <FontIcon Glyph="&#xE946;" FontSize="14" />
+                                            </Button>
+                                        </Grid>
+
+                                        <ItemsRepeater ItemsSource="{x:Bind Fields}">
+                                            <ItemsRepeater.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:HardwareFieldViewModel">
+                                                    <Grid Margin="0,0,0,6"
+                                                          ColumnDefinitions="160,*"
+                                                          ColumnSpacing="12"
+                                                          MinWidth="0">
+                                                        <TextBlock Grid.Column="0"
+                                                                   Text="{x:Bind Name}"
+                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                   TextWrapping="Wrap" />
+                                                        <TextBlock Grid.Column="1"
+                                                                   Text="{x:Bind Value}"
+                                                                   TextWrapping="Wrap"
+                                                                   TextTrimming="None"
+                                                                   ToolTipService.ToolTip="{x:Bind Source}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsRepeater.ItemTemplate>
+                                        </ItemsRepeater>
+
+                                        <TextBlock Text="未检测到该分组的信息"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                   Visibility="{x:Bind HasNoFields, Converter={StaticResource BoolToVisibility}}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+
+                    <TextBlock Text="{StaticResource HardwareDetectingText}"
+                               Visibility="{x:Bind ViewModel.IsDetecting, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="3"
+                       Margin="0,16,0,0"
+                       Text="{StaticResource HardwarePrivacyNoteText}"
+                       Style="{StaticResource CaptionTextBlockStyle}"
+                       Foreground="{ThemeResource LfeTextTertiaryBrush}" />
         </Grid>
 
-        <TextBlock Grid.Row="1"
-                   Margin="0,8,0,16"
-                   Text="{x:Bind ViewModel.CapturedText, Mode=OneWay}"
-                   Style="{StaticResource CaptionTextBlockStyle}"
-                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+        <!-- =====================================================================================
+             仪表盘布局（默认启用）：深色左侧 rail（概览 + 各硬件分组）+ 浅灰主内容区
+             （KPI 行 → 图表两栏 2:1 → 全宽明细表）。窄窗时 rail 变顶部横向条、图表改单列。
+             ===================================================================================== -->
+        <Grid x:Name="DashboardView"
+              Visibility="{x:Bind ViewModel.IsDashboardLayoutEnabled, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+              SizeChanged="OnDashboardSizeChanged">
+            <Grid x:Name="DashboardLayout" RowDefinitions="*" ColumnDefinitions="240,*">
 
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
-            <StackPanel Spacing="12">
-                <!-- 整机信息 -->
-                <Border Padding="20"
-                        CornerRadius="8"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1">
-                    <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{StaticResource HardwareCpuText}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Grid.Row="0" Grid.Column="1"
-                                   Text="{x:Bind ViewModel.CpuText, Mode=OneWay}"
-                                   TextWrapping="Wrap" />
+                <!-- Sidebar Rail：宽 240、近黑底、固定不随主内容滚动 -->
+                <Border x:Name="DashboardRail"
+                        Grid.Row="0" Grid.Column="0"
+                        Background="{ThemeResource HwDashRailBackgroundBrush}">
+                    <Grid x:Name="RailInner" Padding="16,20,16,16" RowDefinitions="Auto,*" RowSpacing="16">
+                        <StackPanel x:Name="RailHeader" Grid.Row="0" Spacing="4">
+                            <TextBlock Text="LifeForEasy"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       CharacterSpacing="20"
+                                       Foreground="{ThemeResource HwDashRailTextBrush}" />
+                            <TextBlock x:Name="RailSubtitle"
+                                       Text="硬件信息"
+                                       FontSize="11"
+                                       CharacterSpacing="20"
+                                       Foreground="{ThemeResource HwDashRailMutedTextBrush}" />
+                            <Border x:Name="RailDivider"
+                                    Height="1"
+                                    Margin="0,12,0,0"
+                                    Background="{ThemeResource HwDashRailDividerBrush}" />
+                        </StackPanel>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{StaticResource HardwareMemoryText}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Grid.Row="1" Grid.Column="1"
-                                   Text="{x:Bind ViewModel.MemoryText, Mode=OneWay}" />
-
-                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                   Text="{StaticResource HardwareOsText}"
-                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Grid.Row="2" Grid.Column="1"
-                                   Text="{x:Bind ViewModel.OsText, Mode=OneWay}" />
+                        <ScrollViewer x:Name="RailScroll"
+                                      Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <ItemsRepeater x:Name="DashboardNavRepeater"
+                                           ItemsSource="{x:Bind ViewModel.DashboardNavItems, Mode=OneWay}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Orientation="Vertical" Spacing="4" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:HardwareDashboardNavItem">
+                                        <Button Style="{StaticResource HwDashRailNavStyle}"
+                                                Tag="{x:Bind Key}"
+                                                Click="OnDashboardNavItemClick"
+                                                AutomationProperties.Name="{x:Bind Title}">
+                                            <Grid Padding="12,0"
+                                                  MinHeight="40"
+                                                  HorizontalAlignment="Stretch"
+                                                  VerticalAlignment="Stretch">
+                                                <!-- 选中项：白 10% 底 + 纯白图标与文字 -->
+                                                <Border CornerRadius="8"
+                                                        Background="{ThemeResource HwDashRailSelectedBrush}"
+                                                        Visibility="{x:Bind IsSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                                <StackPanel Orientation="Horizontal"
+                                                            Spacing="10"
+                                                            VerticalAlignment="Center"
+                                                            Visibility="{x:Bind IsSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                                    <FontIcon Glyph="{x:Bind Glyph}"
+                                                              FontSize="18"
+                                                              Foreground="{ThemeResource HwDashRailSelectedTextBrush}" />
+                                                    <TextBlock Text="{x:Bind Title}"
+                                                               FontSize="13"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{ThemeResource HwDashRailSelectedTextBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <!-- 未选中项：白 70% 图标与文字 -->
+                                                <StackPanel Orientation="Horizontal"
+                                                            Spacing="10"
+                                                            VerticalAlignment="Center"
+                                                            Visibility="{x:Bind IsNotSelected, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                                    <FontIcon Glyph="{x:Bind Glyph}"
+                                                              FontSize="18"
+                                                              Foreground="{ThemeResource HwDashRailMutedTextBrush}" />
+                                                    <TextBlock Text="{x:Bind Title}"
+                                                               FontSize="13"
+                                                               Foreground="{ThemeResource HwDashRailMutedTextBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </ScrollViewer>
                     </Grid>
                 </Border>
 
-                <!-- 显卡 -->
-                <TextBlock Text="{StaticResource HardwareGpuText}"
-                           Style="{StaticResource BodyStrongTextBlockStyle}"
-                           Margin="0,8,0,0" />
+                <!-- 主内容区：Mist 画布，整页（页头 + 状态 + KPI + 图表 + 明细表）在一个 ScrollViewer 内 -->
+                <Grid x:Name="DashboardMainRegion"
+                      Grid.Row="0" Grid.Column="1"
+                      Background="{ThemeResource HwDashCanvasBrush}">
+                    <ScrollViewer x:Name="DashboardScrollViewer"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  HorizontalContentAlignment="Stretch">
+                        <Border Padding="24">
+                            <StackPanel x:Name="DashboardContent"
+                                        Spacing="24"
+                                        MaxWidth="1600"
+                                        HorizontalAlignment="Stretch">
 
-                <ItemsRepeater ItemsSource="{x:Bind ViewModel.GpuItems, Mode=OneWay}">
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate x:DataType="vm:GpuItemViewModel">
-                            <Border Margin="0,0,0,8"
-                                    Padding="20"
-                                    CornerRadius="8"
-                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                    BorderThickness="1">
-                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6">
-                                    <TextBlock Grid.Row="0" Grid.Column="0"
-                                               Text="{x:Bind Name}"
-                                               Style="{StaticResource BodyStrongTextBlockStyle}"
-                                               TextWrapping="Wrap" />
-                                    <TextBlock Grid.Row="1" Grid.Column="0"
-                                               Text="{x:Bind DriverText}"
-                                               Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
-                                                Orientation="Horizontal" Spacing="8"
-                                                VerticalAlignment="Center">
-                                        <TextBlock Text="{x:Bind VendorName}"
-                                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                        <TextBlock Text="{x:Bind TypeText}"
-                                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                <!-- 页头（模块内）：标题 + 布局开关（开启态主按钮）+ 申请权限 + 重新检测 -->
+                                <Grid x:Name="DashboardHeader" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{StaticResource HardwareTitleText}"
+                                                   FontSize="20"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{ThemeResource HwDashPrimaryTextBrush}" />
+                                        <TextBlock Text="本机硬件信息一览"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <!-- 当前为仪表盘布局：主按钮表明「已开启」，点击立即切回经典视图 -->
+                                        <Button Style="{StaticResource HwDashPrimaryButtonStyle}"
+                                                ToolTipService.ToolTip="切换硬件信息页的展示布局"
+                                                AutomationProperties.Name="仪表盘布局：已开启，点击切换为经典布局"
+                                                Click="OnToggleDashboardLayoutClick">
+                                            <TextBlock Text="仪表盘布局：已开启"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{ThemeResource HwDashPrimaryButtonForegroundBrush}" />
+                                        </Button>
+                                        <Button Content="申请权限"
+                                                CornerRadius="8"
+                                                VerticalAlignment="Center"
+                                                Visibility="{x:Bind ViewModel.HasPermissionDenied, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                                IsEnabled="{x:Bind ViewModel.CanRequestAdmin, Mode=OneWay}"
+                                                Click="OnRequestPermissionClick" />
+                                        <Button Content="{StaticResource CommonRefreshText}"
+                                                CornerRadius="8"
+                                                Click="OnRefreshClick" />
                                     </StackPanel>
                                 </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
-                </ItemsRepeater>
 
-                <TextBlock Text="{StaticResource HardwareNoGpuText}"
-                           Visibility="{x:Bind ViewModel.HasGpu, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
-                           Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                <!-- 状态与提示区：保留原有 CapturedText/PermissionStateText/CollectionStatusText/StatusText/InfoBar/检测中提示 -->
+                                <StackPanel Spacing="6">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Bind ViewModel.CapturedText, Mode=OneWay}"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}" />
+                                        <TextBlock Text="{x:Bind ViewModel.PermissionStateText, Mode=OneWay}"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock x:Name="DashboardCollectionStatusText"
+                                                   Text="{x:Bind ViewModel.CollectionStatusText, Mode=OneWay}"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                   TextWrapping="Wrap"
+                                                   Visibility="Collapsed" />
+                                    </StackPanel>
 
-                <TextBlock Text="{StaticResource HardwareDetectingText}"
-                           Visibility="{x:Bind ViewModel.IsDetecting, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
-                           Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
-            </StackPanel>
-        </ScrollViewer>
+                                    <TextBlock Text="{x:Bind ViewModel.DashboardLayoutFeedbackText, Mode=OneWay}"
+                                               FontSize="11"
+                                               Foreground="{ThemeResource HwDashAccentStrongTextBrush}"
+                                               TextWrapping="Wrap"
+                                               AutomationProperties.LiveSetting="Polite" />
 
-        <TextBlock Grid.Row="3"
-                   Margin="0,16,0,0"
-                   Text="{StaticResource HardwarePrivacyNoteText}"
-                   Style="{StaticResource CaptionTextBlockStyle}"
-                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                    <InfoBar IsOpen="{x:Bind ViewModel.HasPermissionDenied, Mode=OneWay}"
+                                             IsClosable="False"
+                                             Severity="Warning"
+                                             Title="{x:Bind ViewModel.PermissionTitleText, Mode=OneWay}"
+                                             Message="{x:Bind ViewModel.PermissionHintText, Mode=OneWay}" />
+                                    <InfoBar IsOpen="{x:Bind ViewModel.IsLimitedMode, Mode=OneWay}"
+                                             IsClosable="False"
+                                             Severity="Informational"
+                                             Title="{x:Bind ViewModel.LimitedModeTitleText, Mode=OneWay}"
+                                             Message="{x:Bind ViewModel.LimitedModeHintText, Mode=OneWay}" />
+                                    <InfoBar IsOpen="{x:Bind ViewModel.HasCollectionFailure, Mode=OneWay}"
+                                             IsClosable="False"
+                                             Severity="Error"
+                                             Title="{x:Bind ViewModel.CollectionFailureTitleText, Mode=OneWay}"
+                                             Message="{x:Bind ViewModel.CollectionFailureHintText, Mode=OneWay}" />
+                                    <TextBlock x:Name="DashboardStatusText"
+                                               Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+                                               FontSize="12"
+                                               Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                               TextWrapping="Wrap"
+                                               Visibility="Collapsed" />
+                                    <TextBlock Text="{StaticResource HardwareDetectingText}"
+                                               Visibility="{x:Bind ViewModel.IsDetecting, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                               FontSize="12"
+                                               Foreground="{ThemeResource HwDashTertiaryTextBrush}" />
+                                </StackPanel>
+
+                                <!-- 顶部 KPI 行：4 张真实指标卡（名称 + 数值 + 真实状态 chip；不编造变化率） -->
+                                <ItemsRepeater ItemsSource="{x:Bind ViewModel.DashboardKpis, Mode=OneWay}">
+                                    <ItemsRepeater.Layout>
+                                        <UniformGridLayout MinItemWidth="200"
+                                                           MinRowSpacing="16"
+                                                           MinColumnSpacing="16"
+                                                           ItemsStretch="Fill"
+                                                           ItemsJustification="Start" />
+                                    </ItemsRepeater.Layout>
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:HardwareDashboardKpiItem">
+                                            <Button Style="{StaticResource HwDashCardStyle}" IsTabStop="False">
+                                                <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="8" MinHeight="120">
+                                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                        <TextBlock Grid.Column="0"
+                                                                   Text="{x:Bind Title}"
+                                                                   FontSize="13"
+                                                                   Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                                                   VerticalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis" />
+                                                        <!-- 真实状态 chip：10% 语义色底 + 实色加深文字（绿/红/灰） -->
+                                                        <Grid Grid.Column="1" VerticalAlignment="Center">
+                                                            <Border CornerRadius="8"
+                                                                    Padding="8,2"
+                                                                    Background="{ThemeResource HwDashPositiveBackgroundBrush}"
+                                                                    Visibility="{x:Bind IsPositive, Converter={StaticResource BoolToVisibility}}">
+                                                                <TextBlock Text="{x:Bind ChipText}"
+                                                                           FontSize="11"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="{ThemeResource HwDashPositiveTextBrush}" />
+                                                            </Border>
+                                                            <Border CornerRadius="8"
+                                                                    Padding="8,2"
+                                                                    Background="{ThemeResource HwDashNegativeBackgroundBrush}"
+                                                                    Visibility="{x:Bind IsNegative, Converter={StaticResource BoolToVisibility}}">
+                                                                <TextBlock Text="{x:Bind ChipText}"
+                                                                           FontSize="11"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="{ThemeResource HwDashNegativeTextBrush}" />
+                                                            </Border>
+                                                            <Border CornerRadius="8"
+                                                                    Padding="8,2"
+                                                                    Background="{ThemeResource HwDashNeutralBackgroundBrush}"
+                                                                    Visibility="{x:Bind IsNeutral, Converter={StaticResource BoolToVisibility}}">
+                                                                <TextBlock Text="{x:Bind ChipText}"
+                                                                           FontSize="11"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="{ThemeResource HwDashNeutralTextBrush}" />
+                                                            </Border>
+                                                        </Grid>
+                                                    </Grid>
+                                                    <TextBlock Grid.Row="1"
+                                                               Text="{x:Bind Value}"
+                                                               FontSize="36"
+                                                               FontWeight="Bold"
+                                                               FontFamily="Consolas"
+                                                               Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               MaxLines="1" />
+                                                    <TextBlock Grid.Row="2"
+                                                               Text="{x:Bind Caption}"
+                                                               FontSize="11"
+                                                               Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+
+                                <!-- 图表区两栏 2:1：左两份手绘图表卡 + 右一份辅助信息卡；窄屏由代码改为单列 -->
+                                <Grid x:Name="DashboardChartsGrid"
+                                      ColumnDefinitions="2*,*"
+                                      RowDefinitions="Auto,Auto"
+                                      ColumnSpacing="16"
+                                      RowSpacing="0">
+                                    <StackPanel x:Name="DashboardChartsLeft"
+                                                Grid.Row="0" Grid.Column="0"
+                                                Spacing="16">
+
+                                        <!-- 图表 1：各分组字段读取完成度（已读取字段数 / 总字段数），XAML Shapes 手绘水平条形 -->
+                                        <Border x:Name="DashboardProgressCard"
+                                                Height="320"
+                                                Padding="16"
+                                                CornerRadius="12"
+                                                Background="{ThemeResource HwDashCardBrush}"
+                                                BorderBrush="{ThemeResource HwDashCardBorderBrush}"
+                                                BorderThickness="1">
+                                            <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                                    <TextBlock Grid.Column="0"
+                                                               Text="分组字段读取完成度"
+                                                               FontSize="20"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                        <Border Width="8" Height="8" CornerRadius="4"
+                                                                Background="{ThemeResource HwDashAccentBrush}"
+                                                                VerticalAlignment="Center" />
+                                                        <TextBlock Text="已读取 / 总字段数"
+                                                                   FontSize="11"
+                                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                   VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="1">
+                                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.DashboardGroupProgress, Mode=OneWay}">
+                                                            <ItemsRepeater.Layout>
+                                                                <StackLayout Orientation="Vertical" Spacing="6" />
+                                                            </ItemsRepeater.Layout>
+                                                            <ItemsRepeater.ItemTemplate>
+                                                                <DataTemplate x:DataType="vm:HardwareDashboardProgressItem">
+                                                                    <Grid ColumnDefinitions="96,*,Auto" ColumnSpacing="12" Height="30">
+                                                                        <TextBlock Grid.Column="0"
+                                                                                   Text="{x:Bind Title}"
+                                                                                   FontSize="12"
+                                                                                   Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                                                                   VerticalAlignment="Center"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                        <!-- 轨道 + 填充条：固定 100 坐标的 Viewbox 内容，随列宽等比拉伸（纯 Border/Shape 绘制，无动画） -->
+                                                                        <Viewbox Grid.Column="1"
+                                                                                 Height="8"
+                                                                                 Stretch="Fill"
+                                                                                 HorizontalAlignment="Stretch"
+                                                                                 VerticalAlignment="Center">
+                                                                            <Grid Width="100" Height="8">
+                                                                                <Border Width="100" Height="8" CornerRadius="2"
+                                                                                        Background="{ThemeResource HwDashTrackBrush}" />
+                                                                                <Border Width="{x:Bind BarWidth}" Height="8" CornerRadius="2"
+                                                                                        HorizontalAlignment="Left"
+                                                                                        Background="{ThemeResource HwDashAccentBrush}" />
+                                                                            </Grid>
+                                                                        </Viewbox>
+                                                                        <TextBlock Grid.Column="2"
+                                                                                   Text="{x:Bind CountText}"
+                                                                                   FontSize="11"
+                                                                                   FontFamily="Consolas"
+                                                                                   Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                                                                   VerticalAlignment="Center"
+                                                                                   MinWidth="48"
+                                                                                   TextAlignment="Right" />
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </ItemsRepeater.ItemTemplate>
+                                                        </ItemsRepeater>
+                                                    </ScrollViewer>
+                                                    <TextBlock Text="尚未检测硬件信息"
+                                                               Visibility="{x:Bind ViewModel.IsDashboardEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                                               FontSize="12"
+                                                               Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- 图表 2：安全与虚拟化状态构成（已启用/已关闭/未知其他/权限不足/采集异常） -->
+                                        <Border x:Name="DashboardSecurityCard"
+                                                Height="280"
+                                                Padding="16"
+                                                CornerRadius="12"
+                                                Background="{ThemeResource HwDashCardBrush}"
+                                                BorderBrush="{ThemeResource HwDashCardBorderBrush}"
+                                                BorderThickness="1">
+                                            <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                                    <TextBlock Grid.Column="0"
+                                                               Text="安全与虚拟化状态构成"
+                                                               FontSize="20"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                                            <Border Width="8" Height="8" CornerRadius="4"
+                                                                    Background="{ThemeResource HwDashPositiveBrush}"
+                                                                    VerticalAlignment="Center" />
+                                                            <TextBlock Text="正常" FontSize="11"
+                                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                                            <Border Width="8" Height="8" CornerRadius="4"
+                                                                    Background="{ThemeResource HwDashNeutralBrush}"
+                                                                    VerticalAlignment="Center" />
+                                                            <TextBlock Text="未知" FontSize="11"
+                                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                                            <Border Width="8" Height="8" CornerRadius="4"
+                                                                    Background="{ThemeResource HwDashNegativeBrush}"
+                                                                    VerticalAlignment="Center" />
+                                                            <TextBlock Text="异常/受限" FontSize="11"
+                                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </StackPanel>
+                                                </Grid>
+                                                <Grid Grid.Row="1">
+                                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.DashboardSecurityBreakdown, Mode=OneWay}">
+                                                            <ItemsRepeater.Layout>
+                                                                <StackLayout Orientation="Vertical" Spacing="8" />
+                                                            </ItemsRepeater.Layout>
+                                                            <ItemsRepeater.ItemTemplate>
+                                                                <DataTemplate x:DataType="vm:HardwareDashboardBreakdownItem">
+                                                                    <Grid ColumnDefinitions="104,*,Auto" ColumnSpacing="12" Height="30">
+                                                                        <TextBlock Grid.Column="0"
+                                                                                   Text="{x:Bind Title}"
+                                                                                   FontSize="12"
+                                                                                   Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                                                                   VerticalAlignment="Center"
+                                                                                   TextTrimming="CharacterEllipsis" />
+                                                                        <Viewbox Grid.Column="1"
+                                                                                 Height="8"
+                                                                                 Stretch="Fill"
+                                                                                 HorizontalAlignment="Stretch"
+                                                                                 VerticalAlignment="Center">
+                                                                            <Grid Width="100" Height="8">
+                                                                                <Border Width="100" Height="8" CornerRadius="2"
+                                                                                        Background="{ThemeResource HwDashTrackBrush}" />
+                                                                                <Border Width="{x:Bind BarWidth}" Height="8" CornerRadius="2"
+                                                                                        HorizontalAlignment="Left"
+                                                                                        Background="{ThemeResource HwDashPositiveBrush}"
+                                                                                        Visibility="{x:Bind IsPositive, Converter={StaticResource BoolToVisibility}}" />
+                                                                                <Border Width="{x:Bind BarWidth}" Height="8" CornerRadius="2"
+                                                                                        HorizontalAlignment="Left"
+                                                                                        Background="{ThemeResource HwDashNeutralBrush}"
+                                                                                        Visibility="{x:Bind IsNeutral, Converter={StaticResource BoolToVisibility}}" />
+                                                                                <Border Width="{x:Bind BarWidth}" Height="8" CornerRadius="2"
+                                                                                        HorizontalAlignment="Left"
+                                                                                        Background="{ThemeResource HwDashNegativeBrush}"
+                                                                                        Visibility="{x:Bind IsNegative, Converter={StaticResource BoolToVisibility}}" />
+                                                                            </Grid>
+                                                                        </Viewbox>
+                                                                        <TextBlock Grid.Column="2"
+                                                                                   Text="{x:Bind CountText}"
+                                                                                   FontSize="11"
+                                                                                   FontFamily="Consolas"
+                                                                                   Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                                                                   VerticalAlignment="Center"
+                                                                                   MinWidth="48"
+                                                                                   TextAlignment="Right" />
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </ItemsRepeater.ItemTemplate>
+                                                        </ItemsRepeater>
+                                                    </ScrollViewer>
+                                                    <TextBlock Text="尚未检测硬件信息"
+                                                               Visibility="{x:Bind ViewModel.IsDashboardEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                                               FontSize="12"
+                                                               Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- 辅助信息卡：真实事实摘要 + 说明（宽屏时与左列等高，窄屏时排到下方） -->
+                                    <Border x:Name="DashboardAuxCard"
+                                            Grid.Row="0" Grid.Column="1"
+                                            Padding="20"
+                                            CornerRadius="12"
+                                            Background="{ThemeResource HwDashCardBrush}"
+                                            BorderBrush="{ThemeResource HwDashCardBorderBrush}"
+                                            BorderThickness="1"
+                                            VerticalAlignment="Stretch">
+                                        <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+                                            <TextBlock Grid.Row="0"
+                                                       Text="采集摘要"
+                                                       FontSize="20"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{ThemeResource HwDashPrimaryTextBrush}" />
+                                            <Border Grid.Row="1" Height="1" Background="{ThemeResource HwDashCardBorderBrush}" />
+                                            <Grid Grid.Row="2">
+                                                <ItemsRepeater ItemsSource="{x:Bind ViewModel.DashboardFacts, Mode=OneWay}"
+                                                               Visibility="{x:Bind ViewModel.IsDashboardEmpty, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
+                                                    <ItemsRepeater.Layout>
+                                                        <StackLayout Orientation="Vertical" Spacing="4" />
+                                                    </ItemsRepeater.Layout>
+                                                    <ItemsRepeater.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:HardwareDashboardFactItem">
+                                                            <Grid ColumnDefinitions="96,*" ColumnSpacing="8" MinHeight="32">
+                                                                <TextBlock Grid.Column="0"
+                                                                           Text="{x:Bind Label}"
+                                                                           FontSize="11"
+                                                                           Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                           VerticalAlignment="Center" />
+                                                                <TextBlock Grid.Column="1"
+                                                                           Text="{x:Bind Value}"
+                                                                           FontSize="13"
+                                                                           Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                                           TextWrapping="Wrap"
+                                                                           HorizontalAlignment="Right"
+                                                                           TextAlignment="Right"
+                                                                           VerticalAlignment="Center" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsRepeater.ItemTemplate>
+                                                </ItemsRepeater>
+                                                <TextBlock Text="尚未检测硬件信息"
+                                                           Visibility="{x:Bind ViewModel.IsDashboardEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                                                           FontSize="12"
+                                                           Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                            <TextBlock Grid.Row="3"
+                                                       Text="仅展示本次本机采集到的真实字段，不估算使用率、温度或性能变化率。"
+                                                       FontSize="11"
+                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                       TextWrapping="Wrap" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+
+                                <!-- 下方明细表：展示现有全部分组与全部字段（原值 + Source ToolTip + 状态 chip） -->
+                                <StackPanel x:Name="DashboardDetailSection" Spacing="12">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Grid.Column="0"
+                                                   Text="硬件明细"
+                                                   FontSize="20"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                   VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{x:Bind ViewModel.CapturedText, Mode=OneWay}"
+                                                   FontSize="11"
+                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+
+                                    <ItemsControl x:Name="DashboardDetailGroups"
+                                                  ItemsSource="{x:Bind ViewModel.Groups, Mode=OneWay}"
+                                                  Visibility="{x:Bind ViewModel.IsDashboardEmpty, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Spacing="16" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:HardwareGroupViewModel">
+                                                <Border Tag="{x:Bind Key}"
+                                                        Loaded="OnDashboardGroupCardLoaded"
+                                                        Unloaded="OnDashboardGroupCardUnloaded"
+                                                        CornerRadius="12"
+                                                        Background="{ThemeResource HwDashCardBrush}"
+                                                        BorderBrush="{ThemeResource HwDashCardBorderBrush}"
+                                                        BorderThickness="1">
+                                                    <StackPanel>
+                                                        <!-- 分组标题行：保留非 Retail 渠道说明按钮（仅系统分组） -->
+                                                        <Grid Padding="20,16,20,12" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="{x:Bind Title}"
+                                                                       FontSize="20"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                            <Button Grid.Column="1"
+                                                                    Padding="6"
+                                                                    MinWidth="0"
+                                                                    MinHeight="0"
+                                                                    HorizontalAlignment="Right"
+                                                                    VerticalAlignment="Center"
+                                                                    ToolTipService.ToolTip="非 Retail 渠道说明"
+                                                                    Visibility="{x:Bind ShowChannelInfo, Converter={StaticResource BoolToVisibility}}"
+                                                                    Click="OnNonRetailInfoClick">
+                                                                <FontIcon Glyph="&#xE946;" FontSize="14" />
+                                                            </Button>
+                                                        </Grid>
+
+                                                        <!-- 表头：11/500、字距 0.04em、灰底 #f9fafb、高 36 -->
+                                                        <Grid Height="36"
+                                                              Padding="20,0"
+                                                              Background="{ThemeResource HwDashTableHeaderBrush}"
+                                                              ColumnDefinitions="140,*,Auto"
+                                                              ColumnSpacing="12">
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="字段"
+                                                                       FontSize="11"
+                                                                       FontWeight="Medium"
+                                                                       CharacterSpacing="40"
+                                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="1"
+                                                                       Text="值"
+                                                                       FontSize="11"
+                                                                       FontWeight="Medium"
+                                                                       CharacterSpacing="40"
+                                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="2"
+                                                                       Text="状态"
+                                                                       FontSize="11"
+                                                                       FontWeight="Medium"
+                                                                       CharacterSpacing="40"
+                                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                       VerticalAlignment="Center" />
+                                                        </Grid>
+
+                                                        <!-- 全部字段：原值不截断、不修改；ToolTip 保留 Source；右侧状态 chip 为语义色 -->
+                                                        <ItemsControl ItemsSource="{x:Bind Fields}">
+                                                            <ItemsControl.ItemsPanel>
+                                                                <ItemsPanelTemplate>
+                                                                    <StackPanel />
+                                                                </ItemsPanelTemplate>
+                                                            </ItemsControl.ItemsPanel>
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate x:DataType="vm:HardwareFieldViewModel">
+                                                                    <Button Style="{StaticResource HwDashTableRowStyle}" IsTabStop="False">
+                                                                        <Grid ColumnDefinitions="140,*,Auto"
+                                                                              ColumnSpacing="12"
+                                                                              MinHeight="44">
+                                                                            <TextBlock Grid.Column="0"
+                                                                                       Text="{x:Bind Name}"
+                                                                                       FontSize="12"
+                                                                                       Foreground="{ThemeResource HwDashSecondaryTextBrush}"
+                                                                                       TextWrapping="Wrap"
+                                                                                       VerticalAlignment="Center" />
+                                                                            <TextBlock Grid.Column="1"
+                                                                                       Text="{x:Bind Value}"
+                                                                                       FontSize="13"
+                                                                                       Foreground="{ThemeResource HwDashPrimaryTextBrush}"
+                                                                                       TextWrapping="Wrap"
+                                                                                       TextTrimming="None"
+                                                                                       ToolTipService.ToolTip="{x:Bind Source}"
+                                                                                       VerticalAlignment="Center" />
+                                                                            <Grid Grid.Column="2" VerticalAlignment="Center">
+                                                                                <Border CornerRadius="8"
+                                                                                        Padding="8,2"
+                                                                                        Background="{ThemeResource HwDashPositiveBackgroundBrush}"
+                                                                                        Visibility="{x:Bind IsSuccessStatus, Converter={StaticResource BoolToVisibility}}">
+                                                                                    <TextBlock Text="{x:Bind StatusText}"
+                                                                                               FontSize="11"
+                                                                                               FontWeight="SemiBold"
+                                                                                               Foreground="{ThemeResource HwDashPositiveTextBrush}" />
+                                                                                </Border>
+                                                                                <Border CornerRadius="8"
+                                                                                        Padding="8,2"
+                                                                                        Background="{ThemeResource HwDashNeutralBackgroundBrush}"
+                                                                                        Visibility="{x:Bind IsNeutralStatus, Converter={StaticResource BoolToVisibility}}">
+                                                                                    <TextBlock Text="{x:Bind StatusText}"
+                                                                                               FontSize="11"
+                                                                                               FontWeight="SemiBold"
+                                                                                               Foreground="{ThemeResource HwDashNeutralTextBrush}" />
+                                                                                </Border>
+                                                                                <Border CornerRadius="8"
+                                                                                        Padding="8,2"
+                                                                                        Background="{ThemeResource HwDashNegativeBackgroundBrush}"
+                                                                                        Visibility="{x:Bind IsErrorStatus, Converter={StaticResource BoolToVisibility}}">
+                                                                                    <TextBlock Text="{x:Bind StatusText}"
+                                                                                               FontSize="11"
+                                                                                               FontWeight="SemiBold"
+                                                                                               Foreground="{ThemeResource HwDashNegativeTextBrush}" />
+                                                                                </Border>
+                                                                            </Grid>
+                                                                        </Grid>
+                                                                    </Button>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+
+                                                        <TextBlock Margin="20,10,20,16"
+                                                                   Text="未检测到该分组的信息"
+                                                                   FontSize="12"
+                                                                   Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                                   Visibility="{x:Bind HasNoFields, Converter={StaticResource BoolToVisibility}}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <!-- 尚未检测 / 未允许读取时的明细空态 -->
+                                    <Border Padding="20"
+                                            CornerRadius="12"
+                                            Background="{ThemeResource HwDashCardBrush}"
+                                            BorderBrush="{ThemeResource HwDashCardBorderBrush}"
+                                            BorderThickness="1"
+                                            Visibility="{x:Bind ViewModel.IsDashboardEmpty, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="尚未检测到硬件信息"
+                                                       FontSize="14"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{ThemeResource HwDashPrimaryTextBrush}" />
+                                            <TextBlock Text="允许读取硬件信息后，点击“重新检测”即可在此查看全部分组与字段。"
+                                                       FontSize="12"
+                                                       Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- 隐私说明（保留原文案） -->
+                                <TextBlock Text="{StaticResource HardwarePrivacyNoteText}"
+                                           FontSize="11"
+                                           Foreground="{ThemeResource HwDashTertiaryTextBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
     </Grid>
 </Page>

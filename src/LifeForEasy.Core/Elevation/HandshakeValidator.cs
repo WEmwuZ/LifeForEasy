@@ -33,7 +33,14 @@ public static class HandshakeValidator
     /// 计算请求签名。参与签名的内容覆盖每项的路径、名称、根键与值类型，
     /// 因此任何一项被篡改都会导致校验失败。
     /// </summary>
-    public static string Sign(string nonce, string operation, IEnumerable<ElevatedChange> changes)
+    public static string Sign(
+        string nonce,
+        string operation,
+        IEnumerable<ElevatedChange> changes,
+        string? snapshotDatabasePath = null,
+        string? snapshotRevertTweakId = null,
+        Guid? snapshotId = null,
+        string? snapshotReason = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(nonce);
         ArgumentException.ThrowIfNullOrWhiteSpace(operation);
@@ -51,7 +58,22 @@ public static class HandshakeValidator
                    .Append(change.Name).Append(':')
                    .Append(change.Value.Kind).Append(':')
                    .Append(change.Value.Number?.ToString() ?? "-").Append(':')
-                   .Append(change.Value.Text ?? "-");
+                   .Append(change.Value.Text ?? "-").Append(':')
+                   .Append(change.PriorValue?.Kind.ToString() ?? "-").Append(':')
+                   .Append(change.PriorValue?.Number?.ToString() ?? "-").Append(':')
+                   .Append(change.PriorValue?.Text ?? "-");
+        }
+
+        // 快照归属字段同样纳入签名：防止提权助手把快照写到未授权的路径或改标其它项。
+        if (!string.IsNullOrEmpty(snapshotDatabasePath)
+            || !string.IsNullOrEmpty(snapshotRevertTweakId)
+            || snapshotId is not null
+            || !string.IsNullOrEmpty(snapshotReason))
+        {
+            payload.Append("|snap:").Append(snapshotDatabasePath ?? "-");
+            payload.Append("|revert:").Append(snapshotRevertTweakId ?? "-");
+            payload.Append("|sid:").Append(snapshotId?.ToString("N") ?? "-");
+            payload.Append("|reason:").Append(snapshotReason ?? "-");
         }
 
         var bytes = Encoding.UTF8.GetBytes(payload.ToString());
@@ -64,14 +86,19 @@ public static class HandshakeValidator
         string nonce,
         string operation,
         IEnumerable<ElevatedChange> changes,
-        string signature)
+        string signature,
+        string? snapshotDatabasePath = null,
+        string? snapshotRevertTweakId = null,
+        Guid? snapshotId = null,
+        string? snapshotReason = null)
     {
         if (string.IsNullOrWhiteSpace(signature))
         {
             return false;
         }
 
-        var expected = Sign(nonce, operation, changes);
+        var expected = Sign(
+            nonce, operation, changes, snapshotDatabasePath, snapshotRevertTweakId, snapshotId, snapshotReason);
         var expectedBytes = Encoding.UTF8.GetBytes(expected);
         var actualBytes = Encoding.UTF8.GetBytes(signature);
 

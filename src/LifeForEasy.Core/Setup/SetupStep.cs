@@ -35,7 +35,13 @@ public static class SetupSteps
         IEnumerable<string>? interestedCategories,
         bool includeUnselected)
     {
-        var all = All.OrderBy(s => s.Order).Select(s => s.CategoryId).ToList();
+        // 兴趣筛选只涉及安全分类；深度系统步骤（IsAdvanced）不属于兴趣分类，
+        // 无论是否「展示未选择的内容」都不应出现在这里（深度项由进阶开关单独控制）。
+        var all = All
+            .Where(s => !s.IsAdvanced)
+            .OrderBy(s => s.Order)
+            .Select(s => s.CategoryId)
+            .ToList();
         if (includeUnselected)
         {
             return all;

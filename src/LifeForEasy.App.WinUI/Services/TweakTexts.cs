@@ -29,6 +29,9 @@ public static class TweakTexts
             ["Explorer.ShowFullPathInTitle"] = (
                 "标题栏显示完整路径",
                 "窗口标题显示完整路径，而不是仅显示文件夹名。"),
+            ["System.ShortcutMenu"] = (
+                "完整右键菜单",
+                "Windows 11 右键菜单默认折叠，需单击「显示更多选项」才进入完整菜单。此磁贴会向当前用户注册表写入两个 CLSID 启用项，让任意位置右键默认展开完整菜单，无需二次点击；写入前保存原值，可随时还原。写入后如未立即生效，重启资源管理器或重新登录即可。"),
             ["Performance.DisableTaskbarAnimations"] = (
                 "关闭任务栏动画",
                 "减少动画开销，切换窗口更干脆。"),

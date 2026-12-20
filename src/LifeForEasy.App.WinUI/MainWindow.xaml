@@ -51,6 +51,12 @@
                         <FontIcon Glyph="&#xE946;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!-- 社区教程：仅开发者模式且模块启用时可见，默认折叠；非开发者模式不暴露入口 -->
+                <NavigationViewItem x:Name="CommunityTutorialNavItem" Content="社区教程" Tag="community-tutorials" Visibility="Collapsed">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8F1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItemSeparator />
                 <NavigationViewItem Content="{StaticResource NavSettingsText}" Tag="settings">
                     <NavigationViewItem.Icon>

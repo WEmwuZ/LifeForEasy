@@ -14,7 +14,7 @@ public sealed class OptimizeStepViewModel : ObservableObject
     {
         Group = group;
         Options = group.Options
-            .Select(o => new TweakOptionViewModel(o.Definition, o.State, o.IsSelectedByDefault))
+            .Select(o => new TweakOptionViewModel(o.Definition, o.State))
             .ToList();
 
         // 磁贴风格按扁平选项列表展示，勾选变化由 OptimizeViewModel 统一汇总。
@@ -45,9 +45,6 @@ public sealed class OptimizeStepViewModel : ObservableObject
 
     /// <summary>该步骤下的配置项。</summary>
     public IReadOnlyList<TweakOptionViewModel> Options { get; }
-
-    /// <summary>该步骤已勾选数量。</summary>
-    public int SelectedCount => Options.Count(o => o.IsSelected);
 
     /// <summary>当前流程是否处于 OOBE。</summary>
     public bool IsOobe

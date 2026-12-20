@@ -18,6 +18,7 @@ public sealed partial class InterestsDialog : ContentDialog
     public InterestsDialog()
     {
         InitializeComponent();
+        Win11DialogChrome.ApplyOnLoaded(this);
         BuildTags();
     }
 
@@ -38,6 +39,7 @@ public sealed partial class InterestsDialog : ContentDialog
             var tag = new ToggleButton
             {
                 Content = $"{EmojiFor(step.CategoryId)} {ResolveTitle(step)}",
+                IsChecked = true,
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = HorizontalAlignment.Left,
                 MinHeight = 40,

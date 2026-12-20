@@ -8,17 +8,29 @@
 
     <Grid Padding="32,24,32,24" RowDefinitions="Auto,Auto,*,Auto">
 
-        <StackPanel Grid.Row="0" Spacing="6">
-            <TextBlock Text="显卡引导"
-                       Style="{StaticResource TitleTextBlockStyle}" />
-            <TextBlock Text="{x:Bind ViewModel.DetectedVendorText, Mode=OneWay}"
-                       Style="{StaticResource BodyTextBlockStyle}"
-                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-            <TextBlock Text="{x:Bind ViewModel.DualGpuNote, Mode=OneWay}"
+        <!-- 页头：左侧厂商识别；右上角开发者调试小字（仅开发者模拟时显示）。 -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" Spacing="6">
+                <TextBlock Text="显卡引导"
+                           Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.DetectedVendorText, Mode=OneWay}"
+                           Style="{StaticResource BodyTextBlockStyle}"
+                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock Text="{x:Bind ViewModel.DualGpuNote, Mode=OneWay}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+            <TextBlock Grid.Column="1"
+                       Text="{x:Bind ViewModel.DeveloperDebugNote}"
+                       Visibility="{x:Bind ViewModel.DeveloperDebugNoteVisibility, Mode=OneWay}"
                        Style="{StaticResource CaptionTextBlockStyle}"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       TextWrapping="Wrap" />
-        </StackPanel>
+                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                       TextWrapping="Wrap"
+                       TextAlignment="Right"
+                       VerticalAlignment="Top"
+                       MaxWidth="260" />
+        </Grid>
 
         <TextBlock Grid.Row="1"
                    Margin="0,8,0,16"
@@ -35,100 +47,310 @@
                            Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource LfeTextTertiaryBrush}" />
 
-                <ItemsRepeater ItemsSource="{x:Bind ViewModel.Sections, Mode=OneWay}">
-                    <ItemsRepeater.ItemTemplate>
-                        <DataTemplate x:DataType="vm:GuideSectionViewModel">
-                            <StackPanel Margin="0,0,0,8" Spacing="8">
-                                <TextBlock Text="{x:Bind Name}"
-                                           Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <InfoBar IsOpen="{x:Bind ViewModel.IsLimitedMode, Mode=OneWay}"
+                         IsClosable="False"
+                         Severity="Informational"
+                         Title="{x:Bind ViewModel.LimitedModeTitle}"
+                         Message="{x:Bind ViewModel.LimitedModeHint}" />
 
-                                <ItemsRepeater ItemsSource="{x:Bind Entries}">
-                                    <ItemsRepeater.ItemTemplate>
-                                        <DataTemplate x:DataType="vm:GuideEntryViewModel">
-                                            <Border Margin="0,0,0,8"
-                                                    Padding="20"
-                                                    CornerRadius="8"
-                                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                                    BorderThickness="1">
-                                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+                <!--
+                    ═══ 区域一：当前状态 ═══
+                    展示各个驱动（显示适配器）与厂商软件的安装情况；未安装项明确提示。
+                    状态类提醒（驱动异常/禁用、旧版软件建议、检测不完整、未开启许可等）也在此区。
+                -->
+                <Border x:Name="CurrentStatusSection"
+                        Padding="20"
+                        CornerRadius="12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="当前状态"
+                                   Style="{StaticResource BodyStrongTextBlockStyle}" />
 
-                                                    <StackPanel Grid.Row="0" Grid.Column="0"
-                                                                Orientation="Horizontal" Spacing="8">
-                                                        <TextBlock Text="{x:Bind Title}"
-                                                                   Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                                        <!--
-                                                            来源标签（官方预置 / 社区贡献）应始终可见，
-                                                            原来错误地绑到了 HasSecondary，导致社区贡献标注可能不显示。
-                                                        -->
-                                                        <Border Padding="6,1"
-                                                                CornerRadius="3"
-                                                                Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
-                                                            <TextBlock Text="{x:Bind SourceLabel}"
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.StatusNoticeItems, Mode=OneWay}">
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GpuNoticeItemViewModel">
+                                    <StackPanel Spacing="6" Margin="0,0,0,8">
+                                        <InfoBar IsOpen="True"
+                                                 IsClosable="False"
+                                                 Severity="{x:Bind Severity}"
+                                                 Title="{x:Bind Title}"
+                                                 Message="{x:Bind Detail}" />
+                                        <StackPanel Orientation="Horizontal"
+                                                    Spacing="8"
+                                                    Margin="0,0,0,4"
+                                                    Visibility="{x:Bind HasPrimaryUrl, Converter={StaticResource BoolToVisibility}}">
+                                            <Button Content="{x:Bind PrimaryButtonText}"
+                                                    Tag="{x:Bind PrimaryUrl}"
+                                                    Click="OnOpenUrlClick"
+                                                    Style="{StaticResource AccentButtonStyle}" />
+                                            <Button Content="{x:Bind SecondaryButtonText}"
+                                                    Tag="{x:Bind SecondaryUrl}"
+                                                    Click="OnOpenUrlClick"
+                                                    Visibility="{x:Bind HasSecondaryUrl, Converter={StaticResource BoolToVisibility}}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+
+                        <!-- 显示适配器驱动状态 -->
+                        <StackPanel Spacing="8"
+                                    Visibility="{x:Bind ViewModel.HasAdapters, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="显示适配器驱动"
+                                       Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.AdapterCards, Mode=OneWay}">
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:GpuAdapterCardViewModel">
+                                        <Border Margin="0,0,0,8"
+                                                Padding="16"
+                                                CornerRadius="8"
+                                                Background="Transparent"
+                                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                BorderThickness="1">
+                                            <StackPanel Spacing="6">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{x:Bind Name}"
+                                                               Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                                    <Border Padding="6,1"
+                                                            CornerRadius="3"
+                                                            Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                        <TextBlock Text="{x:Bind VendorText}"
+                                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock Text="{x:Bind StatusText}"
+                                                           Style="{StaticResource BodyTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeDangerTextBrush}"
+                                                           Visibility="{x:Bind IsProblem, Converter={StaticResource BoolToVisibility}}" />
+                                                <TextBlock Text="{x:Bind StatusText}"
+                                                           Style="{StaticResource BodyTextBlockStyle}"
+                                                           Visibility="{x:Bind IsProblem, Converter={StaticResource InverseBoolToVisibility}}" />
+                                                <TextBlock Text="{x:Bind Reason}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind DriverInfoText}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+
+                        <!-- 厂商软件安装情况：每项明确标出已安装 / 未安装 / 状态未知 -->
+                        <StackPanel Spacing="8"
+                                    Visibility="{x:Bind ViewModel.HasComponents, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="厂商软件安装情况"
+                                       Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <ItemsRepeater ItemsSource="{x:Bind ViewModel.ComponentCards, Mode=OneWay}">
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:GpuComponentCardViewModel">
+                                        <Border Margin="0,0,0,8"
+                                                Padding="16"
+                                                CornerRadius="8"
+                                                Background="Transparent"
+                                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                BorderThickness="1">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{x:Bind DisplayName}"
+                                                           Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                                <!-- 未安装（含可选组件）统一用警示色明确提示 -->
+                                                <TextBlock Text="{x:Bind StatusText}"
+                                                           Style="{StaticResource BodyTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeDangerTextBrush}"
+                                                           Visibility="{x:Bind IsProblem, Converter={StaticResource BoolToVisibility}}" />
+                                                <TextBlock Text="{x:Bind StatusText}"
+                                                           Style="{StaticResource BodyTextBlockStyle}"
+                                                           Visibility="{x:Bind IsProblem, Converter={StaticResource InverseBoolToVisibility}}" />
+                                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                                    <TextBlock Text="{x:Bind VersionText}"
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                               Visibility="{x:Bind HasVersion, Converter={StaticResource BoolToVisibility}}" />
+                                                    <TextBlock Text="{x:Bind NoteText}"
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                               Visibility="{x:Bind HasNote, Converter={StaticResource BoolToVisibility}}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+
+                        <TextBlock Text="{x:Bind ViewModel.CurrentStatusEmptyText, Mode=OneWay}"
+                                   Visibility="{x:Bind ViewModel.HasCurrentStatusContent, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!--
+                    ═══ 区域二：建议操作 ═══
+                    按当前状态过滤：常规模式仅展示未安装的驱动与厂商软件（已安装的不出现）；
+                    开发者调试模拟模式展示所选厂商的全部建议内容。
+                -->
+                <Border x:Name="SuggestedActionsSection"
+                        Padding="20"
+                        CornerRadius="12"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="建议操作"
+                                   Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                        <TextBlock Text="{x:Bind ViewModel.SuggestionsEmptyText, Mode=OneWay}"
+                                   Visibility="{x:Bind ViewModel.HasSuggestions, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap" />
+
+                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.SuggestionItems, Mode=OneWay}">
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GpuSuggestionItemViewModel">
+                                    <Border Margin="0,0,0,8"
+                                            Padding="16"
+                                            CornerRadius="8"
+                                            Background="Transparent"
+                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                            BorderThickness="1">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <StackPanel Grid.Column="0" Spacing="4">
+                                                <TextBlock Text="{x:Bind Title}"
+                                                           Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                                <TextBlock Text="{x:Bind Detail}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1"
+                                                        Orientation="Horizontal"
+                                                        Spacing="8"
+                                                        VerticalAlignment="Center">
+                                                <Button Content="{x:Bind SecondaryButtonText}"
+                                                        Tag="{x:Bind SecondaryUrl}"
+                                                        Click="OnOpenUrlClick"
+                                                        Visibility="{x:Bind HasSecondaryUrl, Converter={StaticResource BoolToVisibility}}" />
+                                                <Button Content="{x:Bind PrimaryButtonText}"
+                                                        Tag="{x:Bind PrimaryUrl}"
+                                                        Click="OnOpenUrlClick"
+                                                        Style="{StaticResource AccentButtonStyle}"
+                                                        Visibility="{x:Bind HasPrimaryUrl, Converter={StaticResource BoolToVisibility}}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </StackPanel>
+                </Border>
+
+                <!-- 原有静态引导资料（延伸阅读，不参与安装状态过滤）。 -->
+                <StackPanel Spacing="8">
+                    <TextBlock Text="显卡引导资料"
+                               Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.Sections, Mode=OneWay}">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="vm:GuideSectionViewModel">
+                                <StackPanel Margin="0,0,0,8" Spacing="8">
+                                    <TextBlock Text="{x:Bind Name}"
+                                               Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                                    <ItemsRepeater ItemsSource="{x:Bind Entries}">
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:GuideEntryViewModel">
+                                                <Border Margin="0,0,0,8"
+                                                        Padding="20"
+                                                        CornerRadius="8"
+                                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                        BorderThickness="1">
+                                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+
+                                                        <StackPanel Grid.Row="0" Grid.Column="0"
+                                                                    Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock Text="{x:Bind Title}"
+                                                                       Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                                            <Border Padding="6,1"
+                                                                    CornerRadius="3"
+                                                                    Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                                <TextBlock Text="{x:Bind SourceLabel}"
+                                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                                            </Border>
+                                                            <TextBlock Text="{x:Bind RiskLabel}"
+                                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                                       Foreground="{ThemeResource LfeDangerTextBrush}"
+                                                                       VerticalAlignment="Center"
+                                                                       Visibility="{x:Bind ShowRisk, Converter={StaticResource BoolToVisibility}}" />
+                                                        </StackPanel>
+
+                                                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                                                   Text="{x:Bind Body}"
+                                                                   TextWrapping="Wrap"
+                                                                   Style="{StaticResource BodyTextBlockStyle}"
+                                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                                                        <StackPanel Grid.Row="2" Grid.Column="0"
+                                                                    Orientation="Horizontal" Spacing="12">
+                                                            <TextBlock Text="{x:Bind Contributor}"
                                                                        Style="{StaticResource CaptionTextBlockStyle}"
                                                                        Foreground="{ThemeResource LfeTextTertiaryBrush}" />
-                                                        </Border>
-                                                        <TextBlock Text="{x:Bind RiskLabel}"
-                                                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                                                   Foreground="{ThemeResource LfeDangerTextBrush}"
-                                                                   VerticalAlignment="Center"
-                                                                   Visibility="{x:Bind ShowRisk, Converter={StaticResource BoolToVisibility}}" />
-                                                    </StackPanel>
+                                                            <TextBlock Text="{x:Bind VerifiedText}"
+                                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                                       Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                                            <TextBlock Text="{x:Bind StaleText}"
+                                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                                       Foreground="{ThemeResource LfeDangerTextBrush}" />
+                                                        </StackPanel>
 
-                                                    <TextBlock Grid.Row="1" Grid.Column="0"
-                                                               Text="{x:Bind Body}"
-                                                               TextWrapping="Wrap"
-                                                               Style="{StaticResource BodyTextBlockStyle}"
-                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                        <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="4"
+                                                                    Orientation="Horizontal" Spacing="8"
+                                                                    VerticalAlignment="Center">
+                                                            <Button Content="{x:Bind SecondaryText}"
+                                                                    Click="OnOpenSecondaryClick"
+                                                                    Tag="{x:Bind}"
+                                                                    Visibility="{x:Bind HasSecondary, Converter={StaticResource BoolToVisibility}}" />
+                                                            <Button Content="官方页面"
+                                                                    Click="OnOpenOfficialClick"
+                                                                    Tag="{x:Bind}"
+                                                                    Style="{StaticResource AccentButtonStyle}" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
 
-                                                    <StackPanel Grid.Row="2" Grid.Column="0"
-                                                                Orientation="Horizontal" Spacing="12">
-                                                        <TextBlock Text="{x:Bind Contributor}"
-                                                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
-                                                        <TextBlock Text="{x:Bind VerifiedText}"
-                                                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
-                                                        <TextBlock Text="{x:Bind StaleText}"
-                                                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                                                   Foreground="{ThemeResource LfeDangerTextBrush}" />
-                                                    </StackPanel>
-
-                                                    <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="4"
-                                                                Orientation="Horizontal" Spacing="8"
-                                                                VerticalAlignment="Center">
-                                                        <Button Content="{x:Bind SecondaryText}"
-                                                                Click="OnOpenSecondaryClick"
-                                                                Tag="{x:Bind}"
-                                                                Visibility="{x:Bind HasSecondary, Converter={StaticResource BoolToVisibility}}" />
-                                                        <Button Content="官方页面"
-                                                                Click="OnOpenOfficialClick"
-                                                                Tag="{x:Bind}"
-                                                                Style="{StaticResource AccentButtonStyle}" />
-                                                    </StackPanel>
-                                                </Grid>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsRepeater.ItemTemplate>
-                                </ItemsRepeater>
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsRepeater.ItemTemplate>
-                </ItemsRepeater>
-
-                <TextBlock Text="{x:Bind ViewModel.NoContentText, Mode=OneWay}"
-                           Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
-                           Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
-                           TextWrapping="Wrap" />
+                    <TextBlock Text="{x:Bind ViewModel.NoContentText, Mode=OneWay}"
+                               Visibility="{x:Bind ViewModel.HasContent, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
 
-        <TextBlock Grid.Row="3"
+        <TextBlock x:Name="DebugStatusText"
+                   Grid.Row="3"
                    Margin="0,12,0,0"
                    Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
                    Style="{StaticResource CaptionTextBlockStyle}"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   TextTrimming="CharacterEllipsis" />
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed" />
     </Grid>
 </Page>

@@ -78,6 +78,84 @@ public static class WritableDatabasePath
             || IsUnder(directory, windows);
     }
 
+    /// <summary>
+    /// 校验提权请求里携带的快照数据库路径：必须是当前用户可写的用户目录下的
+    /// <c>LifeForEasy\snapshots.db</c>，且不能落在 Program Files / ProgramData / Windows。
+    /// 防止提权助手被诱导到任意位置创建或写入数据库文件。
+    /// </summary>
+    public static bool IsAllowedUserDatabasePath(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            return false;
+        }
+
+        string fullPath;
+        try
+        {
+            fullPath = Path.GetFullPath(path.Trim());
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
+
+        if (!string.Equals(Path.GetFileName(fullPath), DatabaseFileName, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var directory = Path.GetDirectoryName(fullPath);
+        if (string.IsNullOrWhiteSpace(directory) || IsProtected(directory))
+        {
+            return false;
+        }
+
+        // 约定的目录结构是 <用户目录>\LifeForEasy\snapshots.db。
+        var folderName = Path.GetFileName(directory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+        if (!string.Equals(folderName, "LifeForEasy", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var roots = new List<string?>();
+        try
+        {
+            roots.Add(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+            roots.Add(Environment.GetEnvironmentVariable("LOCALAPPDATA"));
+            roots.Add(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
+            roots.Add(Environment.GetEnvironmentVariable("APPDATA"));
+        }
+        catch (Exception)
+        {
+            // 取不到环境目录时不据此放行。
+        }
+
+        foreach (var raw in roots)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                continue;
+            }
+
+            try
+            {
+                var root = Path.GetFullPath(raw.Trim());
+                var normalizedRoot = root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                if (fullPath.StartsWith(normalizedRoot, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+                // 忽略不可用的候选根目录。
+            }
+        }
+
+        return false;
+    }
+
     private static bool IsUnder(string path, string? parent)
         => !string.IsNullOrWhiteSpace(parent)
             && path.StartsWith(Path.GetFullPath(parent.Trim()), StringComparison.OrdinalIgnoreCase);

@@ -16,16 +16,9 @@
 
             <x:String x:Key="CommonBackText">上一步</x:String>
             <x:String x:Key="CommonNextText">下一步</x:String>
-            <x:String x:Key="CommonApplyText">应用更改</x:String>
-            <x:String x:Key="CommonRollbackText">全部还原</x:String>
             <x:String x:Key="CommonRefreshText">重新检测</x:String>
 
             <x:String x:Key="HardwareTitleText">硬件信息</x:String>
-            <x:String x:Key="HardwareCpuText">处理器</x:String>
-            <x:String x:Key="HardwareMemoryText">内存</x:String>
-            <x:String x:Key="HardwareOsText">系统</x:String>
-            <x:String x:Key="HardwareGpuText">显卡</x:String>
-            <x:String x:Key="HardwareNoGpuText">未检测到显卡信息</x:String>
             <x:String x:Key="HardwareDetectingText">正在检测硬件…</x:String>
             <x:String x:Key="HardwarePrivacyNoteText">以上信息仅在本机读取，不会上传。</x:String>
 

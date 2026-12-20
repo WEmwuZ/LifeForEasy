@@ -8,7 +8,9 @@ public sealed record GpuInfo(
     string? DriverVersion = null,
     string? DriverDate = null,
     bool IsIntegrated = false,
-    long? AdapterRamBytes = null)
+    long? AdapterRamBytes = null,
+    long? DedicatedVideoMemoryBytes = null,
+    string? MemorySource = null)
 {
     /// <summary>是否有可展示的厂商引导内容。</summary>
     public bool HasVendorGuide => Vendor is GpuVendor.Nvidia or GpuVendor.Amd or GpuVendor.Intel;

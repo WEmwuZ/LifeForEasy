@@ -1,3 +1,4 @@
+using LifeForEasy.App.WinUI.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -19,6 +20,9 @@ public sealed partial class PrivacyDialog : ContentDialog
     public PrivacyDialog()
     {
         InitializeComponent();
+        PrivacyPolicyLink.NavigateUri = new Uri(AppLinks.PrivacyPolicyUrl);
+        ContactEmailLink.NavigateUri = new Uri(AppLinks.ContactEmailUri);
+        Win11DialogChrome.ApplyOnLoaded(this);
         Loaded += OnLoaded;
     }
 

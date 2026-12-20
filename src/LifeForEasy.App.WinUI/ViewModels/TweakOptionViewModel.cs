@@ -6,13 +6,18 @@ namespace LifeForEasy.App.WinUI.ViewModels;
 /// <summary>单个配置项的展示模型。</summary>
 public sealed class TweakOptionViewModel : ObservableObject
 {
-    private bool _isSelected;
+    private bool _isFavorite;
+    private bool _isHidden;
 
-    public TweakOptionViewModel(TweakDefinition definition, TweakState state, bool isSelected)
+    public TweakOptionViewModel(TweakDefinition definition, TweakState state)
     {
         Definition = definition;
         State = state;
-        _isSelected = isSelected;
+
+        // 收藏与隐藏是用户偏好，重建计划时按持久化列表恢复。
+        var preferences = AppServices.Current.Preferences;
+        _isFavorite = preferences.FavoriteTweaks.Contains(definition.Id, StringComparer.Ordinal);
+        _isHidden = preferences.HiddenTweaks.Contains(definition.Id, StringComparer.Ordinal);
     }
 
     /// <summary>配置项定义。</summary>
@@ -28,6 +33,7 @@ public sealed class TweakOptionViewModel : ObservableObject
         OnPropertyChanged(nameof(State));
         OnPropertyChanged(nameof(ChangeText));
         OnPropertyChanged(nameof(IsApplied));
+        OnPropertyChanged(nameof(OperationText));
     }
 
     /// <summary>配置项 Id。</summary>
@@ -124,19 +130,59 @@ public sealed class TweakOptionViewModel : ObservableObject
     /// <summary>是否为深度项，用于详情页标签展示。</summary>
     public bool IsDeep => Definition.Risk == RiskLevel.Deep;
 
+    /// <summary>是否为完整右键菜单磁贴（详情文案说明两条注册表值的写入）。</summary>
+    public bool IsSystemMenuTile => IsSystemMenuTweak(Definition);
+
+    /// <summary>是否为一次性触发型委托项：无注册表绑定、无需管理员权限。</summary>
+    public bool IsInstantAction => IsInstantTweak(Definition);
+
+    /// <summary>根据定义判断是否为完整右键菜单磁贴。</summary>
+    public static bool IsSystemMenuTweak(TweakDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        return string.Equals(definition.Id, Core.Tweaks.BuiltIn.SystemMenuTweak.Id, StringComparison.Ordinal);
+    }
+
     /// <summary>
-    /// 详细信息：实际操作内容。把注册表目标值转成可读描述。
+    /// 根据定义判断是否为非提权委托式项：Binding 为空且不需要管理员权限。
+    /// 这类项直接用户态执行、不弹 UAC，确认弹窗与预览文案也不应声称需要管理员权限。
+    /// </summary>
+    public static bool IsInstantTweak(TweakDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        return definition.Binding is null && !definition.RequiresElevation;
+    }
+
+    /// <summary>
+    /// 详细信息：执行内容。把注册表目标值转成可读描述。
+    /// 完整右键菜单磁贴写入两条注册表值；一次性委托项没有注册表写入，改为说明触发行为。
     /// </summary>
     public string OperationText
     {
         get
         {
-            var target = State.TargetValueText ?? Definition.Binding?.TargetDisplayText ?? "目标值";
-            return $"将设置「{target}」写入系统。应用前会先保存当前值到快照，随时可以一键还原。";
+            if (IsSystemMenuTile)
+            {
+                return "在当前用户注册表的 Classes\\CLSID 下写入两个 InprocServer32 的(默认)值（均为空字符串），启用 Windows 经典完整右键菜单。应用前会先保存这两个值的原始值到快照，随时可以一键还原。";
+            }
+
+            if (Definition.Binding is null)
+            {
+                var target = State.TargetValueText ?? "执行操作";
+                return $"立即执行「{target}」。该项为一次性操作，不写入系统设置，无需管理员权限，也不会生成可还原的快照。";
+            }
+
+            var bindingTarget = State.TargetValueText ?? Definition.Binding.TargetDisplayText ?? "目标值";
+            if (Definition.AdditionalBindings.Count > 0)
+            {
+                return $"将 {Definition.AllBindings.Count} 个注册表值设置为「{bindingTarget}」并写入系统。应用前会先保存全部原始值到快照，随时可以一键还原。";
+            }
+
+            return $"将设置「{bindingTarget}」写入系统。应用前会先保存当前值到快照，随时可以一键还原。";
         }
     }
 
-    /// <summary>详细信息：效果是什么。</summary>
+    /// <summary>详细信息：效果。</summary>
     public string EffectText => Summary;
 
     /// <summary>
@@ -167,19 +213,20 @@ public sealed class TweakOptionViewModel : ObservableObject
     /// <summary>是否已应用。</summary>
     public bool IsApplied => State.IsApplied;
 
-    /// <summary>是否勾选。</summary>
-    public bool IsSelected
+    /// <summary>是否被用户收藏（磁贴显示星标并排在前面）。</summary>
+    public bool IsFavorite
     {
-        get => _isSelected;
+        get => _isFavorite;
         set
         {
-            if (SetField(ref _isSelected, value))
-            {
-                SelectionChanged?.Invoke(this, EventArgs.Empty);
-            }
+            SetField(ref _isFavorite, value);
         }
     }
 
-    /// <summary>勾选状态变化事件。</summary>
-    public event EventHandler? SelectionChanged;
+    /// <summary>是否被用户隐藏（不在优化功能页显示，可在设置中重新开启）。</summary>
+    public bool IsHidden
+    {
+        get => _isHidden;
+        set => SetField(ref _isHidden, value);
+    }
 }

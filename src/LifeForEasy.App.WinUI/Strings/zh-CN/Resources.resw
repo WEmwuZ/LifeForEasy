@@ -47,7 +47,7 @@
   </data>
 
   <data name="Welcome.Title" xml:space="preserve">
-    <value>先按你的习惯把系统配好</value>
+    <value>首次使用</value>
   </data>
   <data name="Welcome.Body" xml:space="preserve">
     <value>“LifeForEasy” 是一个使用 Vibecoding 编程的 Windows 初始化工具，其主要目的是方便 PC 用户在首次启用时能更好地自定义你的 PC，并且查找社区分享的有关技术内容。</value>
@@ -56,7 +56,7 @@
     <value>让我们开始</value>
   </data>
   <data name="Welcome.Skip" xml:space="preserve">
-    <value>跳过</value>
+    <value>跳过初始化</value>
   </data>
   <data name="Welcome.SkipHint" xml:space="preserve">
     <value>跳过后不会修改任何系统设置</value>
@@ -136,6 +136,12 @@
   </data>
   <data name="Tweak.ShowFullPathInTitle.Summary" xml:space="preserve">
     <value>窗口标题显示完整路径，而不是仅显示文件夹名。</value>
+  </data>
+  <data name="Tweak.SystemMenu.Name" xml:space="preserve">
+    <value>完整右键菜单</value>
+  </data>
+  <data name="Tweak.SystemMenu.Summary" xml:space="preserve">
+    <value>Windows 11 右键菜单默认折叠，需单击「显示更多选项」才进入完整菜单。此磁贴会向当前用户注册表写入两个 CLSID 启用项，让任意位置右键默认展开完整菜单，无需二次点击；写入前保存原值，可随时还原。写入后如未立即生效，重启资源管理器或重新登录即可。</value>
   </data>
   <data name="Tweak.DisableTaskbarAnimations.Name" xml:space="preserve">
     <value>关闭任务栏动画</value>

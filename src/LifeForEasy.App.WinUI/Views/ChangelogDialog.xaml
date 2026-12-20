@@ -8,72 +8,91 @@
     CloseButtonText="关闭"
     DefaultButton="Close">
 
-        <!-- 用 MinWidth 而非固定 Width，避免对话框压窄时文字被截断 -->
-    <Grid MinWidth="480" MaxHeight="520">
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <ItemsRepeater ItemsSource="{x:Bind Versions}">
-                <ItemsRepeater.ItemTemplate>
-                    <DataTemplate x:DataType="vm:VersionEntryViewModel">
-                        <StackPanel Margin="0,0,0,20" Spacing="10">
+    <!--
+        布局约定（勿改回固定 Width/Height）：
+          1. 本 Content 只放一个占满剩余高度的 ScrollViewer，不写死宽高；
+          2. 弹窗实际宽高由代码按 XamlRoot.Size（DIP，已含 DPI 缩放）计算，
+             写入模板的 ContentRoot；标题与底部按钮由 ContentDialog 模板固定，
+             列表区占中间全部剩余高度并在内部滚动；
+          3. 滚动条常驻（Visible）并预留 20px 内边距，避免出现/消失时宽度跳动；
+          4. 外层模板滚动区在代码里禁用滚动，滚轮只滚动列表，永不带动窗口或标题/按钮。
+    -->
+    <Grid x:Name="RootGrid"
+          MinWidth="0"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Stretch">
+        <ScrollViewer x:Name="HistoryScrollViewer"
+                      VerticalScrollBarVisibility="Visible"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollMode="Auto"
+                      HorizontalScrollMode="Disabled"
+                      VerticalAlignment="Stretch"
+                      HorizontalAlignment="Stretch">
+            <Grid Padding="0,0,20,0">
+                <ItemsRepeater ItemsSource="{x:Bind Versions}">
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:VersionEntryViewModel">
+                            <StackPanel Margin="0,0,0,20" Spacing="10">
 
-                            <!-- 版本号 + 当前标记 -->
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock Text="{x:Bind DisplayVersion}"
-                                           Style="{StaticResource SubtitleTextBlockStyle}" />
-                                <Border Padding="8,2"
-                                        CornerRadius="4"
-                                        VerticalAlignment="Center"
-                                        Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}"
-                                        Visibility="{x:Bind IsCurrent, Converter={StaticResource BoolToVisibility}}">
-                                    <TextBlock Text="当前版本"
+                                <!-- 版本号 + 当前标记 + 发布日期 -->
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10" MinWidth="0">
+                                    <TextBlock Grid.Column="0"
+                                               Text="{x:Bind DisplayVersion}"
+                                               Style="{StaticResource SubtitleTextBlockStyle}"
+                                               TextWrapping="Wrap" />
+                                    <Border Grid.Column="1" Padding="8,2"
+                                            CornerRadius="4"
+                                            VerticalAlignment="Center"
+                                            Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}"
+                                            Visibility="{x:Bind IsCurrent, Converter={StaticResource BoolToVisibility}}">
+                                        <TextBlock Text="当前版本"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                    </Border>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind ReleasedText}"
                                                Style="{StaticResource CaptionTextBlockStyle}"
-                                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
-                                </Border>
-                                <TextBlock Text="{x:Bind ReleasedText}"
-                                           Style="{StaticResource CaptionTextBlockStyle}"
-                                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
-                                           VerticalAlignment="Center" />
+                                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+
+                                <!-- 变更分组 -->
+                                <ItemsRepeater ItemsSource="{x:Bind Sections}">
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ChangeSectionViewModel">
+                                            <StackPanel Margin="0,0,0,12" Spacing="6">
+                                                <TextBlock Text="{x:Bind Heading}"
+                                                           Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                           TextWrapping="Wrap" />
+
+                                                <ItemsRepeater ItemsSource="{x:Bind Items}">
+                                                    <ItemsRepeater.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ChangeItemViewModel">
+                                                            <Grid Margin="0,0,0,5"
+                                                                  ColumnDefinitions="Auto,*"
+                                                                  ColumnSpacing="8"
+                                                                  MinWidth="0">
+                                                                <TextBlock Grid.Column="0"
+                                                                           Text="{x:Bind Marker}"
+                                                                           FontFamily="Consolas"
+                                                                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                                                <TextBlock Grid.Column="1"
+                                                                           Text="{x:Bind Title}"
+                                                                           TextWrapping="Wrap"
+                                                                           TextTrimming="None"
+                                                                           Style="{StaticResource BodyTextBlockStyle}" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsRepeater.ItemTemplate>
+                                                </ItemsRepeater>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
                             </StackPanel>
-
-                            <!-- 变更分组 -->
-                            <ItemsRepeater ItemsSource="{x:Bind Sections}">
-                                <ItemsRepeater.ItemTemplate>
-                                    <DataTemplate x:DataType="vm:ChangeSectionViewModel">
-                                        <StackPanel Margin="0,0,0,12" Spacing="6">
-                                            <TextBlock Text="{x:Bind Heading}"
-                                                       Style="{StaticResource BodyStrongTextBlockStyle}" />
-
-                                            <ItemsRepeater ItemsSource="{x:Bind Items}">
-                                                <ItemsRepeater.ItemTemplate>
-                                                    <DataTemplate x:DataType="vm:ChangeItemViewModel">
-                                                        <!--
-                                                            只展示变更标题，不再展示详细说明。
-                                                            原因：说明文字过长会让更新历史难以快速扫读，
-                                                            具体细节保留在项目文档里。
-                                                        -->
-                                                        <Grid Margin="0,0,0,5"
-                                                              ColumnDefinitions="Auto,*"
-                                                              ColumnSpacing="8">
-                                                            <TextBlock Grid.Column="0"
-                                                                       Text="{x:Bind Marker}"
-                                                                       FontFamily="Consolas"
-                                                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                                                            <TextBlock Grid.Column="1"
-                                                                       Text="{x:Bind Title}"
-                                                                       TextWrapping="Wrap"
-                                                                       Style="{StaticResource BodyTextBlockStyle}" />
-                                                        </Grid>
-                                                    </DataTemplate>
-                                                </ItemsRepeater.ItemTemplate>
-                                            </ItemsRepeater>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ItemsRepeater.ItemTemplate>
-                            </ItemsRepeater>
-                        </StackPanel>
-                    </DataTemplate>
-                </ItemsRepeater.ItemTemplate>
-            </ItemsRepeater>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+            </Grid>
         </ScrollViewer>
     </Grid>
 </ContentDialog>

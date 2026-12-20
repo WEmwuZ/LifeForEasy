@@ -1,7 +1,8 @@
 namespace LifeForEasy.Core.News;
 
 /// <summary>
-/// 新闻组件用户偏好。"不再提醒"只作用于跳转外部链接的确认弹窗。
+/// 新闻组件用户偏好。SuppressOpenConfirmation 为历史确认弹窗的兼容字段，
+/// 当前点击新闻直接打开原文，界面不再弹出新闻预览或跳转确认弹窗。
 /// </summary>
 public sealed class NewsPreferences
 {

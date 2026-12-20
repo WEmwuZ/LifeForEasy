@@ -4,15 +4,15 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:LifeForEasy.App.WinUI.ViewModels"
-    PrimaryButtonText="启用此优化"
-    SecondaryButtonText="返回"
-    DefaultButton="Secondary">
+    PrimaryButtonText="立即执行"
+    CloseButtonText="取消"
+    DefaultButton="Close">
 
     <!--
-        磁贴布局的详细信息界面。
+        磁贴布局的详细信息与确认界面。
         结构分区：顶部标签（类别 + 风险等级）→ 标题 → 分隔线 → 正文卡片
-        （实际操作内容、效果是什么）。主按钮「启用此优化」直接勾选该项，
-        副按钮「返回」不改动。
+        （执行内容、效果）→ 确认提示。
+        主按钮「立即执行」或「还原」由代码按磁贴当前状态决定，副按钮「取消」不改动。
     -->
     <ScrollViewer MaxHeight="520"
                   HorizontalScrollBarVisibility="Disabled"
@@ -57,7 +57,7 @@
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                         BorderThickness="1">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="实际操作内容"
+                        <TextBlock Text="执行内容"
                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock x:Name="OperationText"
                                    Style="{StaticResource BodyTextBlockStyle}"
@@ -72,10 +72,27 @@
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                         BorderThickness="1">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="效果是什么"
+                        <TextBlock Text="效果"
                                    Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock x:Name="EffectText"
                                    Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="14,12"
+                        CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Name="IsDeepHint"
+                                   Text="此项需要管理员权限"
+                                   Style="{StaticResource BodyStrongTextBlockStyle}"
+                                   Visibility="Collapsed" />
+                        <TextBlock x:Name="ActionHintText"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    TextWrapping="Wrap" />
                     </StackPanel>

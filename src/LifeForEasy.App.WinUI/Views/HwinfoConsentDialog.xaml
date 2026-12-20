@@ -14,7 +14,7 @@
         即使申请管理员权限或开启深度功能也不会放行。
     -->
     <StackPanel Spacing="12" MinWidth="440">
-        <TextBlock Text="允许 LifeForEasy 读取你的硬件信息（处理器、内存、显卡等），以提供更有针对性的进阶系统知识。"
+        <TextBlock Text="允许 LifeForEasy 在本机读取硬件信息（处理器、内存、主板、存储、显示适配器与显示器、系统版本与安全状态等，以页面显示为准），用于展示硬件详情和提供显卡/驱动建议。这些信息不会上传。"
                    TextWrapping="Wrap"
                    Style="{StaticResource BodyTextBlockStyle}" />
     </StackPanel>

@@ -10,9 +10,12 @@ namespace LifeForEasy.Core.Snapshots;
 /// </summary>
 public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
 {
-    private readonly SqliteConnection _connection;
+    private SqliteConnection _connection;
     private readonly object _gate = new();
     private bool _disposed;
+
+    /// <summary>已解析的数据库绝对路径。供提权进程在同一路径上写库。</summary>
+    public string DatabasePath { get; }
 
     /// <summary>
     /// 用指定数据库文件路径创建。目录不存在时自动创建。
@@ -24,6 +27,7 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
         ArgumentException.ThrowIfNullOrWhiteSpace(databasePath);
 
         var fullPath = Path.GetFullPath(databasePath);
+        DatabasePath = fullPath;
         var directory = Path.GetDirectoryName(fullPath);
         if (!string.IsNullOrEmpty(directory))
         {
@@ -37,11 +41,47 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
         {
             DataSource = fullPath,
             Mode = SqliteOpenMode.ReadWriteCreate,
+            // 默认 30 秒忙等待：主进程与提权助手可能同时访问同一库文件，
+            // 没有忙等待会直接返回 database is locked，表现为“写库失败”。
+            DefaultTimeout = 30,
         };
 
-        _connection = new SqliteConnection(builder.ToString());
-        _connection.Open();
-        Initialize();
+        _connection = OpenConnection(builder.ToString());
+    }
+
+    private SqliteConnection OpenConnection(string connectionString)
+    {
+        var connection = new SqliteConnection(connectionString);
+        connection.Open();
+        using (var pragma = connection.CreateCommand())
+        {
+            pragma.CommandText = "PRAGMA busy_timeout=30000;";
+            pragma.ExecuteNonQuery();
+        }
+
+        Initialize(connection);
+        return connection;
+    }
+
+    /// <summary>
+    /// 重建连接并重新读取数据库。提权助手在管理员进程中写入快照后调用，
+    /// 避免主进程继续复用旧连接或旧读取状态。
+    /// </summary>
+    public void Reopen()
+    {
+        ThrowIfDisposed();
+
+        lock (_gate)
+        {
+            _connection.Dispose();
+            var builder = new SqliteConnectionStringBuilder
+            {
+                DataSource = DatabasePath,
+                Mode = SqliteOpenMode.ReadWriteCreate,
+                DefaultTimeout = 30,
+            };
+            _connection = OpenConnection(builder.ToString());
+        }
     }
 
     /// <summary>文件被勾了「只读」时 SQLite 会以只读库打开，写入时报 SQLITE_READONLY。</summary>
@@ -77,9 +117,9 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
         }
     }
 
-    private void Initialize()
+    private static void Initialize(SqliteConnection connection)
     {
-        using var command = _connection.CreateCommand();
+        using var command = connection.CreateCommand();
         command.CommandText = """
             PRAGMA journal_mode=WAL;
 
@@ -103,6 +143,39 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
                 ON SnapshotEntry(SnapshotId);
             """;
         command.ExecuteNonQuery();
+
+        // 旧库升级：多值绑定项需要额外保存附加绑定的原始值。
+        // 已有数据库没有该列时补列；旧行该列为 NULL，读取后视为空列表。
+        EnsureColumn(connection, "SnapshotEntry", "AdditionalPriorJson", "TEXT NULL");
+    }
+
+    /// <summary>确保表上存在指定列；不存在则追加。表名/列名均为内部常量，不接受外部输入。</summary>
+    private static void EnsureColumn(
+        SqliteConnection connection, string table, string column, string definition)
+    {
+        var exists = false;
+        using (var info = connection.CreateCommand())
+        {
+            info.CommandText = $"PRAGMA table_info({table});";
+            using var reader = info.ExecuteReader();
+            while (reader.Read())
+            {
+                if (string.Equals(reader.GetString(1), column, StringComparison.OrdinalIgnoreCase))
+                {
+                    exists = true;
+                    break;
+                }
+            }
+        }
+
+        if (exists)
+        {
+            return;
+        }
+
+        using var alter = connection.CreateCommand();
+        alter.CommandText = $"ALTER TABLE {table} ADD COLUMN {column} {definition};";
+        alter.ExecuteNonQuery();
     }
 
     /// <summary>保存快照。同 Id 覆盖。</summary>
@@ -145,14 +218,19 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
                 insert.Transaction = transaction;
                 insert.CommandText = """
                     INSERT INTO SnapshotEntry
-                        (SnapshotId, TweakId, PriorJson, AppliedAt, IsReverted)
-                    VALUES ($sid, $tid, $prior, $appliedAt, $reverted);
+                        (SnapshotId, TweakId, PriorJson, AppliedAt, IsReverted, AdditionalPriorJson)
+                    VALUES ($sid, $tid, $prior, $appliedAt, $reverted, $extraPrior);
                     """;
                 insert.Parameters.AddWithValue("$sid", snapshot.Id.ToString());
                 insert.Parameters.AddWithValue("$tid", entry.TweakId);
                 insert.Parameters.AddWithValue("$prior", entry.PriorValue.ToJson());
                 insert.Parameters.AddWithValue("$appliedAt", entry.AppliedAt.ToString("O"));
                 insert.Parameters.AddWithValue("$reverted", entry.IsReverted ? 1 : 0);
+                insert.Parameters.AddWithValue(
+                    "$extraPrior",
+                    entry.AdditionalPriorValues.Count == 0
+                        ? DBNull.Value
+                        : Snapshot.SerializeRawValues(entry.AdditionalPriorValues));
                 insert.ExecuteNonQuery();
             }
 
@@ -252,7 +330,7 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
 
         using var command = _connection.CreateCommand();
         command.CommandText = """
-            SELECT TweakId, PriorJson, AppliedAt, IsReverted
+            SELECT TweakId, PriorJson, AppliedAt, IsReverted, AdditionalPriorJson
             FROM SnapshotEntry
             WHERE SnapshotId = $id
             ORDER BY AppliedAt ASC;
@@ -268,6 +346,9 @@ public sealed class SqliteSnapshotStore : ISnapshotStore, IDisposable
                 DateTimeOffset.Parse(reader.GetString(2)))
             {
                 IsReverted = reader.GetInt32(3) != 0,
+                AdditionalPriorValues = reader.IsDBNull(4)
+                    ? []
+                    : Snapshot.ParseRawValues(reader.GetString(4)),
             });
         }
 

@@ -547,12 +547,12 @@
       <h2 id="zh-title">LifeForEasy 隐私政策</h2>
 
       <p>本隐私政策由 LifeForEasy 项目维护者（GitHub：<a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>，以下称“我们”或“运营者”）发布，适用于 LifeForEasy Windows 桌面应用（包括通过 Microsoft Store 获取的版本以及功能相同的其他官方分发版本，以下称“本应用”）。</p>
-      <p class="doc-meta">政策版本：2026-12-20 · 对应应用版本：A0.021-Fix1 及后续版本（如果功能、数据处理方式或第三方服务发生实质变化，我们会更新本页面并同步修改生效日期）。</p>
+      <p class="doc-meta">政策版本：2026-12-20 · 对应应用版本：A0.022-Release 及后续版本（如果功能、数据处理方式或第三方服务发生实质变化，我们会更新本页面并同步修改生效日期）。</p>
 
       <div class="keypoints" aria-label="隐私要点">
         <div class="keypoint"><strong>无账号、无广告、无遥测</strong>本应用不要求注册或登录，不接入广告、统计分析或崩溃上报 SDK，也不会把你的信息上传到我们运营的服务器。</div>
         <div class="keypoint"><strong>本地数据由你掌控</strong>应用偏好、优化原始值快照以及硬件与显卡检测结果只在本机处理；快照用于还原优化项。卸载后部分本地文件可能残留，可按第 5 节手动清除。</div>
-        <div class="keypoint"><strong>联网范围有限</strong>应用主动发起的网络请求是获取公开 RSS 科技资讯；软件导航和“打开原文”只在你点击后调用浏览器或 Microsoft Store 打开外部页面。</div>
+        <div class="keypoint"><strong>联网范围有限</strong>只有启用科技资讯模块时，应用才通过 HTTPS 获取公开 RSS 科技资讯；关闭模块即停止后续刷新。软件导航和“打开原文”只在你点击后调用浏览器或 Microsoft Store 打开外部页面。</div>
       </div>
 
       <nav class="toc" aria-label="中文目录">
@@ -568,6 +568,7 @@
           <li><a href="#zh-s8">国际与跨境传输</a></li>
           <li><a href="#zh-s9">本政策的变更</a></li>
           <li><a href="#zh-s10">联系我们</a></li>
+          <li><a href="#zh-s11">第三方组件与许可声明</a></li>
         </ol>
       </nav>
 
@@ -622,8 +623,8 @@
             <tr>
               <th scope="row">科技资讯（公开 RSS）</th>
               <td>公开 RSS 返回的资讯标题、来源、发布时间和原文链接；请求由你的设备直接发往源站。源站会收到你的 IP 地址、请求时间、访问路径以及 <code>User-Agent</code> 等常规网络请求信息。</td>
-              <td>应用进程运行期间约每 15 分钟刷新一次；单个来源连续失败约 3 次后进入约 60 分钟退避，用于向你展示资讯标题并跳转原文。当前版本只要应用启动就会启动该定时器；即使未打开科技资讯模块或页面也会请求 RSS，关闭模块不会单独停止该请求，退出应用后停止。</td>
-              <td>资讯内容仅保留在进程内存中，用于当前展示，不写入应用数据库；关闭或退出应用后清空。</td>
+              <td>仅在启用科技资讯模块时运行：启用后立即刷新，此后约每 15 分钟一次；单个来源连续失败约 3 次后进入约 60 分钟退避。用于向你展示资讯标题并跳转原文。关闭模块会停止后续定时刷新，退出应用后同样停止。</td>
+              <td>资讯内容仅保留在进程内存中，用于当前展示，不写入应用数据库；关闭模块或退出应用后清空。</td>
               <td>资讯请求直接发送给公开 RSS 提供方（IT之家、快科技）；开发者不运营这些源站，不接收也不保存其访问日志；我们不会另行上传、出售或共享。</td>
             </tr>
             <tr>
@@ -651,12 +652,12 @@
         </table>
       </div>
 
-      <div class="callout warn" role="note">
-        <strong>当前版本的联网提示：</strong>科技资讯定时刷新随应用进程启动，即使你未启用或未打开科技资讯模块，也可能按上述周期向公开 RSS 源发起 HTTPS 请求。若你不希望应用联网，请退出本应用，或在系统防火墙/网络设置中阻止本应用联网。以后如调整该行为，我们会同步更新本页。
+      <div class="callout" role="note">
+        <strong>联网受模块开关控制：</strong>仅当「科技资讯」模块启用时才启动 RSS 刷新；关闭该模块即停止后续定时刷新并清空内存缓存，退出应用同样停止。若你不希望应用联网，请保持科技资讯模块关闭或退出应用；已经发出的单次请求可能由系统或源站处理完成后返回，但其结果会被丢弃。
       </div>
 
       <p><strong>我们不收集的类别：</strong>我们不要求也不收集姓名、电子邮箱、手机号、账号密码、身份证件号码、精确位置、通讯录、日历、短信、通话记录、照片或文档内容、麦克风、摄像头、键盘输入、剪贴板内容、浏览器历史、广告标识或支付信息。本应用不接入广告、统计分析、崩溃上报或跨应用追踪 SDK，不将上述信息出售、出租或用于定向广告。</p>
-      <p><strong>处理依据：</strong>本应用的大多数处理发生在你的设备上。硬件信息读取与管理员提权只在你允许或主动触发后发生；优化快照仅因你主动执行或还原优化而生成；资讯请求用于提供你使用或应用展示的资讯功能。适用法律要求时，我们依据你的同意、提供你请求的功能所必需，或为保障应用安全、稳定运行及响应用户请求所必需的合法利益处理信息；我们不会将信息用于与本政策不一致的目的。如未来新增账号、遥测、云同步、新类型数据或新的接收方，我们会在实施前更新本政策，并在法律要求时取得你的同意。</p>
+      <p><strong>处理依据：</strong>本应用的大多数处理发生在你的设备上。硬件信息读取与管理员提权只在你允许或主动触发后发生；优化快照仅因你主动执行或还原优化而生成；资讯请求仅因你启用科技资讯模块而运行，用于提供该资讯功能。适用法律要求时，我们依据你的同意、提供你请求的功能所必需，或为保障应用安全、稳定运行及响应用户请求所必需的合法利益处理信息；我们不会将信息用于与本政策不一致的目的。如未来新增账号、遥测、云同步、新类型数据或新的接收方，我们会在实施前更新本政策，并在法律要求时取得你的同意。</p>
 
       <h3 id="zh-s3">3. 权限、管理员提权与用户控制</h3>
       <ul>
@@ -664,7 +665,7 @@
         <li><strong>硬件信息许可：</strong>只有允许读取硬件信息后才会进行相应读取；你可以在设置中关闭许可。关闭后，本应用会清空共享硬件缓存并停止后续读取，硬件信息页不再展示已采集的报告。</li>
         <li><strong>管理员提权：</strong>主程序以普通用户权限启动。只有你点击需要管理员权限的优化、还原或管理员只读硬件采集时，才会通过 Windows UAC 请求提权；你取消或拒绝 UAC 时，本次操作不会执行。提权助手 <code>LifeForEasy.Elevated.exe</code> 仅接受白名单内的注册表操作或硬件只读采集，请求使用一次性随机数与 HMAC-SHA256 完整性校验，不会绕过 UAC，不执行任意下载、任意脚本或任意路径写入。</li>
         <li><strong>优化与还原：</strong>优化项的具体说明、执行内容与效果会在应用内展示；执行前记录原始值后写入快照，之后可在应用内点击还原。快照本身不会因为还原或关闭优化而自动全部删除，你可以按第 5 节清理。</li>
-        <li><strong>网络与资讯：</strong>当前版本的科技资讯 RSS 定时请求不能通过模块开关单独停止，只能通过退出应用或系统/防火墙限制联网来停止；应用界面不显示个性化广告或追踪内容。</li>
+        <li><strong>网络与资讯：</strong>科技资讯 RSS 定时刷新严格跟随模块开关：启用时立即刷新并约每 15 分钟一次，关闭模块即停止后续刷新并清空内存缓存；退出应用也会停止。应用界面不显示个性化广告或追踪内容。</li>
         <li><strong>外部跳转：</strong>软件导航只提供官方 Microsoft Store 或厂商页面的跳转入口和可复制命令，本应用不代替你下载、安装或分发第三方软件；是否访问、安装第三方软件由你自行决定。</li>
       </ul>
 
@@ -690,7 +691,7 @@
       <ul>
         <li><strong>应用偏好：</strong>Windows 应用数据 <code>LocalSettings</code>（当前用户的 MSIX 应用数据目录）；通常在你修改设置、重置应用或正常卸载应用时清除。</li>
         <li><strong>优化快照数据库：</strong>启动时在可写候选位置中选择，优先 <code>%LOCALAPPDATA%\LifeForEasy</code>，其次 <code>%APPDATA%\LifeForEasy</code> 或打包模式的 <code>LocalFolder</code>；不可写时仅保存在内存。该数据库保留至你手动删除数据目录、清除应用数据或系统清理为止；通过 Windows 卸载 <strong>可能不会删除</strong> <code>%LOCALAPPDATA%</code> 或 <code>%APPDATA%</code> 下的独立目录。</li>
-        <li><strong>硬件与资讯缓存：</strong>仅保存在当前进程内存；应用退出后清除。</li>
+        <li><strong>硬件与资讯缓存：</strong>仅保存在当前进程内存；资讯缓存在关闭科技资讯模块或退出应用后清空，硬件缓存随应用退出或撤回许可清除。</li>
         <li><strong>提权交互临时文件：</strong>当前用户本地应用或临时目录；操作完成后由应用清理，异常中断时可能短暂残留。</li>
         <li><strong>崩溃日志：</strong>通常位于 <code>%TEMP%\LifeForEasy-crash.log</code>；不会自动上传，由你手动删除或随系统临时文件清理。</li>
       </ul>
@@ -710,7 +711,7 @@
       <p><strong>通过 GitHub 联系我们时的信息：</strong>如果你通过 GitHub 主页、Issue 或 GitHub 提供的其他渠道联系我们，你提交的信息由 GitHub 按其条款托管并可能公开可见。请只提供处理请求所必需的信息，不要发送密码、密钥、身份证件或敏感个人数据。我们仅将这些信息用于回复、处理隐私请求和必要的安全调查，并会在目的完成后按 GitHub 的机制删除或请求删除；公开 Issue 中请避免披露敏感内容。</p>
 
       <h3 id="zh-s6">6. 你的权利与选择</h3>
-      <p>你可以随时通过应用内设置控制可选功能、硬件信息许可、管理员提权和联网（退出应用或使用系统网络限制），并按第 5 节删除本地数据。由于本应用没有账号系统，应用内不保留可供开发者远程查询的账号资料。</p>
+      <p>你可以随时通过应用内设置控制可选功能、硬件信息许可、管理员提权和联网（关闭科技资讯模块或退出应用），并按第 5 节删除本地数据。由于本应用没有账号系统，应用内不保留可供开发者远程查询的账号资料。</p>
       <p>在适用法律范围内，你享有以下权利：</p>
       <ul>
         <li>查阅或获取我们处理的关于你的个人信息的副本，并了解处理方式；</li>
@@ -739,6 +740,18 @@
         <li>在本隐私政策所在的公开 GitHub 仓库提交 Issue，并在标题中注明“LifeForEasy 隐私请求”（英文：<code>LifeForEasy Privacy Request</code>），同时 @WEmwuZ。</li>
       </ul>
       <p>请只发送处理请求所必需的信息，不要在公开 Issue 中披露敏感信息。我们通常会在 15 个工作日内回复；适用法律另有规定或需要合理延长时，我们会告知原因。</p>
+
+      <h3 id="zh-s11">11. 第三方组件与许可声明</h3>
+      <p>本应用按现有代码与发布包使用下列第三方/开源组件或运行时。各组件的许可、版权与声明文本以对应项目的官方发布及随 NuGet 包附带的 <code>license.txt</code>/<code>NOTICE.txt</code> 为准；我们未修改其许可文本。</p>
+      <ul>
+        <li><strong>.NET 运行时 10</strong>：MIT 许可，项目主页 <a href="https://github.com/dotnet/runtime" target="_blank" rel="noopener noreferrer">github.com/dotnet/runtime</a>。</li>
+        <li><strong>Microsoft Windows App SDK / WinUI 3 2.7.2</strong>：Microsoft Software License Terms 及包内 <code>NOTICE.txt</code>；项目主页 <a href="https://github.com/microsoft/WindowsAppSDK" target="_blank" rel="noopener noreferrer">github.com/microsoft/WindowsAppSDK</a>，NuGet 包 <a href="https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2" target="_blank" rel="noopener noreferrer">Microsoft.WindowsAppSDK 2.7.2</a>。Windows App Runtime 2.7 依赖由微软另行发布。</li>
+        <li><strong>System.Management 9.0.0、Microsoft.Data.Sqlite 10.0.0</strong>：MIT 许可；分别见 <a href="https://www.nuget.org/packages/System.Management/9.0.0" target="_blank" rel="noopener noreferrer">System.Management 9.0.0</a> 与 <a href="https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.0" target="_blank" rel="noopener noreferrer">Microsoft.Data.Sqlite 10.0.0</a> 的许可信息。</li>
+        <li><strong>SQLitePCLRaw（bundle_e_sqlite3 2.1.14）</strong>：Apache License 2.0；见 <a href="https://github.com/ericsink/SQLitePCL.raw" target="_blank" rel="noopener noreferrer">github.com/ericsink/SQLitePCL.raw</a> 与 <a href="https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/2.1.14" target="_blank" rel="noopener noreferrer">NuGet 包页面</a>。</li>
+        <li><strong>SQLite 核心库</strong>：属公有领域，见 <a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">sqlite.org/copyright.html</a>。</li>
+        <li><strong>Microsoft.Windows.SDK.BuildTools 10.0.26100.4654</strong>：仅作为构建工具引用，适用 Microsoft Software License Terms 及 NuGet 包内许可文件。</li>
+      </ul>
+      <p>软件导航中的第三方软件名称、商标和图标仅用于指称相应官方产品或跳转至其官方页面，不代表合作、赞助或背书；相关权利归各自所有者。组件版本或依赖发生变化时，本页会随版本同步更新。</p>
     </article>
 
     <div class="lang-divider" role="separator" aria-hidden="true">English version below · 下方为英文版本</div>
@@ -748,12 +761,12 @@
       <h2 id="en-title">LifeForEasy Privacy Policy</h2>
 
       <p>This Privacy Policy is issued by the LifeForEasy project maintainer (GitHub: <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>; “we”, “us”, or “our”). It applies to the LifeForEasy Windows desktop application, including versions obtained through the Microsoft Store and equivalent official distributions (the “App”).</p>
-      <p class="doc-meta">Policy version: 2026-12-20 · Applies to App version A0.021-Fix1 and later versions (if features, data processing, or third-party services change materially, we will update this page and the effective date).</p>
+      <p class="doc-meta">Policy version: 2026-12-20 · Applies to App version A0.022-Release and later versions (if features, data processing, or third-party services change materially, we will update this page and the effective date).</p>
 
       <div class="keypoints" aria-label="Privacy highlights">
         <div class="keypoint"><strong>No account, ads, or telemetry</strong>The App requires no registration or sign-in, integrates no advertising, analytics, or crash-reporting SDK, and does not upload your information to servers operated by us.</div>
         <div class="keypoint"><strong>Local data under your control</strong>App preferences, original-value snapshots for optimizations, and hardware/GPU detection results are processed locally. Snapshots are used to restore optimizations. Some local files may remain after uninstall; see Section 5 to remove them manually.</div>
-        <div class="keypoint"><strong>Limited network activity</strong>The App initiates network requests to read public RSS technology-news feeds. Software navigation and “open original” only open external pages in your browser or the Microsoft Store after you click them.</div>
+        <div class="keypoint"><strong>Limited network activity</strong>The App reads public RSS technology-news feeds only while the Technology News module is enabled; disabling the module stops further refreshes. Software navigation and “open original” only open external pages in your browser or the Microsoft Store after you click them.</div>
       </div>
 
       <nav class="toc" aria-label="Contents">
@@ -769,6 +782,7 @@
           <li><a href="#en-s8">International and cross-border transfers</a></li>
           <li><a href="#en-s9">Changes to this policy</a></li>
           <li><a href="#en-s10">Contact us</a></li>
+          <li><a href="#en-s11">Third-party components and license notices</a></li>
         </ol>
       </nav>
 
@@ -823,8 +837,8 @@
             <tr>
               <th scope="row">Technology news (public RSS)</th>
               <td>News titles, sources, publication times, and original links returned by public RSS feeds. Requests go directly from your device to the feed servers, which receive your IP address, request time, URL path, <code>User-Agent</code>, and other normal HTTP request data.</td>
-              <td>Refreshed about every 15 minutes while the App process is running; after about three consecutive failures for a source, refresh backs off to about 60 minutes. Used to show headlines and open original articles. In the current version the timer starts when the App starts and makes RSS requests even if the Technology News module/page is not open; disabling the module alone does not stop this request. It stops when you exit the App.</td>
-              <td>News items are kept in process memory for display only and are not written to the App database; cleared on close or exit.</td>
+              <td>Runs only while the Technology News module is enabled: refreshes immediately when enabled and then about every 15 minutes; after about three consecutive failures for a source, refresh backs off to about 60 minutes. Used to show headlines and open original articles. Disabling the module stops further scheduled refreshes, and exiting the App also stops them.</td>
+              <td>News items are kept in process memory for display only and are not written to the App database; cleared when the module is disabled or the App exits.</td>
               <td>Sent directly to public RSS providers (IT之家 / ITHome and 快科技 / MyDrivers). We do not operate those feeds, do not receive or retain their access logs, and do not otherwise upload, sell, or share the data.</td>
             </tr>
             <tr>
@@ -852,12 +866,12 @@
         </table>
       </div>
 
-      <div class="callout warn" role="note">
-        <strong>Network note for the current version:</strong> The technology-news refresh timer starts with the App process and may send HTTPS requests to the public RSS feeds even if you have not enabled or opened the Technology News module. If you do not want the App to use the network, exit it or block it in Windows Firewall/network settings. If this behavior changes in a later version, we will update this page.
+      <div class="callout" role="note">
+        <strong>Network access follows the module switch:</strong> The RSS refresh starts only while the Technology News module is enabled. Disabling the module stops further scheduled refreshes and clears the in-memory news cache; exiting the App also stops them. A request already sent may finish at the system or feed server, but its result is discarded.
       </div>
 
       <p><strong>Categories we do not collect:</strong> We do not request or collect your name, email address, phone number, account credentials, government identifiers, precise location, contacts, calendar, SMS, call logs, photos or document contents, microphone, camera, keystrokes, clipboard contents, browsing history, advertising identifiers, or payment information. The App integrates no advertising, analytics, crash-reporting, or cross-app tracking SDK, and we do not sell, rent, or use such information for targeted advertising.</p>
-      <p><strong>Basis for processing:</strong> Most processing happens locally on your device. Hardware reads and administrator elevation occur only after you allow or actively trigger them; optimization snapshots are generated only when you actively apply or restore optimizations; RSS requests support the news feature you use or the App presents. Where applicable law requires a legal basis, we rely on your consent, the performance of a feature you requested, or our legitimate interests in keeping the App secure and functional and responding to requests. We do not use information for purposes inconsistent with this policy. If we add accounts, telemetry, cloud sync, new categories of data, or new recipients, we will update this policy before doing so and obtain consent where required by law.</p>
+      <p><strong>Basis for processing:</strong> Most processing happens locally on your device. Hardware reads and administrator elevation occur only after you allow or actively trigger them; optimization snapshots are generated only when you actively apply or restore optimizations; RSS requests run only while you enable the Technology News module and are used to provide that news feature. Where applicable law requires a legal basis, we rely on your consent, the performance of a feature you requested, or our legitimate interests in keeping the App secure and functional and responding to requests. We do not use information for purposes inconsistent with this policy. If we add accounts, telemetry, cloud sync, new categories of data, or new recipients, we will update this policy before doing so and obtain consent where required by law.</p>
 
       <h3 id="en-s3">3. Permissions, administrator elevation, and your controls</h3>
       <ul>
@@ -865,7 +879,7 @@
         <li><strong>Hardware access:</strong> Hardware information is read only after you allow it. You can turn this permission off in Settings; doing so clears the shared hardware cache, stops further reads, and removes the previously collected report from the Hardware Information page.</li>
         <li><strong>Administrator elevation:</strong> The main program starts with standard user privileges. Only when you click an optimization, restore, or administrator read-only hardware probe that requires elevation does Windows show a UAC prompt. If you cancel or deny UAC, the operation is not performed. The elevated helper <code>LifeForEasy.Elevated.exe</code> accepts only allow-listed registry operations or read-only hardware probes; requests use a one-time nonce and HMAC-SHA256 integrity check. It does not bypass UAC or execute arbitrary downloads, scripts, or writes to arbitrary paths.</li>
         <li><strong>Optimization and restore:</strong> The App explains each optimization, its actions, and its effects. Original values are recorded before changes and saved as a snapshot; you can restore them in the App. Snapshots are not all deleted automatically by restoring or disabling optimizations; see Section 5 for cleanup.</li>
-        <li><strong>Network and news:</strong> In the current version, the RSS timer cannot be stopped separately by the module toggle; it stops when you exit the App or if you restrict network access through Windows/firewall. The App shows no personalized ads or tracking content.</li>
+        <li><strong>Network and news:</strong> RSS scheduled refreshes strictly follow the module switch: enabling starts a refresh immediately and about every 15 minutes; disabling stops further refreshes and clears the in-memory news cache, and exiting the App also stops them. The App shows no personalized ads or tracking content.</li>
         <li><strong>External links:</strong> Software Navigation provides links to official Microsoft Store or vendor pages and copyable commands. The App does not download, install, or distribute third-party software on your behalf; whether to visit or install it is your choice.</li>
       </ul>
 
@@ -891,7 +905,7 @@
       <ul>
         <li><strong>App preferences:</strong> Windows app data <code>LocalSettings</code> (the current user’s MSIX app-data directory); normally removed when you change settings, reset the App, or uninstall it normally.</li>
         <li><strong>Optimization snapshot database:</strong> At startup the App selects a writable location, preferring <code>%LOCALAPPDATA%\LifeForEasy</code>, then <code>%APPDATA%\LifeForEasy</code> or the packaged <code>LocalFolder</code>; if none is writable it uses memory only. The database remains until you delete the data folder, clear app data, or Windows cleans it. Uninstalling through Windows <strong>may not remove</strong> standalone folders under <code>%LOCALAPPDATA%</code> or <code>%APPDATA%</code>.</li>
-        <li><strong>Hardware and news caches:</strong> Kept in current process memory only and cleared when the App exits.</li>
+        <li><strong>Hardware and news caches:</strong> Kept in current process memory only; news cache is cleared when the Technology News module is disabled or the App exits, and hardware cache when the App exits or access is revoked.</li>
         <li><strong>Temporary elevation files:</strong> In the current user’s local app/temp directories; cleaned up after the operation, but may remain briefly after an interruption.</li>
         <li><strong>Crash log:</strong> Usually <code>%TEMP%\LifeForEasy-crash.log</code>; not uploaded automatically and removed when you delete it or Windows cleans temporary files.</li>
       </ul>
@@ -911,7 +925,7 @@
       <p><strong>Information you send us through GitHub:</strong> If you contact us through our GitHub profile, an Issue, or another channel provided by GitHub, the information you submit is hosted by GitHub under its terms and may be publicly visible. Provide only what is necessary, and do not send passwords, keys, identity documents, or sensitive personal data. We use it only to reply, handle privacy requests, and conduct necessary security investigations, and will remove or request removal through GitHub after the purpose is complete; avoid sensitive details in public Issues.</p>
 
       <h3 id="en-s6">6. Your rights and choices</h3>
-      <p>You can control optional modules, hardware-access permission, administrator elevation, and networking (by exiting the App or restricting it in Windows) through the App or system settings, and remove local data as described in Section 5. Because the App has no account system, we do not retain account profiles that can be accessed remotely by the developer.</p>
+      <p>You can control optional modules, hardware-access permission, administrator elevation, and networking (by disabling the Technology News module or exiting the App) through the App or system settings, and remove local data as described in Section 5. Because the App has no account system, we do not retain account profiles that can be accessed remotely by the developer.</p>
       <p>Subject to applicable law, you have the right to:</p>
       <ul>
         <li>Access or obtain a copy of personal information we process about you and learn how it is processed;</li>
@@ -940,6 +954,18 @@
         <li>Open an Issue in the public GitHub repository that hosts this Privacy Policy, with the title “LifeForEasy Privacy Request” and mention @WEmwuZ.</li>
       </ul>
       <p>Provide only what is necessary to handle your request, and do not disclose sensitive details in a public Issue. We normally reply within 15 business days; where applicable law sets another period or a reasonable extension is needed, we will explain why.</p>
+
+      <h3 id="en-s11">11. Third-party components and license notices</h3>
+      <p>The App’s current code and distribution use the third-party/open-source components and runtimes listed below. Each component’s license, copyrights, and notices are governed by its official release and the <code>license.txt</code>/<code>NOTICE.txt</code> shipped with its NuGet package; we do not modify those license texts.</p>
+      <ul>
+        <li><strong>.NET Runtime 10</strong>: MIT License; project page <a href="https://github.com/dotnet/runtime" target="_blank" rel="noopener noreferrer">github.com/dotnet/runtime</a>.</li>
+        <li><strong>Microsoft Windows App SDK / WinUI 3 2.7.2</strong>: Microsoft Software License Terms and the package’s <code>NOTICE.txt</code>; project page <a href="https://github.com/microsoft/WindowsAppSDK" target="_blank" rel="noopener noreferrer">github.com/microsoft/WindowsAppSDK</a>, NuGet package <a href="https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2" target="_blank" rel="noopener noreferrer">Microsoft.WindowsAppSDK 2.7.2</a>. The Windows App Runtime 2.7 dependency is distributed separately by Microsoft.</li>
+        <li><strong>System.Management 9.0.0 and Microsoft.Data.Sqlite 10.0.0</strong>: MIT License; see the license information for <a href="https://www.nuget.org/packages/System.Management/9.0.0" target="_blank" rel="noopener noreferrer">System.Management 9.0.0</a> and <a href="https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.0" target="_blank" rel="noopener noreferrer">Microsoft.Data.Sqlite 10.0.0</a>.</li>
+        <li><strong>SQLitePCLRaw (bundle_e_sqlite3 2.1.14)</strong>: Apache License 2.0; see <a href="https://github.com/ericsink/SQLitePCL.raw" target="_blank" rel="noopener noreferrer">github.com/ericsink/SQLitePCL.raw</a> and the <a href="https://www.nuget.org/packages/SQLitePCLRaw.bundle_e_sqlite3/2.1.14" target="_blank" rel="noopener noreferrer">NuGet package page</a>.</li>
+        <li><strong>SQLite core library</strong>: public domain; see <a href="https://www.sqlite.org/copyright.html" target="_blank" rel="noopener noreferrer">sqlite.org/copyright.html</a>.</li>
+        <li><strong>Microsoft.Windows.SDK.BuildTools 10.0.26100.4654</strong>: referenced only as a build tool; governed by the Microsoft Software License Terms and the license files in its NuGet package.</li>
+      </ul>
+      <p>Third-party software names, trademarks, and icons in Software Navigation are used only to refer to the corresponding official products or to link to their official pages and do not imply partnership, sponsorship, or endorsement; all rights belong to their respective owners. This page will be updated when component versions or dependencies change.</p>
     </article>
   </main>
 

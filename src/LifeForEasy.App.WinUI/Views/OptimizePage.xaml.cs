@@ -1,5 +1,6 @@
 using LifeForEasy.App.WinUI.Services;
 using LifeForEasy.App.WinUI.ViewModels;
+using LifeForEasy.Core.Tweaks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -48,11 +49,16 @@ public sealed partial class OptimizePage : Page
         base.OnNavigatedTo(e);
         ViewModel.SetOobeMode(e.Parameter is true);
         ViewModel.Reload();
+        ApplyDebugStatusVisibility();
     }
 
-    private async void OnApplyClick(object sender, RoutedEventArgs e) => await ViewModel.ApplyAsync();
-
-    private async void OnRollbackClick(object sender, RoutedEventArgs e) => await ViewModel.RollbackAsync();
+    /// <summary>底部操作调试文本默认隐藏，仅开发者开启“显示操作调试信息”后可见。</summary>
+    public void ApplyDebugStatusVisibility()
+    {
+        DebugStatusText.Visibility = AppServices.Current.Preferences.DeveloperShowDebugStatus
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+    }
 
     /// <summary>点击顶部分类标签：切换选中并重建计划。</summary>
     private void OnCategoryTagClick(object sender, RoutedEventArgs e)
@@ -61,6 +67,83 @@ public sealed partial class OptimizePage : Page
         {
             tag.IsSelected = button.IsChecked == true;
             ViewModel.SetTagSelected(tag);
+        }
+    }
+
+    /// <summary>优化风格下拉菜单展开前：按当前选中风格同步单选勾选状态。</summary>
+    private void OnOptimizeStyleMenuOpening(object sender, object e)
+    {
+        if (sender is not MenuFlyout flyout)
+        {
+            return;
+        }
+
+        foreach (var item in flyout.Items.OfType<RadioMenuFlyoutItem>())
+        {
+            item.IsChecked = item.Tag is string tag
+                && string.Equals(tag, ViewModel.SelectedStyle.ToString(), StringComparison.Ordinal);
+        }
+    }
+
+    /// <summary>选择优化风格：仅切换下拉按钮文案，不执行任何优化。</summary>
+    private void OnOptimizeStyleClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is RadioMenuFlyoutItem { Tag: string tag }
+            && Enum.TryParse<OptimizeStyle>(tag, ignoreCase: false, out var style))
+        {
+            ViewModel.SelectStyle(style);
+        }
+    }
+
+    /// <summary>
+    /// 按风格执行：先弹出确认窗口说明「即将执行以下优化：…」，提供「允许」「拒绝」；
+    /// 仅「允许」时按所选风格执行，「拒绝」只关闭窗口不执行。
+    /// </summary>
+    private async void OnExecuteByStyleClick(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.IsRunning)
+        {
+            return;
+        }
+
+        try
+        {
+            var style = ViewModel.SelectedStyle;
+            var styleName = OptimizeStyles.Get(style).DisplayName;
+            var dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                Title = $"按风格执行 · {styleName}",
+                Content = new TextBlock
+                {
+                    Text = ViewModel.BuildStyleConfirmMessage(style),
+                    TextWrapping = TextWrapping.Wrap,
+                },
+                PrimaryButtonText = "允许",
+                CloseButtonText = "拒绝",
+                DefaultButton = ContentDialogButton.Close,
+            };
+            Win11DialogChrome.ApplyOnLoaded(dialog);
+            AppServices.Current.Theme.ApplyTo(dialog);
+
+            var result = await dialog.ShowAsync();
+            if (result != ContentDialogResult.Primary)
+            {
+                ViewModel.SetStatus($"已拒绝按「{styleName}」执行。");
+                return;
+            }
+
+            if (ViewModel.IsRunning)
+            {
+                return;
+            }
+
+            await ViewModel.ExecuteStyleAsync(style);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Optimize] 按风格执行异常：{ex}");
+            ViewModel.SetStatus($"按风格执行失败：{ex.Message}");
         }
     }
 
@@ -254,7 +337,8 @@ public sealed partial class OptimizePage : Page
     }
 
     /// <summary>
-    /// 磁贴点击：打开详细信息弹窗。点「启用此优化」才勾选该项。
+    /// 磁贴点击：打开详细信息弹窗，确认后直接执行或还原该项，
+    /// 不再需要页面底部的全局「应用更改 / 全部还原」。
     /// </summary>
     private async void OnTileClick(object sender, RoutedEventArgs e)
     {
@@ -263,13 +347,110 @@ public sealed partial class OptimizePage : Page
             return;
         }
 
-        var dialog = new TweakDetailDialog(option) { XamlRoot = XamlRoot };
-        AppServices.Current.Theme.ApplyTo(dialog);
-        var result = await dialog.ShowAsync();
-
-        if (result == ContentDialogResult.Primary)
+        if (ViewModel.IsRunning)
         {
-            option.IsSelected = true;
+            return;
+        }
+
+        try
+        {
+            HideTilePreview();
+            var canRevert = ViewModel.CanRevert(option.Id);
+            var dialog = new TweakDetailDialog(option, canRevert) { XamlRoot = XamlRoot };
+            AppServices.Current.Theme.ApplyTo(dialog);
+            var result = await dialog.ShowAsync();
+
+            if (result == ContentDialogResult.Primary)
+            {
+                if (dialog.PrimaryAction == TweakDialogAction.Revert)
+                {
+                    await ViewModel.RevertTileAsync(option);
+                }
+                else
+                {
+                    await ViewModel.ExecuteTileAsync(option);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // async void 中未捕获异常会让整个进程退出（0xC000027B）。
+            // 弹窗/快照查询/执行链路的任何意外都必须转为状态提示，不允许逃出事件回调。
+            System.Diagnostics.Debug.WriteLine($"[Optimize] 磁贴点击处理异常：{ex}");
+            ViewModel.SetStatus($"操作未能完成（{ex.GetType().Name}），请重试或重启应用。");
+        }
+    }
+
+    /// <summary>
+    /// 磁贴右键：由 Button.ContextFlyout 上的声明式 MenuFlyout 展示上下文菜单。
+    /// 菜单本身固定 ShowMode=Standard，框架一打开即完整展开全部直属 MenuFlyoutItem；
+    /// 这里只负责收起悬浮预览，并在任务运行中阻止菜单弹出。
+    /// </summary>
+    private void OnTileContextRequested(UIElement sender, ContextRequestedEventArgs args)
+    {
+        if (sender is not FrameworkElement { Tag: TweakOptionViewModel })
+        {
+            return;
+        }
+
+        // 右键时收起悬浮预览，避免遮挡菜单或误触。
+        HideTilePreview();
+        if (ViewModel.IsRunning)
+        {
+            // 运行中不让 ContextFlyout 打开。
+            args.Handled = true;
+        }
+    }
+
+    /// <summary>
+    /// 每次原生上下文菜单打开前，按当前磁贴的 CanRevert / IsFavorite 重建直属菜单项：
+    /// 立即执行、还原（无快照可还原时禁用）、分隔线、收藏/取消收藏、隐藏此磁贴。
+    /// 不添加任何 MenuFlyoutSubItem，菜单一打开就是展开态。
+    /// </summary>
+    private void OnTileContextMenuOpening(object sender, object e)
+    {
+        if (sender is not MenuFlyout flyout
+            || flyout.Target is not FrameworkElement { Tag: TweakOptionViewModel option })
+        {
+            return;
+        }
+
+        HideTilePreview();
+        flyout.Items.Clear();
+
+        foreach (var action in TileContextMenu.Build(
+                     ViewModel.CanRevert(option.Id), option.IsFavorite))
+        {
+            if (action.IsSeparator)
+            {
+                flyout.Items.Add(new MenuFlyoutSeparator());
+                continue;
+            }
+
+            var item = new MenuFlyoutItem
+            {
+                Text = action.Text,
+                Icon = new FontIcon { Glyph = action.Glyph },
+                IsEnabled = action.IsEnabled && !ViewModel.IsRunning,
+            };
+
+            switch (action.Kind)
+            {
+                case TileContextActionKind.Execute:
+                    item.Click += async (_, _) => await ViewModel.ExecuteTileAsync(option);
+                    break;
+                case TileContextActionKind.Revert:
+                    item.Click += async (_, _) => await ViewModel.RevertTileAsync(option);
+                    break;
+                case TileContextActionKind.Favorite:
+                    item.Click += (_, _) => ViewModel.ToggleFavorite(option);
+                    break;
+                case TileContextActionKind.Hide:
+                    item.Click += (_, _) => ViewModel.HideTile(option);
+                    break;
+            }
+
+            flyout.Items.Add(item);
         }
     }
 }

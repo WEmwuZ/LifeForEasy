@@ -10,6 +10,7 @@ public static class BuiltInCatalog
     {
         var catalog = new TweakCatalog();
         ExplorerTweaks.AddAll(catalog);
+        SystemMenuTweak.AddAll(catalog);
         PerformanceTweaks.AddAll(catalog);
         PrivacyTweaks.AddAll(catalog);
         StorageTweaks.AddAll(catalog);

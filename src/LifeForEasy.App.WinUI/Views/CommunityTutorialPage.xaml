@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="LifeForEasy.App.WinUI.Views.CommunityTutorialPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:LifeForEasy.App.WinUI.ViewModels"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Padding="32,24,32,24" RowDefinitions="Auto,Auto,*">
+
+        <!-- 页头 -->
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="社区教程" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="离线预设示例，仅用于验证文本、操作视频与效果展示图三类内容的展示骨架。"
+                       Style="{StaticResource BodyTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- 不可用提示：非开发者模式或模块关闭时显示；此状态下不呈现任何教程数据 -->
+        <StackPanel Grid.Row="1" Margin="0,16,0,0" Spacing="12">
+            <InfoBar x:Name="UnavailableBar"
+                     IsOpen="False"
+                     IsClosable="False"
+                     Severity="Informational"
+                     Title="社区教程模块未启用" />
+            <InfoBar x:Name="StatusBar"
+                     IsOpen="False"
+                     IsClosable="False"
+                     Severity="Informational" />
+        </StackPanel>
+
+        <!-- 仅当开发者模式且模块启用时可见；不可用时整块折叠，且模板不会获得任何条目 -->
+        <ScrollViewer Grid.Row="2"
+                      Margin="0,16,0,0"
+                      VerticalScrollBarVisibility="Auto"
+                      Visibility="{x:Bind ViewModel.IsAvailable, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel Spacing="28" MaxWidth="880" HorizontalAlignment="Left">
+
+                <!-- ① 文本浏览 -->
+                <StackPanel x:Name="TextSection"
+                            Spacing="12"
+                            Visibility="{x:Bind ViewModel.HasTextItems, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="文本浏览" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="标题 + 摘要 + 分段正文的纯文本阅读骨架。"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.TextItems, Mode=OneWay}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CommunityTutorialItemViewModel">
+                                <Border Margin="0,0,0,12"
+                                        Padding="20"
+                                        CornerRadius="8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Border Padding="6,1"
+                                                    CornerRadius="3"
+                                                    Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                <TextBlock Text="{x:Bind KindLabel}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                            </Border>
+                                            <TextBlock Text="{x:Bind MetaText}"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                       VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <TextBlock Text="{x:Bind Title}"
+                                                   Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Summary}"
+                                                   Style="{StaticResource BodyTextBlockStyle}"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   TextWrapping="Wrap" />
+                                        <Border Height="1"
+                                                Margin="0,4"
+                                                Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+                                        <TextBlock Text="{x:Bind Body}"
+                                                   Style="{StaticResource BodyTextBlockStyle}"
+                                                   TextWrapping="Wrap"
+                                                   LineHeight="24" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ② 操作视频（离线占位卡片，不联网、无真实视频文件、无自动播放） -->
+                <StackPanel x:Name="VideoSection"
+                            Spacing="12"
+                            Visibility="{x:Bind ViewModel.HasVideoItems, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="操作视频" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="当前仅展示封面占位、时长、标题与说明；不加载网络视频，也不嵌入播放器。"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.VideoItems, Mode=OneWay}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CommunityTutorialItemViewModel">
+                                <Border Margin="0,0,0,12"
+                                        Padding="20"
+                                        CornerRadius="8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <StackPanel Spacing="10">
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+
+                                            <!-- 封面占位区域：后续接入 MediaPlayerElement 时替换此占位块 -->
+                                            <Border Grid.Column="0"
+                                                    Width="160"
+                                                    Height="90"
+                                                    CornerRadius="6"
+                                                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                    BorderThickness="1">
+                                                <StackPanel HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            Spacing="6">
+                                                    <FontIcon Glyph="&#xE768;"
+                                                              FontSize="26"
+                                                              HorizontalAlignment="Center"
+                                                              AutomationProperties.Name="预设视频占位图标" />
+                                                    <TextBlock Text="{x:Bind VideoPlaceholder}"
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                               TextAlignment="Center"
+                                                               TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <Border Padding="6,1"
+                                                            CornerRadius="3"
+                                                            Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                        <TextBlock Text="{x:Bind KindLabel}"
+                                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                                    </Border>
+                                                    <TextBlock Text="{x:Bind VideoDuration}"
+                                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                               VerticalAlignment="Center" />
+                                                </StackPanel>
+                                                <TextBlock Text="{x:Bind Title}"
+                                                           Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                           TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind Summary}"
+                                                           Style="{StaticResource BodyTextBlockStyle}"
+                                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                                <TextBlock Text="{x:Bind MetaText}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <ToggleButton Content="{x:Bind DetailToggleText, Mode=OneWay}"
+                                                          IsChecked="{x:Bind IsDetailExpanded, Mode=OneWay}"
+                                                          Click="OnToggleVideoDetailClick"
+                                                          Tag="{x:Bind}" />
+                                            <TextBlock Text="{x:Bind CoverHint}"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+
+                                        <!-- 展开后的说明；默认折叠，不播放任何媒体 -->
+                                        <StackPanel Spacing="6"
+                                                    Visibility="{x:Bind IsDetailExpanded, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="视频说明（预设示例）"
+                                                       Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                            <TextBlock Text="{x:Bind Body}"
+                                                       Style="{StaticResource BodyTextBlockStyle}"
+                                                       TextWrapping="Wrap"
+                                                       LineHeight="24" />
+                                            <TextBlock Text="骨架说明：此处预留媒体播放区域，当前没有真实视频文件。"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- ③ 效果展示图（程序内生成的占位色块 + 几何图形，不引用二进制图片资源） -->
+                <StackPanel x:Name="ImageSection"
+                            Spacing="12"
+                            Visibility="{x:Bind ViewModel.HasImageItems, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="效果展示图" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="当前用主题中性色与预设色块模拟截图；色块内不承载信息，说明文字在下方，便于读屏。"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                               TextWrapping="Wrap" />
+
+                    <ItemsControl ItemsSource="{x:Bind ViewModel.ImageItems, Mode=OneWay}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CommunityTutorialItemViewModel">
+                                <Border Margin="0,0,0,12"
+                                        Padding="20"
+                                        CornerRadius="8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <StackPanel Spacing="10">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Border Padding="6,1"
+                                                    CornerRadius="3"
+                                                    Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                                <TextBlock Text="{x:Bind KindLabel}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                            </Border>
+                                            <TextBlock Text="{x:Bind MetaText}"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                       VerticalAlignment="Center" />
+                                        </StackPanel>
+
+                                        <!-- 生成的占位图：纯几何装饰，无可读文字，避免低对比度文字与色彩依赖 -->
+                                        <Border Height="180"
+                                                CornerRadius="8"
+                                                Background="{x:Bind PlaceholderBrush}"
+                                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                BorderThickness="1"
+                                                AutomationProperties.Name="{x:Bind ImageAlt}">
+                                            <Grid>
+                                                <StackPanel Orientation="Horizontal"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            Spacing="18">
+                                                    <Rectangle Width="220"
+                                                               Height="96"
+                                                               RadiusX="12"
+                                                               RadiusY="12"
+                                                               Fill="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                               Opacity="0.92" />
+                                                    <StackPanel Spacing="10" VerticalAlignment="Center">
+                                                        <Ellipse Width="34"
+                                                                 Height="34"
+                                                                 Fill="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                                 Opacity="0.92" />
+                                                        <Rectangle Width="72"
+                                                                   Height="12"
+                                                                   RadiusX="6"
+                                                                   RadiusY="6"
+                                                                   Fill="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                                   Opacity="0.92" />
+                                                        <Rectangle Width="52"
+                                                                   Height="12"
+                                                                   RadiusX="6"
+                                                                   RadiusY="6"
+                                                                   Fill="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                                                   Opacity="0.92" />
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <TextBlock Text="{x:Bind Title}"
+                                                   Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Summary}"
+                                                   Style="{StaticResource BodyTextBlockStyle}"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{x:Bind Body}"
+                                                   Style="{StaticResource BodyTextBlockStyle}"
+                                                   TextWrapping="Wrap"
+                                                   LineHeight="24" />
+                                        <TextBlock Text="{x:Bind CoverHint}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

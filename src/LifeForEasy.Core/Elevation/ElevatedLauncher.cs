@@ -276,12 +276,22 @@ public sealed class ElevatedLauncher
     private static void WriteRequest(string path, ElevatedRequest request)
     {
         var signature = HandshakeValidator.Sign(
-            request.Nonce, request.Operation, request.Changes);
+            request.Nonce,
+            request.Operation,
+            request.Changes,
+            request.SnapshotDatabasePath,
+            request.SnapshotRevertTweakId,
+            request.SnapshotId,
+            request.SnapshotReason);
 
         var payload = new
         {
             nonce = request.Nonce,
             operation = request.Operation,
+            snapshotDatabasePath = request.SnapshotDatabasePath,
+            snapshotId = request.SnapshotId,
+            snapshotReason = request.SnapshotReason,
+            snapshotRevertTweakId = request.SnapshotRevertTweakId,
             changes = request.Changes
                 .Select(c => new
                 {
@@ -292,6 +302,9 @@ public sealed class ElevatedLauncher
                     kind = c.Value.Kind.ToString(),
                     number = c.Value.Number,
                     text = c.Value.Text,
+                    priorKind = c.PriorValue?.Kind.ToString(),
+                    priorNumber = c.PriorValue?.Number,
+                    priorText = c.PriorValue?.Text,
                 })
                 .ToList(),
             signature,

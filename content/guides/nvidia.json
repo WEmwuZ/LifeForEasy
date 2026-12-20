@@ -1,18 +1,42 @@
 {
   "vendor": "Nvidia",
   "vendorDisplayName": "NVIDIA",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-17",
   "note": "全部为官方链接，不分发任何安装包。内容含作者预置与社区贡献，已标注来源。",
   "entries": [
     {
       "id": "nvidia.driver",
       "title": "驱动下载",
       "section": "驱动获取",
-      "body": "官方驱动通过 NVIDIA 官网或 NVIDIA App 获取。官网可按显卡型号、操作系统精确筛选，适合已知型号的情况；NVIDIA App 会自动识别硬件并推送对应版本。",
+      "body": "官方驱动通过 NVIDIA 官网或 NVIDIA App 获取。官网可按显卡型号、操作系统精确筛选，适合已知型号的情况；NVIDIA App 会自动识别硬件并推送对应版本。DCH 驱动装完后，Windows 常会自动安装 Microsoft Store 版 NVIDIA Control Panel；旧 Standard 驱动时代的内置控制面板已不再随驱动包分发。",
       "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
       "secondaryUrl": "https://www.nvidia.cn/software/nvidia-app/",
       "contributor": "预置",
       "verifiedOn": "2026-12-14",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.control-panel",
+      "title": "NVIDIA Control Panel（控制面板）",
+      "section": "面板设置",
+      "body": "NVIDIA 控制面板是独立分发的控制面板应用：DCH 驱动时代由 Microsoft Store 分发（包族 NVIDIACorp.NVIDIAControlPanel，Store ID 9NF8H0H7WMLT），常由系统在装完驱动后自动安装。若已安装 NVIDIA App，其“图形 / 系统”页已逐步整合原控制面板的 3D 设置，没有独立控制面板属于正常形态；需要独立面板时可从 Microsoft Store 官方页面获取。旧 Standard 驱动内置版本位于 %ProgramFiles%\\NVIDIA Corporation\\Control Panel Client\\nvcplui.exe。",
+      "officialUrl": "https://apps.microsoft.com/detail/9nf8h0h7wmlt",
+      "secondaryUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-17",
+      "isCommunity": false,
+      "riskLevel": "Safe"
+    },
+    {
+      "id": "nvidia.app",
+      "title": "NVIDIA App（驱动与图形管理软件）",
+      "section": "驱动获取",
+      "body": "NVIDIA App 是官方当前推荐的驱动管理与图形设置软件，整合了旧版 GeForce Experience 的驱动更新、游戏优化、录屏功能，并逐步并入原控制面板的 3D 设置。装好驱动后安装它，即可自动识别显卡并获取对应驱动版本；安装 NVIDIA App 后即使没有独立控制面板也属于正常形态。",
+      "officialUrl": "https://www.nvidia.cn/software/nvidia-app/",
+      "secondaryUrl": "https://www.nvidia.cn/geforce/drivers/",
+      "contributor": "预置",
+      "verifiedOn": "2026-12-17",
       "isCommunity": false,
       "riskLevel": "Safe"
     },
@@ -42,7 +66,7 @@
       "id": "nvidia.panel-3d",
       "title": "3D 设置与低延迟",
       "section": "面板设置",
-      "body": "NVIDIA 控制面板 → 管理 3D 设置。追求响应速度可把“低延迟模式”设为“开”或“超高”，代价是可能轻微降低帧率。玩竞技类游戏时收益明显，单机大作建议保持默认。",
+      "body": "NVIDIA 控制面板 → 管理 3D 设置（NVIDIA App 的“图形”页也提供同类入口）。追求响应速度可把“低延迟模式”设为“开”或“超高”，代价是可能轻微降低帧率。玩竞技类游戏时收益明显，单机大作建议保持默认。",
       "officialUrl": "https://www.nvidia.cn/geforce/drivers/",
       "contributor": "预置",
       "verifiedOn": "2026-12-14",

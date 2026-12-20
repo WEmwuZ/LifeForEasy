@@ -19,8 +19,6 @@ public sealed class NewsViewModel : ObservableObject
     private NewsDisplayMode _mode = NewsDisplayMode.Embedded;
     private string _statusText = string.Empty;
     private bool _isRefreshing;
-    private bool _isItemSelected;
-    private NewsItemViewModel? _selectedItem;
 
     public NewsViewModel()
     {
@@ -76,22 +74,60 @@ public sealed class NewsViewModel : ObservableObject
     /// <summary>固定按钮文案。</summary>
     public string PinButtonText => IsPinned ? "取消固定" : "固定";
 
+    /// <summary>玻璃悬浮窗标题（固定态标注「已固定」）。</summary>
+    public string GlassTitleText => NewsGlassWindowRules.Title(Mode);
+
+    /// <summary>固定态锁定说明短句（玻璃悬浮窗横幅使用）。</summary>
+    public string GlassLockHintText => NewsGlassWindowRules.LockHintText(Mode);
+
+    /// <summary>固定按钮的辅助提示。</summary>
+    public string PinToolTipText => NewsGlassWindowRules.PinToolTipText(Mode);
+
+    /// <summary>
+    /// 未固定态描边图钉图标的可见性。直接暴露 Visibility 供 Window 根部的 x:Bind 使用
+    /// （Window 根不支持 Converter）。
+    /// </summary>
+    public Visibility PinUnpinnedIconVisibility
+        => NewsGlassWindowRules.ShowUnpinnedPinIcon(IsPinned) ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>固定态实心香槟金图钉图标的可见性。</summary>
+    public Visibility PinPinnedIconVisibility
+        => NewsGlassWindowRules.ShowPinnedPinIcon(IsPinned) ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>刷新按钮是否可用（刷新期间禁用）。</summary>
+    public bool CanRefresh => NewsGlassWindowRules.CanRefresh(IsRefreshing);
+
+    /// <summary>刷新按钮文案（刷新期间显示进度文案）。</summary>
+    public string RefreshButtonText => NewsGlassWindowRules.RefreshButtonText(IsRefreshing);
+
+    /// <summary>刷新按钮的辅助提示。</summary>
+    public string RefreshToolTipText => NewsGlassWindowRules.RefreshToolTipText(IsRefreshing);
+
     /// <summary>模式切换按钮文案。</summary>
     public string FloatButtonText => IsFloating ? "收回到主界面" : "切换为悬浮窗";
 
     /// <summary>固定态下的说明。</summary>
     public string LockedHintText => IsPinned
-        ? "已固定：内容锁定不可点击，但仍会实时更新。点「取消固定」可恢复交互。"
+        ? "已固定：仅固定按钮可点，窗口不可拖动或选中；资讯仍会实时更新。点「取消固定」可恢复交互。"
         : string.Empty;
 
     /// <summary>条目列表。clickable 随模式变化，固定态下为 false。</summary>
     public IReadOnlyList<NewsItemViewModel> Items
         => _service.Items
-            .Select(i => new NewsItemViewModel(i, Select, AllowsItemClick))
+            .Select(i => new NewsItemViewModel(i, AllowsItemClick))
             .ToList();
 
     /// <summary>是否有内容。</summary>
     public bool HasItems => _service.Items.Count > 0;
+
+    /// <summary>
+    /// 固定态锁定横幅的可见性。直接暴露 Visibility，供 Window 根部的 x:Bind 使用：
+    /// WinUI 对 Window XAML 中的 Converter 绑定会生成要求 FrameworkElement 根的代码而编译失败。
+    /// </summary>
+    public Visibility LockBannerVisibility => IsContentLocked ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>空状态文本的可见性（与 EmptyText 对应，供 Window 根的 x:Bind 直接绑定）。</summary>
+    public Visibility EmptyStateVisibility => HasItems ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>空状态文本。</summary>
     public string EmptyText => _service.GetFreshnessText();
@@ -103,7 +139,17 @@ public sealed class NewsViewModel : ObservableObject
     public bool IsRefreshing
     {
         get => _isRefreshing;
-        private set => SetField(ref _isRefreshing, value);
+        private set
+        {
+            if (!SetField(ref _isRefreshing, value))
+            {
+                return;
+            }
+
+            OnPropertyChanged(nameof(CanRefresh));
+            OnPropertyChanged(nameof(RefreshButtonText));
+            OnPropertyChanged(nameof(RefreshToolTipText));
+        }
     }
 
     /// <summary>操作反馈。</summary>
@@ -113,23 +159,6 @@ public sealed class NewsViewModel : ObservableObject
         private set => SetField(ref _statusText, value);
     }
 
-    /// <summary>当前是否打开了某条新闻的预览。</summary>
-    public bool IsItemSelected
-    {
-        get => _isItemSelected;
-        private set => SetField(ref _isItemSelected, value);
-    }
-
-    /// <summary>当前预览的新闻。</summary>
-    public NewsItemViewModel? SelectedItem
-    {
-        get => _selectedItem;
-        private set => SetField(ref _selectedItem, value);
-    }
-
-    /// <summary>是否需要弹"是否跳转原文"确认。</summary>
-    public bool ShouldConfirmExternalOpen => Preferences.ShouldConfirmExternalOpen();
-
     /// <summary>
     /// 请求刷新。内嵌页与悬浮窗共享同一个 ViewModel，
     /// 用事件让实际持有页面的那一方去触发刷新，避免重复请求。
@@ -138,15 +167,6 @@ public sealed class NewsViewModel : ObservableObject
 
     /// <summary>触发刷新请求事件。</summary>
     public void RequestRefresh() => RefreshRequested?.Invoke(this, EventArgs.Empty);
-
-    /// <summary>
-    /// 通知宿主显示预览面板。悬浮窗与内嵌页共用一套预览逻辑，
-    /// 宿主各自决定怎么渲染。
-    /// </summary>
-    public event EventHandler? PreviewRequested;
-
-    /// <summary>请求显示预览。</summary>
-    public void ShowPreview() => PreviewRequested?.Invoke(this, EventArgs.Empty);
 
     /// <summary>刷新数据。</summary>
     public async Task RefreshAsync()
@@ -202,33 +222,6 @@ public sealed class NewsViewModel : ObservableObject
     public void TogglePinned()
         => TrySetMode(IsPinned ? NewsDisplayMode.FloatingUnpinned : NewsDisplayMode.FloatingPinned);
 
-    /// <summary>打开某条新闻的预览。</summary>
-    public void Select(NewsItem item)
-    {
-        // 固定态下条目锁定，点击无效。
-        if (!AllowsItemClick)
-        {
-            return;
-        }
-
-        SelectedItem = new NewsItemViewModel(item, Select, true);
-        IsItemSelected = true;
-    }
-
-    /// <summary>关闭预览。</summary>
-    public void ClearSelection()
-    {
-        IsItemSelected = false;
-        SelectedItem = null;
-    }
-
-    /// <summary>标记"不再提醒"，之后点击原文不再弹确认框。</summary>
-    public void SuppressConfirmation()
-    {
-        Preferences.SuppressOpenConfirmation = true;
-        OnPropertyChanged(nameof(ShouldConfirmExternalOpen));
-    }
-
     private void OnRefreshed(object? sender, NewsRefreshReport e)
     {
         // 定时刷新在后台线程触发。不在 UI 线程时必须封送回主线程，
@@ -251,6 +244,12 @@ public sealed class NewsViewModel : ObservableObject
         OnPropertyChanged(nameof(IsFloatingUnpinned));
         OnPropertyChanged(nameof(IsEmbedded));
         OnPropertyChanged(nameof(PinButtonText));
+        OnPropertyChanged(nameof(LockBannerVisibility));
+        OnPropertyChanged(nameof(GlassTitleText));
+        OnPropertyChanged(nameof(GlassLockHintText));
+        OnPropertyChanged(nameof(PinToolTipText));
+        OnPropertyChanged(nameof(PinUnpinnedIconVisibility));
+        OnPropertyChanged(nameof(PinPinnedIconVisibility));
         OnPropertyChanged(nameof(FloatButtonText));
         OnPropertyChanged(nameof(LockedHintText));
 
@@ -263,13 +262,14 @@ public sealed class NewsViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(Items));
         OnPropertyChanged(nameof(HasItems));
+        OnPropertyChanged(nameof(EmptyStateVisibility));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(FreshnessText));
     }
 }
 
 /// <summary>单条新闻的展示模型。</summary>
-public sealed class NewsItemViewModel(NewsItem item, Action<NewsItem> onSelect, bool isClickable)
+public sealed class NewsItemViewModel(NewsItem item, bool isClickable)
 {
     /// <summary>当前是否可点击。固定态下为 false，用于禁用点击层。</summary>
     public bool IsClickable { get; } = isClickable;
@@ -313,9 +313,6 @@ public sealed class NewsItemViewModel(NewsItem item, Action<NewsItem> onSelect, 
 
     /// <summary>原文链接。</summary>
     public string LinkText => Item.Link.Host;
-
-    /// <summary>选中该条目。</summary>
-    public void Select() => onSelect(Item);
 
     /// <summary>打开原文链接。</summary>
     public void OpenOriginal()

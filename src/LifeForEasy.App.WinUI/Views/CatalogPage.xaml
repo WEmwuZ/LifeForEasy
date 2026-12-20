@@ -6,7 +6,7 @@
     xmlns:vm="using:LifeForEasy.App.WinUI.ViewModels"
     NavigationCacheMode="Required">
 
-    <Grid Padding="32,24,32,24" RowDefinitions="Auto,Auto,*,Auto">
+    <Grid Padding="32,24,32,24" RowDefinitions="Auto,Auto,*,Auto,Auto">
 
         <StackPanel Grid.Row="0" Spacing="6">
             <TextBlock Text="软件导航"
@@ -24,14 +24,21 @@
                       SelectedItem="{x:Bind ViewModel.SelectedCategory, Mode=TwoWay}"
                       MinWidth="160"
                       HorizontalAlignment="Left" />
-            <TextBlock Grid.Column="1"
-                       Text="{x:Bind ViewModel.ItemCountText, Mode=OneWay}"
-                       Style="{StaticResource CaptionTextBlockStyle}"
-                       Foreground="{ThemeResource LfeTextTertiaryBrush}"
-                       VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="RestoreHiddenButton"
+                        Content="恢复隐藏磁贴"
+                        Click="OnRestoreHiddenTilesClick"
+                        Visibility="{x:Bind ViewModel.HasHiddenCatalogItems, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{x:Bind ViewModel.ItemCountText, Mode=OneWay}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
         </Grid>
 
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Grid.Row="2"
+                      x:Name="CatalogScroll"
+                      VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="12">
 
                 <InfoBar IsOpen="{x:Bind ViewModel.HasLoadError, Mode=OneWay}"
@@ -40,7 +47,10 @@
                          Title="内容包加载异常"
                          Message="{x:Bind ViewModel.LoadErrorText, Mode=OneWay}" />
 
-                <ItemsRepeater ItemsSource="{x:Bind ViewModel.FilteredItems, Mode=OneWay}">
+                <!-- 标准列表：磁贴样式关闭时使用（默认）。 -->
+                <ItemsRepeater x:Name="ListItems"
+                               ItemsSource="{x:Bind ViewModel.FilteredItems, Mode=OneWay}"
+                               Visibility="{x:Bind ViewModel.ShowListLayout, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="vm:CatalogItemViewModel">
                             <Border Margin="0,0,0,8"
@@ -91,6 +101,7 @@
                                         <Button Content="{x:Bind ActionText}"
                                                 Click="OnOpenClick"
                                                 Tag="{x:Bind}"
+                                                IsEnabled="{x:Bind IsNotBusy, Mode=OneWay}"
                                                 Style="{StaticResource AccentButtonStyle}" />
                                     </StackPanel>
                                 </Grid>
@@ -99,18 +110,117 @@
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
 
+                <!-- 磁贴样式：与优化功能一致的 UniformGridLayout、圆角卡片、标签、收藏/隐藏与右键菜单。 -->
+                <ItemsRepeater x:Name="TileItems"
+                               ItemsSource="{x:Bind ViewModel.VisibleTileItems, Mode=OneWay}"
+                               Visibility="{x:Bind ViewModel.ShowTileLayout, Mode=OneWay, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsRepeater.Layout>
+                        <UniformGridLayout ItemsJustification="Start"
+                                           MinItemWidth="220"
+                                           MinRowSpacing="10"
+                                           MinColumnSpacing="10" />
+                    </ItemsRepeater.Layout>
+                    <ItemsRepeater.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CatalogItemViewModel">
+                            <Button Padding="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    CornerRadius="8"
+                                    Tag="{x:Bind}"
+                                    Click="OnTileOpenClick"
+                                    ContextRequested="OnTileContextRequested"
+                                    PointerEntered="OnTilePointerEntered"
+                                    PointerExited="OnTilePointerExited">
+                                <Button.ContextFlyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedLeft"
+                                                ShowMode="Standard"
+                                                Opening="OnTileContextMenuOpening" />
+                                </Button.ContextFlyout>
+                                <Border CornerRadius="8"
+                                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1">
+                                    <Grid Padding="16,14" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8" MinWidth="0">
+                                        <!-- 名称 + 收藏星标 -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="6" MinWidth="0">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{x:Bind Name}"
+                                                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                       TextWrapping="Wrap"
+                                                       TextTrimming="None"
+                                                       IsTextSelectionEnabled="False" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="★"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                                       VerticalAlignment="Top"
+                                                       Visibility="{x:Bind IsFavorite, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" />
+                                        </Grid>
+                                        <!-- 来源小标签（与优化磁贴归类小标签同款） -->
+                                        <Border Grid.Row="1" Padding="6,1" CornerRadius="3"
+                                                HorizontalAlignment="Left"
+                                                Background="{ThemeResource LfeSubtleBadgeBackgroundBrush}">
+                                            <TextBlock Text="{x:Bind SourceLabel}"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Foreground="{ThemeResource LfeTextTertiaryBrush}" />
+                                        </Border>
+                                        <!-- 发布者 · 分类 -->
+                                        <TextBlock Grid.Row="2" Text="{x:Bind TileMetaText}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                                                   TextWrapping="Wrap" />
+                                        <!-- 说明 -->
+                                        <TextBlock Grid.Row="3" Text="{x:Bind Description}"
+                                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                   TextWrapping="Wrap"
+                                                   TextTrimming="None" />
+                                    </Grid>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsRepeater.ItemTemplate>
+                </ItemsRepeater>
+
+                <TextBlock Text="当前筛选下没有可显示的磁贴。可切换分类或在设置中恢复隐藏的磁贴。"
+                           Visibility="{x:Bind ViewModel.ShowNoTileHint, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource LfeTextTertiaryBrush}"
+                           TextWrapping="Wrap" />
+
                 <TextBlock Text="未加载到软件目录内容。"
-                           Visibility="{x:Bind ViewModel.HasItems, Mode=OneWay, Converter={StaticResource InverseBoolToVisibility}}"
+                           Visibility="{x:Bind ViewModel.IsEmptyAndLoaded, Mode=OneWay, Converter={StaticResource BoolToVisibility}}"
                            Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource LfeTextTertiaryBrush}" />
             </StackPanel>
         </ScrollViewer>
 
-        <TextBlock Grid.Row="3"
+        <!-- 权限 / 提权重试入口：只在打开失败与权限或提升 Edge 实例有关的条目时出现；
+             授权成功后仍在当前页面原地重试，原分类筛选与滚动位置保持不变。 -->
+        <InfoBar Grid.Row="3"
+                 Margin="0,12,0,0"
+                 IsOpen="{x:Bind ViewModel.HasPendingPermissionRetry, Mode=OneWay}"
+                 IsClosable="False"
+                 Severity="Warning"
+                 Title="需要权限确认或重试"
+                 Message="{x:Bind ViewModel.PermissionPromptText, Mode=OneWay}">
+            <InfoBar.ActionButton>
+                <Button Content="{x:Bind ViewModel.RetryActionText, Mode=OneWay}"
+                        IsEnabled="{x:Bind ViewModel.CanRequestPermissionRetry, Mode=OneWay}"
+                        Click="OnRequestPermissionRetryClick"
+                        Style="{StaticResource AccentButtonStyle}" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <TextBlock x:Name="DebugStatusText"
+                   Grid.Row="4"
                    Margin="0,12,0,0"
                    Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
                    Style="{StaticResource CaptionTextBlockStyle}"
                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                   TextTrimming="CharacterEllipsis" />
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed" />
     </Grid>
 </Page>
