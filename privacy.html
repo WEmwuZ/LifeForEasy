@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c49">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="LifeForEasy Windows 桌面应用的隐私政策，包含简体中文与 English 版本。说明本机数据、硬件信息读取、优化快照、科技资讯 RSS、提权以及用户权利。">
+  <title>隐私政策 · LifeForEasy / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f6f8fc;
+      --text: #172030;
+      --muted: #46566b;
+      --border: #cfd9e6;
+      --accent: #0b4f8a;
+      --accent-hover: #073a68;
+      --accent-soft: #e6f0fa;
+      --code-bg: #edf2f8;
+      --code-text: #172030;
+      --hero-a: #102c49;
+      --hero-b: #0a4c63;
+      --warn-bg: #fff5e1;
+      --warn-border: #a76200;
+      --warn-text: #4a2f00;
+      --note-bg: #eaf3fb;
+      --note-border: #3b77ad;
+      --shadow: 0 12px 32px rgba(16, 44, 73, 0.11);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c121b;
+        --surface: #141d2b;
+        --surface-soft: #182334;
+        --text: #eaf1fa;
+        --muted: #bcc8d9;
+        --border: #33455d;
+        --accent: #8dc4ff;
+        --accent-hover: #c0e0ff;
+        --accent-soft: #1a3049;
+        --code-bg: #0d1622;
+        --code-text: #e9f0f8;
+        --hero-a: #0b2238;
+        --hero-b: #0a4055;
+        --warn-bg: #2b2110;
+        --warn-border: #d19a3d;
+        --warn-text: #ffe4b0;
+        --note-bg: #13283d;
+        --note-border: #6faee6;
+        --shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.82;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.16em;
+    }
+
+    a:hover { color: var(--accent-hover); }
+
+    a:focus-visible,
+    .table-wrap:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      color: #ffffff;
+      background: #0b3d6b;
+      border-radius: 0 0 8px 8px;
+      text-decoration: none;
+    }
+
+    .skip-link:focus { top: 0; }
+
+    .hero {
+      padding: 58px 20px 46px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    }
+
+    .hero-inner,
+    .wrap,
+    .page-footer {
+      width: 100%;
+      max-width: 1020px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 32px);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero h1 {
+      margin: 10px 0 14px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .hero h1 .h1-en {
+      display: inline-block;
+      margin-inline-start: 0.25em;
+      font-size: 0.58em;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      max-width: 820px;
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .meta span + span::before {
+      content: "·";
+      margin-inline-end: 10px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .lang-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .lang-nav a {
+      padding: 6px 15px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .lang-nav a:hover {
+      color: #102c49;
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .hero-note {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    main {
+      position: relative;
+      margin-top: -20px;
+      padding-bottom: 12px;
+    }
+
+    .policy-card {
+      padding: clamp(24px, 4.6vw, 46px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .policy-card + .lang-divider + .policy-card { margin-top: 0; }
+
+    .lang-tag {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 2px 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    article h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    article h3 {
+      margin: 2.1em 0 0.65em;
+      padding-top: 0.1em;
+      font-size: 1.24rem;
+      line-height: 1.45;
+      scroll-margin-top: 18px;
+    }
+
+    article h4 {
+      margin: 1.35em 0 0.45em;
+      font-size: 1.04rem;
+      line-height: 1.5;
+    }
+
+    article p { margin: 0.72em 0; }
+
+    article ul,
+    article ol {
+      margin: 0.6em 0 1em;
+      padding-inline-start: 1.5em;
+    }
+
+    article li { margin: 0.42em 0; }
+
+    article li > ul,
+    article li > ol { margin-top: 0.3em; }
+
+    .doc-meta {
+      padding: 10px 14px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .keypoints {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0 22px;
+    }
+
+    .keypoint {
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .keypoint strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .toc {
+      margin: 18px 0 28px;
+      padding: 14px 18px 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .toc-title {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-inline-start: 1.45em;
+      font-size: 0.93rem;
+    }
+
+    @media (min-width: 720px) {
+      .toc ol { columns: 2; column-gap: 2.4rem; }
+      .toc li { break-inside: avoid; }
+    }
+
+    .table-wrap {
+      margin: 18px 0 24px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.68;
+    }
+
+    caption {
+      padding: 10px 14px;
+      color: var(--muted);
+      text-align: left;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    thead th {
+      padding: 11px 13px;
+      color: var(--text);
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: bottom;
+      font-weight: 700;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tbody th {
+      width: 17%;
+      font-weight: 700;
+      background: var(--surface-soft);
+    }
+
+    tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-soft) 55%, transparent); }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin: 18px 0;
+      padding: 13px 16px;
+      border-inline-start: 4px solid var(--note-border);
+      border-radius: 0 10px 10px 0;
+      background: var(--note-bg);
+      font-size: 0.94rem;
+    }
+
+    .callout.warn {
+      border-inline-start-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .callout > :first-child { margin-top: 0; }
+    .callout > :last-child { margin-bottom: 0; }
+
+    .inline-warn {
+      color: var(--warn-text);
+      font-weight: 700;
+    }
+
+    code {
+      padding: 0.12em 0.35em;
+      color: var(--code-text);
+      background: var(--code-bg);
+      border-radius: 5px;
+      font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 12px 0 16px;
+      padding: 13px 15px;
+      overflow-x: auto;
+      color: var(--code-text);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      line-height: 1.65;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+      font-size: 0.86rem;
+    }
+
+    .steps {
+      padding: 14px 18px 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .steps ol { margin-bottom: 0.4em; }
+
+    .small {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .lang-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 34px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-divider::before,
+    .lang-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .page-footer {
+      padding-top: 20px;
+      padding-bottom: 38px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .page-footer p { margin: 0.45em 0; }
+
+    .page-footer a { font-weight: 600; }
+
+    .back-top { white-space: nowrap; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 38px 18px 38px; }
+      .hero h1 .h1-en { display: block; margin: 4px 0 0; font-size: 0.62em; }
+      .meta span { display: block; }
+      .meta span + span::before { content: none; }
+      .policy-card { padding: 24px 18px; border-radius: 16px; }
+      article h3 { font-size: 1.15rem; }
+      main { margin-top: -16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #ffffff;
+        --text: #000000;
+        --muted: #333333;
+        --border: #777777;
+        --accent: #000000;
+        --accent-hover: #000000;
+        --accent-soft: #ffffff;
+        --code-bg: #f4f4f4;
+        --code-text: #000000;
+        --warn-bg: #ffffff;
+        --warn-text: #000000;
+        --note-bg: #ffffff;
+        --shadow: none;
+      }
+      .hero { padding: 20px 0; color: #000000; background: none; border-bottom: 2px solid #000000; }
+      .hero h1, .hero h1 .h1-en, .eyebrow, .meta, .hero-note { color: #000000; }
+      .lang-nav, .skip-link, .toc, .back-top { display: none; }
+      .policy-card { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+      .table-wrap { overflow: visible; border: 0; }
+      table { min-width: 0; font-size: 0.85rem; }
+      thead th, tbody th { background: #eeeeee; }
+      .hero-inner, .wrap, .page-footer { max-width: none; padding-inline: 0; }
+      a { color: #000000; }
+      .lang-divider { break-before: page; }
+      h2, h3, h4 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+
+    @media (forced-colors: active) {
+      a { color: LinkText; }
+      .lang-nav a { color: LinkText; border-color: LinkText; background: Canvas; }
+      .callout { border: 1px solid CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到正文 / Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">LIFE FOR EASY · WINDOWS DESKTOP APP</p>
+      <h1>隐私政策 <span class="h1-en" lang="en">Privacy Policy</span></h1>
+      <p class="meta">
+        <span>适用应用：LifeForEasy</span>
+        <span>生效日期：2026 年 12 月 20 日</span>
+        <span>最近更新：2026 年 12 月 20 日</span>
+      </p>
+      <nav class="lang-nav" aria-label="语言选择 / Language">
+        <a href="#zh" lang="zh-CN">简体中文</a>
+        <a href="#en" lang="en">English</a>
+      </nav>
+      <p class="hero-note">纯静态页面 · 无脚本 · 无 Cookie · 不加载第三方资源</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="policy-card" id="zh" lang="zh-CN" aria-labelledby="zh-title">
+      <p class="lang-tag">简体中文</p>
+      <h2 id="zh-title">LifeForEasy 隐私政策</h2>
+
+      <p>本隐私政策由 LifeForEasy 项目维护者（GitHub：<a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>，以下称“我们”或“运营者”）发布，适用于 LifeForEasy Windows 桌面应用（包括通过 Microsoft Store 获取的版本以及功能相同的其他官方分发版本，以下称“本应用”）。</p>
+      <p class="doc-meta">政策版本：2026-12-20 · 对应应用版本：A0.021-Fix1 及后续版本（如果功能、数据处理方式或第三方服务发生实质变化，我们会更新本页面并同步修改生效日期）。</p>
+
+      <div class="keypoints" aria-label="隐私要点">
+        <div class="keypoint"><strong>无账号、无广告、无遥测</strong>本应用不要求注册或登录，不接入广告、统计分析或崩溃上报 SDK，也不会把你的信息上传到我们运营的服务器。</div>
+        <div class="keypoint"><strong>本地数据由你掌控</strong>应用偏好、优化原始值快照以及硬件与显卡检测结果只在本机处理；快照用于还原优化项。卸载后部分本地文件可能残留，可按第 5 节手动清除。</div>
+        <div class="keypoint"><strong>联网范围有限</strong>应用主动发起的网络请求是获取公开 RSS 科技资讯；软件导航和“打开原文”只在你点击后调用浏览器或 Microsoft Store 打开外部页面。</div>
+      </div>
+
+      <nav class="toc" aria-label="中文目录">
+        <p class="toc-title">目录</p>
+        <ol>
+          <li><a href="#zh-s1">运营者与适用范围</a></li>
+          <li><a href="#zh-s2">我们处理哪些信息及用途</a></li>
+          <li><a href="#zh-s3">权限、管理员提权与用户控制</a></li>
+          <li><a href="#zh-s4">对外提供、第三方及跨境处理</a></li>
+          <li><a href="#zh-s5">本地存储、保留期限、安全与删除</a></li>
+          <li><a href="#zh-s6">你的权利与选择</a></li>
+          <li><a href="#zh-s7">儿童隐私</a></li>
+          <li><a href="#zh-s8">国际与跨境传输</a></li>
+          <li><a href="#zh-s9">本政策的变更</a></li>
+          <li><a href="#zh-s10">联系我们</a></li>
+        </ol>
+      </nav>
+
+      <h3 id="zh-s1">1. 运营者与适用范围</h3>
+      <p>运营者：LifeForEasy 项目维护者，GitHub 账号 <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>。</p>
+      <p>本应用是一款本地 Windows 桌面工具，提供 Windows 初始化与系统配置优化、优化项还原、硬件信息查看与显卡引导、官方软件入口导航以及公开 RSS 科技资讯展示等功能。</p>
+      <p>本政策适用于本应用提供的上述功能及其处理的信息。Microsoft Store、Windows 操作系统、浏览器以及第三方网站或服务不归我们运营，也不在本政策覆盖范围内；它们各自的数据处理适用其自己的隐私政策。</p>
+
+      <h3 id="zh-s2">2. 我们处理哪些信息及用途</h3>
+      <p>本应用的大多数数据处理发生在本机，不需要注册账号，也不将本地数据回传给我们。具体如下：</p>
+
+      <div class="table-wrap" role="region" aria-label="LifeForEasy 信息处理清单" tabindex="0">
+        <table>
+          <caption>LifeForEasy 信息处理清单</caption>
+          <thead>
+            <tr>
+              <th scope="col">场景与涉及信息</th>
+              <th scope="col">何时处理 / 用途</th>
+              <th scope="col">存储位置与保留方式</th>
+              <th scope="col">是否上传或提供给第三方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">应用偏好与设置</th>
+              <td>可选模块开关、是否跳过初始化、兴趣分类与排除项、优化项和软件导航的收藏/隐藏设置、外观及开发者调试开关、模拟显卡厂商选择等。</td>
+              <td>在你进行首次引导、修改设置或使用相应功能时写入；用于记住你的选择并展示相应界面。</td>
+              <td>保存在当前用户的 Windows 应用数据 <code>LocalSettings</code> 或本应用设置存储中；通常在你修改、重置或正常卸载应用时清除。</td>
+              <td>不上传、不出售、不共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">优化快照</th>
+              <td>你主动执行的优化项标识、所涉注册表或系统配置项的原值、值类型及还原所需记录。</td>
+              <td>仅在你主动执行优化或还原操作时生成；用于将系统配置恢复到操作前状态，不用于画像或营销。</td>
+              <td>保存在本机 SQLite 数据库；优先位于 <code>%LOCALAPPDATA%\LifeForEasy</code>，不可写时回退到 <code>%APPDATA%\LifeForEasy</code> 或应用包 <code>LocalFolder</code>，无法落盘时仅保存在内存。外部用户目录可能不随卸载删除，详见第 5 节。</td>
+              <td>不上传、不出售、不共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">硬件与系统信息</th>
+              <td>处理器、内存、主板/BIOS、存储设备、显示适配器与显示器、操作系统版本、安全/虚拟化状态等。实际字段以硬件信息页面显示为准。</td>
+              <td>仅在你允许读取硬件信息后，于打开硬件页、使用显卡引导或主动请求管理员只读采集时读取；用于本机展示硬件信息以及匹配显卡/驱动建议。</td>
+              <td>仅保存在当前进程的内存缓存中，不写入数据库；撤回硬件信息许可时会清空缓存并停止后续读取。</td>
+              <td>不上传、不出售、不共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">显卡与软件环境检测</th>
+              <td>已安装的显卡驱动或厂商软件信息、相关注册表键、安装目录与文件名、开始菜单快捷方式名称、设备/驱动状态，以及打开外部链接时用于判断权限冲突的浏览器进程状态等。</td>
+              <td>仅在你打开显卡引导、软件导航或相关页面时在本机枚举/读取；用于判断缺少的驱动或软件并给出官方入口，或选择可用的打开方式。</td>
+              <td>仅在内存中用于当前检测和展示，不读取你的文档内容，不保存为使用记录。</td>
+              <td>不上传、不出售、不共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">科技资讯（公开 RSS）</th>
+              <td>公开 RSS 返回的资讯标题、来源、发布时间和原文链接；请求由你的设备直接发往源站。源站会收到你的 IP 地址、请求时间、访问路径以及 <code>User-Agent</code> 等常规网络请求信息。</td>
+              <td>应用进程运行期间约每 15 分钟刷新一次；单个来源连续失败约 3 次后进入约 60 分钟退避，用于向你展示资讯标题并跳转原文。当前版本只要应用启动就会启动该定时器；即使未打开科技资讯模块或页面也会请求 RSS，关闭模块不会单独停止该请求，退出应用后停止。</td>
+              <td>资讯内容仅保留在进程内存中，用于当前展示，不写入应用数据库；关闭或退出应用后清空。</td>
+              <td>资讯请求直接发送给公开 RSS 提供方（IT之家、快科技）；开发者不运营这些源站，不接收也不保存其访问日志；我们不会另行上传、出售或共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">提权交互临时文件</th>
+              <td>完成管理员级优化、还原或管理员只读硬件采集时，主程序与提权助手之间交换的请求/响应技术字段（如操作类型、白名单注册表项、值、一次性随机数等）。</td>
+              <td>仅在你确认 UAC 后用于本次操作及请求完整性校验；提权助手只执行白名单中的操作，不用于其他目的。</td>
+              <td>存放在当前用户本地应用或临时目录的临时文件，操作完成后由应用清理；异常中断时可能短暂残留。</td>
+              <td>不上传、不出售、不共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">崩溃与诊断日志</th>
+              <td>应用发生未处理异常或启动错误时可能写入的时间、异常消息和调试文本。</td>
+              <td>用于本机排查启动或运行异常，不用于用户画像、广告或营销。</td>
+              <td>保存在当前用户临时目录，通常为 <code>%TEMP%\LifeForEasy-crash.log</code>；不会自动上传，可由你手动删除或随临时文件清理。</td>
+              <td>不上传；除非你自愿把日志内容提供给维护者用于排错。</td>
+            </tr>
+            <tr>
+              <th scope="row">剪贴板与外部链接</th>
+              <td>你点击“复制”命令时写入系统剪贴板的命令文本；你点击资讯条目或软件导航时要求打开的外部地址。</td>
+              <td>仅在你主动操作时执行；用于复制命令文本或跳转到你选择的官方页面。</td>
+              <td>剪贴板由 Windows 管理；外部页面由浏览器或 Microsoft Store 打开，本应用不读取剪贴板内容，也不保存你的浏览记录。</td>
+              <td>不读取剪贴板内容；不代理下载、不自动安装第三方软件；跳转后第三方按其政策处理信息。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn" role="note">
+        <strong>当前版本的联网提示：</strong>科技资讯定时刷新随应用进程启动，即使你未启用或未打开科技资讯模块，也可能按上述周期向公开 RSS 源发起 HTTPS 请求。若你不希望应用联网，请退出本应用，或在系统防火墙/网络设置中阻止本应用联网。以后如调整该行为，我们会同步更新本页。
+      </div>
+
+      <p><strong>我们不收集的类别：</strong>我们不要求也不收集姓名、电子邮箱、手机号、账号密码、身份证件号码、精确位置、通讯录、日历、短信、通话记录、照片或文档内容、麦克风、摄像头、键盘输入、剪贴板内容、浏览器历史、广告标识或支付信息。本应用不接入广告、统计分析、崩溃上报或跨应用追踪 SDK，不将上述信息出售、出租或用于定向广告。</p>
+      <p><strong>处理依据：</strong>本应用的大多数处理发生在你的设备上。硬件信息读取与管理员提权只在你允许或主动触发后发生；优化快照仅因你主动执行或还原优化而生成；资讯请求用于提供你使用或应用展示的资讯功能。适用法律要求时，我们依据你的同意、提供你请求的功能所必需，或为保障应用安全、稳定运行及响应用户请求所必需的合法利益处理信息；我们不会将信息用于与本政策不一致的目的。如未来新增账号、遥测、云同步、新类型数据或新的接收方，我们会在实施前更新本政策，并在法律要求时取得你的同意。</p>
+
+      <h3 id="zh-s3">3. 权限、管理员提权与用户控制</h3>
+      <ul>
+        <li><strong>可选功能开关：</strong>软件导航、科技资讯和显卡引导可在首次引导及设置中启用或关闭。<strong>跳过初始化</strong>会在当前版本默认启用软件导航、科技资讯、显卡引导，并允许读取硬件信息；你之后可以在设置中关闭这些选项。</li>
+        <li><strong>硬件信息许可：</strong>只有允许读取硬件信息后才会进行相应读取；你可以在设置中关闭许可。关闭后，本应用会清空共享硬件缓存并停止后续读取，硬件信息页不再展示已采集的报告。</li>
+        <li><strong>管理员提权：</strong>主程序以普通用户权限启动。只有你点击需要管理员权限的优化、还原或管理员只读硬件采集时，才会通过 Windows UAC 请求提权；你取消或拒绝 UAC 时，本次操作不会执行。提权助手 <code>LifeForEasy.Elevated.exe</code> 仅接受白名单内的注册表操作或硬件只读采集，请求使用一次性随机数与 HMAC-SHA256 完整性校验，不会绕过 UAC，不执行任意下载、任意脚本或任意路径写入。</li>
+        <li><strong>优化与还原：</strong>优化项的具体说明、执行内容与效果会在应用内展示；执行前记录原始值后写入快照，之后可在应用内点击还原。快照本身不会因为还原或关闭优化而自动全部删除，你可以按第 5 节清理。</li>
+        <li><strong>网络与资讯：</strong>当前版本的科技资讯 RSS 定时请求不能通过模块开关单独停止，只能通过退出应用或系统/防火墙限制联网来停止；应用界面不显示个性化广告或追踪内容。</li>
+        <li><strong>外部跳转：</strong>软件导航只提供官方 Microsoft Store 或厂商页面的跳转入口和可复制命令，本应用不代替你下载、安装或分发第三方软件；是否访问、安装第三方软件由你自行决定。</li>
+      </ul>
+
+      <h3 id="zh-s4">4. 对外提供、第三方及跨境处理</h3>
+      <p><strong>我们不会出售、出租或为商业营销共享你的个人信息</strong>，也不会向数据经纪商提供信息。开发者没有运营接收应用数据的后端服务器。</p>
+      <p>在以下场景中，信息会由你的设备直接发送给第三方，或由第三方按其自身规则处理：</p>
+      <ul>
+        <li><strong>科技资讯 RSS 提供方：</strong>
+          <ul>
+            <li>IT之家：<code>https://www.ithome.com/rss/</code>（站点：<a href="https://www.ithome.com/" target="_blank" rel="noopener noreferrer">www.ithome.com</a>）</li>
+            <li>快科技：<code>https://rss.mydrivers.com/rss.aspx?Tid=1</code>（站点：<a href="https://www.mydrivers.com/" target="_blank" rel="noopener noreferrer">www.mydrivers.com</a>）</li>
+          </ul>
+          请求时应用使用 <code>User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) LifeForEasy/1.0</code>，并包含常规 HTTP 请求头；应用不主动附加账号、设备标识或广告标识。源站可能按其常规服务器日志记录你的 IP 地址、请求时间、URL、User-Agent 等信息，具体适用各源站的隐私政策。
+        </li>
+        <li><strong>外部链接：</strong>软件导航包含 Microsoft Store、Microsoft、Mozilla、VideoLAN、Google、7-Zip 等软件厂商或商店的官方页面；科技资讯条目链接到原新闻页面。只有你点击后，应用才请求浏览器或 Microsoft Store 打开这些地址。离开本应用后，第三方网站、浏览器和商店按其自身政策和条款处理数据。</li>
+        <li><strong>Microsoft Store 与 Windows：</strong>你通过 Microsoft Store 安装、更新或使用应用时，Microsoft 可能依据其自身隐私政策收集安装、购买、诊断或使用数据；这些活动由 Microsoft 负责，不属于我们接收的数据。</li>
+        <li><strong>本隐私政策页面托管方：</strong>本页面为静态页面，通常由 GitHub Pages 等第三方托管服务提供。托管方可能按其条款记录服务器访问日志（例如 IP 地址、User-Agent、访问时间和请求路径）；这不等同于本应用向开发者上传数据。</li>
+        <li><strong>法律要求：</strong>若适用法律、法规、司法或执法机关依法要求，我们会在必要范围内配合；由于开发者不保存应用内个人数据，通常没有可提供的应用数据。</li>
+      </ul>
+
+      <h3 id="zh-s5">5. 本地存储、保留期限、安全与删除</h3>
+      <p>本应用不向由我们运营的服务器上传或备份信息，因此不存在开发者侧的云端保留副本。信息全部由你通过本机控制，主要存储位置如下：</p>
+      <ul>
+        <li><strong>应用偏好：</strong>Windows 应用数据 <code>LocalSettings</code>（当前用户的 MSIX 应用数据目录）；通常在你修改设置、重置应用或正常卸载应用时清除。</li>
+        <li><strong>优化快照数据库：</strong>启动时在可写候选位置中选择，优先 <code>%LOCALAPPDATA%\LifeForEasy</code>，其次 <code>%APPDATA%\LifeForEasy</code> 或打包模式的 <code>LocalFolder</code>；不可写时仅保存在内存。该数据库保留至你手动删除数据目录、清除应用数据或系统清理为止；通过 Windows 卸载 <strong>可能不会删除</strong> <code>%LOCALAPPDATA%</code> 或 <code>%APPDATA%</code> 下的独立目录。</li>
+        <li><strong>硬件与资讯缓存：</strong>仅保存在当前进程内存；应用退出后清除。</li>
+        <li><strong>提权交互临时文件：</strong>当前用户本地应用或临时目录；操作完成后由应用清理，异常中断时可能短暂残留。</li>
+        <li><strong>崩溃日志：</strong>通常位于 <code>%TEMP%\LifeForEasy-crash.log</code>；不会自动上传，由你手动删除或随系统临时文件清理。</li>
+      </ul>
+
+      <h4>彻底删除本机数据</h4>
+      <div class="steps">
+        <ol>
+          <li>如果应用正在运行，先退出 LifeForEasy（必要时先在应用内还原重要优化项）。</li>
+          <li>打开 Windows“设置 → 应用 → 已安装的应用”，找到 LifeForEasy 并卸载。正常情况下，Windows 会清除包内设置数据。</li>
+          <li>若要清除可能残留的独立用户目录，请在文件资源管理器地址栏分别打开下面位置，并删除存在的 <code>LifeForEasy</code> 文件夹：<br><code>%LOCALAPPDATA%\LifeForEasy</code><br><code>%APPDATA%\LifeForEasy</code></li>
+          <li>打开 <code>%TEMP%</code>，删除存在的 <code>LifeForEasy-crash.log</code>；如仍看到本应用遗留的临时提权文件，也可一并删除。</li>
+        </ol>
+        <p class="small"><strong>注意：</strong>删除快照数据库后，本应用将无法再自动还原对应的旧优化项。请在删除前先还原需要保留的系统更改。删除操作不可撤销；如果你希望保留某些数据，请先复制相关文件。</p>
+      </div>
+
+      <p><strong>安全措施：</strong>我们采取与本地桌面应用相适应的措施，包括利用 Windows 当前用户目录权限保存数据、RSS 使用 HTTPS 传输、提权助手仅处理白名单操作并使用一次性随机数与 HMAC-SHA256 校验请求、只在用户确认 UAC 后执行管理员操作、不将本地数据发送给开发者。互联网传输和任何系统都无法保证绝对安全；如你发现潜在安全问题，请通过第 10 节联系我们。</p>
+      <p><strong>通过 GitHub 联系我们时的信息：</strong>如果你通过 GitHub 主页、Issue 或 GitHub 提供的其他渠道联系我们，你提交的信息由 GitHub 按其条款托管并可能公开可见。请只提供处理请求所必需的信息，不要发送密码、密钥、身份证件或敏感个人数据。我们仅将这些信息用于回复、处理隐私请求和必要的安全调查，并会在目的完成后按 GitHub 的机制删除或请求删除；公开 Issue 中请避免披露敏感内容。</p>
+
+      <h3 id="zh-s6">6. 你的权利与选择</h3>
+      <p>你可以随时通过应用内设置控制可选功能、硬件信息许可、管理员提权和联网（退出应用或使用系统网络限制），并按第 5 节删除本地数据。由于本应用没有账号系统，应用内不保留可供开发者远程查询的账号资料。</p>
+      <p>在适用法律范围内，你享有以下权利：</p>
+      <ul>
+        <li>查阅或获取我们处理的关于你的个人信息的副本，并了解处理方式；</li>
+        <li>要求更正不准确的信息；</li>
+        <li>要求删除个人信息或清除本地数据；</li>
+        <li>撤回先前给出的同意（不影响撤回前基于同意进行的处理）；</li>
+        <li>限制或反对某些处理，并在适用法律提供时要求数据可携带；</li>
+        <li>向有管辖权的个人信息保护机构投诉。</li>
+      </ul>
+      <p>多数情况下，你可以在本机直接实现这些权利。若需要我们协助，请通过第 10 节联系我们。为避免误处理他人请求，我们可能只要求与请求直接相关且必要的信息进行核验。我们不会因你行使隐私权利而拒绝提供服务或进行歧视。我们将在适用法律要求的期限内答复；如法律未规定，我们通常会在 15 个工作日内答复。我们不会出售个人信息，也不会为跨情境行为广告而“共享”个人信息（按适用的加利福尼亚州等法律定义的“出售/共享”）。</p>
+
+      <h3 id="zh-s7">7. 儿童隐私</h3>
+      <p>LifeForEasy 不面向儿童，也不会主动收集未满 13 周岁儿童的个人信息；如果适用法域规定的儿童年龄更高（例如未满 14 或 16 周岁），以当地法律为准。我们不会有意通过本应用收集儿童个人信息。若你是家长或监护人，并认为儿童通过本应用或我们的公开联系渠道向我们提供了个人信息，请通过第 10 节联系我们；我们会在核验后尽快删除或匿名化相关信息。</p>
+
+      <h3 id="zh-s8">8. 国际与跨境传输</h3>
+      <p>开发者没有在自有服务器上存储应用数据，因此不会由开发者将应用内数据跨境传输。你使用科技资讯或点击外部链接时，请求会从你的设备直接发往相应的 RSS 源、网站、浏览器或 Microsoft Store，这些第三方可能按自身规则在不同国家或地区处理信息。本隐私政策页面若由 GitHub Pages 等第三方托管，其访问日志可能由托管方在相应地区处理。适用法律要求时，我们会在使用第三方服务或处理跨境请求前遵守相应要求；更多第三方处理情况请参见其隐私政策。</p>
+
+      <h3 id="zh-s9">9. 本政策的变更</h3>
+      <p>我们会在本页面发布最新版隐私政策，并在页面顶部标明生效日期和最近更新日期。若我们新增会收集或上传个人信息的服务（例如账号、云同步、遥测或新的第三方分析），或改变处理目的、数据类型、共享对象，我们会在实施前更新本政策，并在适用法律要求时通过应用内提示或其他合理方式取得你的同意。若你不同意更新后的政策，请停止使用相关功能或卸载应用；在变更生效前已进行的处理仍适用当时的政策。旧版本可在本页面所在的公开代码仓库历史中查阅（如可用）。</p>
+
+      <h3 id="zh-s10">10. 联系我们</h3>
+      <p>运营者：LifeForEasy 项目维护者（GitHub：<a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>）。</p>
+      <p>联系邮箱：<a href="mailto:lfe_main_01@outlook.com">lfe_main_01@outlook.com</a>。如需提出隐私相关的问题、查阅/删除请求或投诉，可以通过上述邮箱或以下 GitHub 公开渠道联系我们：</p>
+      <ul>
+        <li>访问维护者的 GitHub 公开主页 <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">github.com/WEmwuZ</a>，使用主页列出的公开联系方式，或在相关公开项目 @WEmwuZ；</li>
+        <li>在本隐私政策所在的公开 GitHub 仓库提交 Issue，并在标题中注明“LifeForEasy 隐私请求”（英文：<code>LifeForEasy Privacy Request</code>），同时 @WEmwuZ。</li>
+      </ul>
+      <p>请只发送处理请求所必需的信息，不要在公开 Issue 中披露敏感信息。我们通常会在 15 个工作日内回复；适用法律另有规定或需要合理延长时，我们会告知原因。</p>
+    </article>
+
+    <div class="lang-divider" role="separator" aria-hidden="true">English version below · 下方为英文版本</div>
+
+    <article class="policy-card" id="en" lang="en" aria-labelledby="en-title">
+      <p class="lang-tag">English</p>
+      <h2 id="en-title">LifeForEasy Privacy Policy</h2>
+
+      <p>This Privacy Policy is issued by the LifeForEasy project maintainer (GitHub: <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>; “we”, “us”, or “our”). It applies to the LifeForEasy Windows desktop application, including versions obtained through the Microsoft Store and equivalent official distributions (the “App”).</p>
+      <p class="doc-meta">Policy version: 2026-12-20 · Applies to App version A0.021-Fix1 and later versions (if features, data processing, or third-party services change materially, we will update this page and the effective date).</p>
+
+      <div class="keypoints" aria-label="Privacy highlights">
+        <div class="keypoint"><strong>No account, ads, or telemetry</strong>The App requires no registration or sign-in, integrates no advertising, analytics, or crash-reporting SDK, and does not upload your information to servers operated by us.</div>
+        <div class="keypoint"><strong>Local data under your control</strong>App preferences, original-value snapshots for optimizations, and hardware/GPU detection results are processed locally. Snapshots are used to restore optimizations. Some local files may remain after uninstall; see Section 5 to remove them manually.</div>
+        <div class="keypoint"><strong>Limited network activity</strong>The App initiates network requests to read public RSS technology-news feeds. Software navigation and “open original” only open external pages in your browser or the Microsoft Store after you click them.</div>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#en-s1">Operator and scope</a></li>
+          <li><a href="#en-s2">Information we process and why</a></li>
+          <li><a href="#en-s3">Permissions, administrator elevation, and your controls</a></li>
+          <li><a href="#en-s4">Sharing, third parties, and international processing</a></li>
+          <li><a href="#en-s5">Local storage, retention, security, and deletion</a></li>
+          <li><a href="#en-s6">Your rights and choices</a></li>
+          <li><a href="#en-s7">Children’s privacy</a></li>
+          <li><a href="#en-s8">International and cross-border transfers</a></li>
+          <li><a href="#en-s9">Changes to this policy</a></li>
+          <li><a href="#en-s10">Contact us</a></li>
+        </ol>
+      </nav>
+
+      <h3 id="en-s1">1. Operator and scope</h3>
+      <p>Operator: the LifeForEasy project maintainer, GitHub account <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>.</p>
+      <p>The App is a local Windows desktop utility that helps you initialize and configure Windows, apply and restore optimizations, view hardware information and GPU guidance, navigate to official software sources, and read technology news from public RSS feeds.</p>
+      <p>This policy covers the App’s features and the information processing described below. The Microsoft Store, the Windows operating system, browsers, and third-party websites or services are not operated by us and are outside this policy; their own privacy policies govern their processing.</p>
+
+      <h3 id="en-s2">2. Information we process and why</h3>
+      <p>Most processing takes place locally on your device. The App requires no account and does not send local data back to us. The details are as follows:</p>
+
+      <div class="table-wrap" role="region" aria-label="LifeForEasy information processing inventory" tabindex="0">
+        <table>
+          <caption>LifeForEasy Information Processing Inventory</caption>
+          <thead>
+            <tr>
+              <th scope="col">Context and information</th>
+              <th scope="col">When and why it is processed</th>
+              <th scope="col">Storage location and retention</th>
+              <th scope="col">Uploaded or provided to third parties?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">App preferences and settings</th>
+              <td>Optional-module toggles, whether onboarding was skipped, interest categories and exclusions, favorite/hidden optimizations and catalog items, appearance and developer-debug switches, and the selected simulated GPU vendor.</td>
+              <td>Written when you complete onboarding, change settings, or use the relevant feature; used to remember your choices and show the corresponding UI.</td>
+              <td>Stored in the current user’s Windows app data <code>LocalSettings</code> or the App’s settings storage; normally removed when you change/reset the App or uninstall it normally.</td>
+              <td>Not uploaded, sold, or shared.</td>
+            </tr>
+            <tr>
+              <th scope="row">Optimization snapshots</th>
+              <td>Identifiers of optimizations you actively run, original values and value types of the affected registry or system settings, and records needed for restoration.</td>
+              <td>Created only when you actively apply or restore an optimization; used to return your system configuration to its prior state. Not used for profiling or marketing.</td>
+              <td>Stored in a local SQLite database; primarily under <code>%LOCALAPPDATA%\LifeForEasy</code>, falling back to <code>%APPDATA%\LifeForEasy</code> or the packaged <code>LocalFolder</code> if not writable, or memory only if no location is writable. External user folders may survive uninstall; see Section 5.</td>
+              <td>Not uploaded, sold, or shared.</td>
+            </tr>
+            <tr>
+              <th scope="row">Hardware and system information</th>
+              <td>Processor, memory, motherboard/BIOS, storage devices, display adapters and monitors, Windows version, and security/virtualization status, as actually shown on the Hardware Information page.</td>
+              <td>Read locally only after you allow hardware information access, when you open the Hardware Information page, use GPU guidance, or explicitly request an administrator read-only probe; used for local display and matching GPU/driver recommendations.</td>
+              <td>Kept only in in-memory cache for the current process, not written to the database; revoking hardware access clears the cache and stops further reads.</td>
+              <td>Not uploaded, sold, or shared.</td>
+            </tr>
+            <tr>
+              <th scope="row">GPU and software environment detection</th>
+              <td>Installed graphics drivers or vendor software, related registry keys, installation directories and file names, Start-menu shortcut names, device/driver state, and browser-process privilege state used to choose how to open external links.</td>
+              <td>Read locally only when you open GPU guidance, software navigation, or related pages; used to identify missing drivers/software and provide official links or choose an available launch route.</td>
+              <td>Kept in memory for the current detection/display only; document contents are not read for this purpose, and no usage history is saved.</td>
+              <td>Not uploaded, sold, or shared.</td>
+            </tr>
+            <tr>
+              <th scope="row">Technology news (public RSS)</th>
+              <td>News titles, sources, publication times, and original links returned by public RSS feeds. Requests go directly from your device to the feed servers, which receive your IP address, request time, URL path, <code>User-Agent</code>, and other normal HTTP request data.</td>
+              <td>Refreshed about every 15 minutes while the App process is running; after about three consecutive failures for a source, refresh backs off to about 60 minutes. Used to show headlines and open original articles. In the current version the timer starts when the App starts and makes RSS requests even if the Technology News module/page is not open; disabling the module alone does not stop this request. It stops when you exit the App.</td>
+              <td>News items are kept in process memory for display only and are not written to the App database; cleared on close or exit.</td>
+              <td>Sent directly to public RSS providers (IT之家 / ITHome and 快科技 / MyDrivers). We do not operate those feeds, do not receive or retain their access logs, and do not otherwise upload, sell, or share the data.</td>
+            </tr>
+            <tr>
+              <th scope="row">Temporary elevation exchange files</th>
+              <td>Technical fields exchanged between the main process and elevated helper for an administrator-level optimization, restore, or read-only hardware probe (operation type, allow-listed registry entries/values, one-time nonce, etc.).</td>
+              <td>Used only after you approve the UAC prompt for that operation and for request-integrity verification; the helper performs only allow-listed operations.</td>
+              <td>Stored as temporary files in the current user’s local app/temp directories and cleaned up by the App after the operation; may remain briefly if the operation is interrupted.</td>
+              <td>Not uploaded, sold, or shared.</td>
+            </tr>
+            <tr>
+              <th scope="row">Crash and diagnostic logs</th>
+              <td>Time, exception messages, and debug text that may be written when an unhandled exception or startup error occurs.</td>
+              <td>Used for local troubleshooting of startup/runtime errors only; not for profiling, advertising, or marketing.</td>
+              <td>Stored in the current user’s temp folder, usually <code>%TEMP%\LifeForEasy-crash.log</code>; never uploaded automatically, and you may delete it or let Windows clean temporary files.</td>
+              <td>Not uploaded unless you voluntarily provide the log content to the maintainer for troubleshooting.</td>
+            </tr>
+            <tr>
+              <th scope="row">Clipboard and external links</th>
+              <td>Command text placed on the Windows clipboard when you click “Copy”; an external URL requested when you click a news item or software-navigation entry.</td>
+              <td>Performed only on your explicit action, to copy command text or open the official page you selected.</td>
+              <td>The clipboard is managed by Windows; external pages are opened by your browser or the Microsoft Store. The App does not read clipboard contents and does not save your browsing history.</td>
+              <td>Does not read clipboard contents; does not download or silently install third-party software; once opened, the third party processes data under its own policy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn" role="note">
+        <strong>Network note for the current version:</strong> The technology-news refresh timer starts with the App process and may send HTTPS requests to the public RSS feeds even if you have not enabled or opened the Technology News module. If you do not want the App to use the network, exit it or block it in Windows Firewall/network settings. If this behavior changes in a later version, we will update this page.
+      </div>
+
+      <p><strong>Categories we do not collect:</strong> We do not request or collect your name, email address, phone number, account credentials, government identifiers, precise location, contacts, calendar, SMS, call logs, photos or document contents, microphone, camera, keystrokes, clipboard contents, browsing history, advertising identifiers, or payment information. The App integrates no advertising, analytics, crash-reporting, or cross-app tracking SDK, and we do not sell, rent, or use such information for targeted advertising.</p>
+      <p><strong>Basis for processing:</strong> Most processing happens locally on your device. Hardware reads and administrator elevation occur only after you allow or actively trigger them; optimization snapshots are generated only when you actively apply or restore optimizations; RSS requests support the news feature you use or the App presents. Where applicable law requires a legal basis, we rely on your consent, the performance of a feature you requested, or our legitimate interests in keeping the App secure and functional and responding to requests. We do not use information for purposes inconsistent with this policy. If we add accounts, telemetry, cloud sync, new categories of data, or new recipients, we will update this policy before doing so and obtain consent where required by law.</p>
+
+      <h3 id="en-s3">3. Permissions, administrator elevation, and your controls</h3>
+      <ul>
+        <li><strong>Optional modules:</strong> Software Navigation, Technology News, and GPU Guidance can be enabled or disabled during onboarding and in Settings. In the current version, skipping onboarding enables Software Navigation, Technology News, and GPU Guidance by default and allows hardware information reads; you can disable them later in Settings.</li>
+        <li><strong>Hardware access:</strong> Hardware information is read only after you allow it. You can turn this permission off in Settings; doing so clears the shared hardware cache, stops further reads, and removes the previously collected report from the Hardware Information page.</li>
+        <li><strong>Administrator elevation:</strong> The main program starts with standard user privileges. Only when you click an optimization, restore, or administrator read-only hardware probe that requires elevation does Windows show a UAC prompt. If you cancel or deny UAC, the operation is not performed. The elevated helper <code>LifeForEasy.Elevated.exe</code> accepts only allow-listed registry operations or read-only hardware probes; requests use a one-time nonce and HMAC-SHA256 integrity check. It does not bypass UAC or execute arbitrary downloads, scripts, or writes to arbitrary paths.</li>
+        <li><strong>Optimization and restore:</strong> The App explains each optimization, its actions, and its effects. Original values are recorded before changes and saved as a snapshot; you can restore them in the App. Snapshots are not all deleted automatically by restoring or disabling optimizations; see Section 5 for cleanup.</li>
+        <li><strong>Network and news:</strong> In the current version, the RSS timer cannot be stopped separately by the module toggle; it stops when you exit the App or if you restrict network access through Windows/firewall. The App shows no personalized ads or tracking content.</li>
+        <li><strong>External links:</strong> Software Navigation provides links to official Microsoft Store or vendor pages and copyable commands. The App does not download, install, or distribute third-party software on your behalf; whether to visit or install it is your choice.</li>
+      </ul>
+
+      <h3 id="en-s4">4. Sharing, third parties, and international processing</h3>
+      <p><strong>We do not sell, rent, or share personal information for commercial marketing</strong> or provide it to data brokers. The developer does not operate a backend server that receives App data.</p>
+      <p>In the following situations, information is sent directly from your device to a third party or processed by that third party under its own rules:</p>
+      <ul>
+        <li><strong>RSS providers:</strong>
+          <ul>
+            <li>IT之家 (ITHome): <code>https://www.ithome.com/rss/</code> (site: <a href="https://www.ithome.com/" target="_blank" rel="noopener noreferrer">www.ithome.com</a>)</li>
+            <li>快科技 (MyDrivers): <code>https://rss.mydrivers.com/rss.aspx?Tid=1</code> (site: <a href="https://www.mydrivers.com/" target="_blank" rel="noopener noreferrer">www.mydrivers.com</a>)</li>
+          </ul>
+          Requests use <code>User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) LifeForEasy/1.0</code> and normal HTTP headers. The App does not intentionally add account, device, or advertising identifiers. Feed servers may log your IP address, request time, URL, User-Agent, and similar routine server-log data under their own privacy policies.
+        </li>
+        <li><strong>External links:</strong> Software Navigation includes official pages from Microsoft Store and vendors such as Microsoft, Mozilla, VideoLAN, Google, and 7-Zip; news items link to the original articles. Only after you click does the App ask your browser or the Microsoft Store to open those addresses. After you leave the App, those third-party sites, browsers, and stores process data under their own policies and terms.</li>
+        <li><strong>Microsoft Store and Windows:</strong> If you install, update, or use the App through the Microsoft Store, Microsoft may collect installation, purchase, diagnostic, or usage data under its own privacy statement. Those activities are controlled by Microsoft and are not data we receive.</li>
+        <li><strong>Hosting of this policy page:</strong> This is a static page, typically hosted by a third-party service such as GitHub Pages. The host may keep server access logs (for example IP address, User-Agent, time, and request path) under its terms. Those logs are not App data uploaded to the developer.</li>
+        <li><strong>Legal requirements:</strong> We may cooperate to the extent required by applicable law, regulation, or valid legal process. Because the developer stores no App personal data, we generally have no App data to provide.</li>
+      </ul>
+
+      <h3 id="en-s5">5. Local storage, retention, security, and deletion</h3>
+      <p>We do not upload or back up information to servers we operate, so there are no developer-side cloud copies. You control the information on your device. Principal locations:</p>
+      <ul>
+        <li><strong>App preferences:</strong> Windows app data <code>LocalSettings</code> (the current user’s MSIX app-data directory); normally removed when you change settings, reset the App, or uninstall it normally.</li>
+        <li><strong>Optimization snapshot database:</strong> At startup the App selects a writable location, preferring <code>%LOCALAPPDATA%\LifeForEasy</code>, then <code>%APPDATA%\LifeForEasy</code> or the packaged <code>LocalFolder</code>; if none is writable it uses memory only. The database remains until you delete the data folder, clear app data, or Windows cleans it. Uninstalling through Windows <strong>may not remove</strong> standalone folders under <code>%LOCALAPPDATA%</code> or <code>%APPDATA%</code>.</li>
+        <li><strong>Hardware and news caches:</strong> Kept in current process memory only and cleared when the App exits.</li>
+        <li><strong>Temporary elevation files:</strong> In the current user’s local app/temp directories; cleaned up after the operation, but may remain briefly after an interruption.</li>
+        <li><strong>Crash log:</strong> Usually <code>%TEMP%\LifeForEasy-crash.log</code>; not uploaded automatically and removed when you delete it or Windows cleans temporary files.</li>
+      </ul>
+
+      <h4>Delete local data completely</h4>
+      <div class="steps">
+        <ol>
+          <li>If the App is running, exit LifeForEasy (first restore any important optimizations in the App if needed).</li>
+          <li>Open Windows <em>Settings → Apps → Installed apps</em>, find LifeForEasy, and uninstall it. Windows normally removes packaged settings data.</li>
+          <li>To remove possibly remaining standalone folders, paste each of these paths into File Explorer’s address bar and delete any existing <code>LifeForEasy</code> folder:<br><code>%LOCALAPPDATA%\LifeForEasy</code><br><code>%APPDATA%\LifeForEasy</code></li>
+          <li>Open <code>%TEMP%</code> and delete <code>LifeForEasy-crash.log</code> if present. You may also delete any leftover temporary elevation files belonging to the App.</li>
+        </ol>
+        <p class="small"><strong>Important:</strong> Deleting the snapshot database prevents the App from automatically restoring those previous optimizations. Restore any changes you want to keep before deleting it. Deletion is irreversible; copy files first if you want to retain them.</p>
+      </div>
+
+      <p><strong>Security:</strong> We use measures appropriate to a local desktop App, including storing data under the current Windows user’s profile permissions, using HTTPS for RSS, limiting the elevated helper to allow-listed operations with a one-time nonce and HMAC-SHA256 verification, requiring your UAC confirmation for administrator actions, and not sending local data to the developer. No internet transmission or system can be perfectly secure. If you discover a potential security issue, contact us under Section 10.</p>
+      <p><strong>Information you send us through GitHub:</strong> If you contact us through our GitHub profile, an Issue, or another channel provided by GitHub, the information you submit is hosted by GitHub under its terms and may be publicly visible. Provide only what is necessary, and do not send passwords, keys, identity documents, or sensitive personal data. We use it only to reply, handle privacy requests, and conduct necessary security investigations, and will remove or request removal through GitHub after the purpose is complete; avoid sensitive details in public Issues.</p>
+
+      <h3 id="en-s6">6. Your rights and choices</h3>
+      <p>You can control optional modules, hardware-access permission, administrator elevation, and networking (by exiting the App or restricting it in Windows) through the App or system settings, and remove local data as described in Section 5. Because the App has no account system, we do not retain account profiles that can be accessed remotely by the developer.</p>
+      <p>Subject to applicable law, you have the right to:</p>
+      <ul>
+        <li>Access or obtain a copy of personal information we process about you and learn how it is processed;</li>
+        <li>Request correction of inaccurate information;</li>
+        <li>Request deletion of personal information or erasure of local data;</li>
+        <li>Withdraw consent at any time, without affecting processing that occurred before withdrawal;</li>
+        <li>Restrict or object to certain processing and, where provided by law, request data portability;</li>
+        <li>Lodge a complaint with a competent data protection authority.</li>
+      </ul>
+      <p>In most cases you can exercise these rights directly on your device. If you need our assistance, contact us under Section 10. To prevent handling someone else’s request by mistake, we may request only information directly related and necessary to verify the request. We will not deny service or discriminate against you for exercising your privacy rights. We will respond within the period required by applicable law, or normally within 15 business days if no period is specified. We do not sell personal information or “share” it for cross-context behavioral advertising as those terms are defined under laws such as the California Consumer Privacy Act.</p>
+
+      <h3 id="en-s7">7. Children’s privacy</h3>
+      <p>LifeForEasy is not directed to children and does not knowingly collect personal information from children under 13. If your jurisdiction sets a higher age for children (for example, under 14 or under 16), the local law applies. We do not intentionally collect children’s personal information through the App. If you are a parent or guardian and believe a child has provided personal information to us through the App or our public contact channel, please contact us under Section 10; after verification we will delete or anonymize it as soon as reasonably possible.</p>
+
+      <h3 id="en-s8">8. International and cross-border transfers</h3>
+      <p>The developer stores no App data on its own servers and therefore does not transfer App data across borders from its own systems. When you use Technology News or click external links, requests go directly from your device to the relevant RSS feeds, websites, browser, or Microsoft Store; those third parties may process information in different countries or regions under their own rules. If this policy page is hosted by a third party such as GitHub Pages, the host may process access logs in its operating regions. Where applicable law requires safeguards for third-party or cross-border processing, we will comply before using those services. See the third parties’ privacy policies for details.</p>
+
+      <h3 id="en-s9">9. Changes to this policy</h3>
+      <p>We post the latest policy on this page and show the effective date and last-updated date at the top. If we add services that collect or upload personal information (for example accounts, cloud sync, telemetry, or a new analytics provider), or change purposes, data types, or recipients, we will update this policy before implementation and, where required, obtain your consent through an in-App notice or another reasonable method. If you disagree with the updated policy, stop using the affected features or uninstall the App; processing that occurred before the change remains governed by the prior version. Earlier versions may be available in the public repository history where this page is hosted (if available).</p>
+
+      <h3 id="en-s10">10. Contact us</h3>
+      <p>Operator: the LifeForEasy project maintainer (GitHub: <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>).</p>
+      <p>Contact email: <a href="mailto:lfe_main_01@outlook.com">lfe_main_01@outlook.com</a>. For privacy questions, access/deletion requests, or complaints, use the email above or these public GitHub channels:</p>
+      <ul>
+        <li>Visit the maintainer’s public GitHub profile at <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">github.com/WEmwuZ</a> and use a public contact method listed there, or mention @WEmwuZ in the relevant public project;</li>
+        <li>Open an Issue in the public GitHub repository that hosts this Privacy Policy, with the title “LifeForEasy Privacy Request” and mention @WEmwuZ.</li>
+      </ul>
+      <p>Provide only what is necessary to handle your request, and do not disclose sensitive details in a public Issue. We normally reply within 15 business days; where applicable law sets another period or a reasonable extension is needed, we will explain why.</p>
+    </article>
+  </main>
+
+  <footer class="page-footer">
+    <p>© 2026 LifeForEasy 项目 · <a class="back-top" href="#top">返回顶部 / Back to top</a></p>
+    <p>本页面为纯静态 HTML，无脚本、无 Cookie、无统计或追踪代码，也不加载第三方字体、图片或脚本；页面托管服务商（如 GitHub Pages）仍可能按其自身条款记录常规访问日志。 / This is a static HTML page with no scripts, cookies, analytics, trackers, or third-party fonts, images, or scripts. The hosting provider (e.g., GitHub Pages) may still keep routine access logs under its own terms.</p>
+  </footer>
+</body>
+</html>
