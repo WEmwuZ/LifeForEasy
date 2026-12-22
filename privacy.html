@@ -530,8 +530,8 @@
       <h1>隐私政策 <span class="h1-en" lang="en">Privacy Policy</span></h1>
       <p class="meta">
         <span>适用应用：LifeForEasy</span>
-        <span>生效日期：2026 年 12 月 20 日</span>
-        <span>最近更新：2026 年 12 月 20 日</span>
+        <span>生效日期：2026 年 12 月 22 日</span>
+        <span>最近更新：2026 年 12 月 22 日</span>
       </p>
       <nav class="lang-nav" aria-label="语言选择 / Language">
         <a href="#zh" lang="zh-CN">简体中文</a>
@@ -547,11 +547,11 @@
       <h2 id="zh-title">LifeForEasy 隐私政策</h2>
 
       <p>本隐私政策由 LifeForEasy 项目维护者（GitHub：<a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>，以下称“我们”或“运营者”）发布，适用于 LifeForEasy Windows 桌面应用（包括通过 Microsoft Store 获取的版本以及功能相同的其他官方分发版本，以下称“本应用”）。</p>
-      <p class="doc-meta">政策版本：2026-12-20 · 对应应用版本：A0.022-Release 及后续版本（如果功能、数据处理方式或第三方服务发生实质变化，我们会更新本页面并同步修改生效日期）。</p>
+      <p class="doc-meta">政策版本：2026-12-22 · 对应应用版本：A0.031-ReSign-Release 及后续版本（如果功能、数据处理方式或第三方服务发生实质变化，我们会更新本页面并同步修改生效日期）。</p>
 
       <div class="keypoints" aria-label="隐私要点">
         <div class="keypoint"><strong>无账号、无广告、无遥测</strong>本应用不要求注册或登录，不接入广告、统计分析或崩溃上报 SDK，也不会把你的信息上传到我们运营的服务器。</div>
-        <div class="keypoint"><strong>本地数据由你掌控</strong>应用偏好、优化原始值快照以及硬件与显卡检测结果只在本机处理；快照用于还原优化项。卸载后部分本地文件可能残留，可按第 5 节手动清除。</div>
+        <div class="keypoint"><strong>本地数据由你掌控</strong>应用偏好、优化原始值快照、硬件报告本地缓存以及硬件与显卡检测结果只在本机处理；快照用于还原优化项，硬件报告可由你在本机导出为文本文件。卸载后部分本地文件（包括硬件缓存与你另存的导出文件）可能残留，可按第 5 节手动清除。</div>
         <div class="keypoint"><strong>联网范围有限</strong>只有启用科技资讯模块时，应用才通过 HTTPS 获取公开 RSS 科技资讯；关闭模块即停止后续刷新。软件导航和“打开原文”只在你点击后调用浏览器或 Microsoft Store 打开外部页面。</div>
       </div>
 
@@ -574,7 +574,7 @@
 
       <h3 id="zh-s1">1. 运营者与适用范围</h3>
       <p>运营者：LifeForEasy 项目维护者，GitHub 账号 <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>。</p>
-      <p>本应用是一款本地 Windows 桌面工具，提供 Windows 初始化与系统配置优化、优化项还原、硬件信息查看与显卡引导、官方软件入口导航以及公开 RSS 科技资讯展示等功能。</p>
+      <p>本应用是一款本地 Windows 桌面工具，提供 Windows 初始化与系统配置优化、优化项还原、硬件信息查看与导出、显卡引导、官方软件入口导航以及公开 RSS 科技资讯展示等功能。</p>
       <p>本政策适用于本应用提供的上述功能及其处理的信息。Microsoft Store、Windows 操作系统、浏览器以及第三方网站或服务不归我们运营，也不在本政策覆盖范围内；它们各自的数据处理适用其自己的隐私政策。</p>
 
       <h3 id="zh-s2">2. 我们处理哪些信息及用途</h3>
@@ -610,7 +610,14 @@
               <th scope="row">硬件与系统信息</th>
               <td>处理器、内存、主板/BIOS、存储设备、显示适配器与显示器、操作系统版本、安全/虚拟化状态等。实际字段以硬件信息页面显示为准。</td>
               <td>仅在你允许读取硬件信息后，于打开硬件页、使用显卡引导或主动请求管理员只读采集时读取；用于本机展示硬件信息以及匹配显卡/驱动建议。</td>
-              <td>仅保存在当前进程的内存缓存中，不写入数据库；撤回硬件信息许可时会清空缓存并停止后续读取。</td>
+              <td>除当前进程内存外，成功采集的报告还会缓存到本机 <code>%LOCALAPPDATA%\LifeForEasy\hardware-cache.json</code>，用于再次打开硬件页时直接展示；不写入优化快照数据库。关闭硬件信息模块/撤回许可时会删除该缓存并停止后续读取。</td>
+              <td>不上传、不出售、不共享。</td>
+            </tr>
+            <tr>
+              <th scope="row">硬件信息导出文件</th>
+              <td>你导出的硬件报告文本：常用配置表（操作系统、处理器、主板、内存、显示适配器与显示器、固定磁盘、安全与虚拟化等）及完整字段明细、应用版本与导出时间。</td>
+              <td>仅在你点击「硬件信息导出」并在系统保存对话框确认保存时生成；用于你自行留存或排查设备配置，不用于画像或营销。</td>
+              <td>写入你在保存对话框中选择的本机位置（默认文件名 <code>HWINFO+日期.txt</code>，UTF-8 文本）；文件保留至你手动删除，卸载应用不会删除已导出的文件。</td>
               <td>不上传、不出售、不共享。</td>
             </tr>
             <tr>
@@ -662,7 +669,7 @@
       <h3 id="zh-s3">3. 权限、管理员提权与用户控制</h3>
       <ul>
         <li><strong>可选功能开关：</strong>软件导航、科技资讯和显卡引导可在首次引导及设置中启用或关闭。<strong>跳过初始化</strong>会在当前版本默认启用软件导航、科技资讯、显卡引导，并允许读取硬件信息；你之后可以在设置中关闭这些选项。</li>
-        <li><strong>硬件信息许可：</strong>只有允许读取硬件信息后才会进行相应读取；你可以在设置中关闭许可。关闭后，本应用会清空共享硬件缓存并停止后续读取，硬件信息页不再展示已采集的报告。</li>
+        <li><strong>硬件信息许可：</strong>只有允许读取硬件信息后才会进行相应读取；你可以在设置中关闭许可。关闭后，本应用会删除本机硬件报告缓存（含 <code>hardware-cache.json</code>）并停止后续读取，硬件信息页不再展示已采集的报告。</li>
         <li><strong>管理员提权：</strong>主程序以普通用户权限启动。只有你点击需要管理员权限的优化、还原或管理员只读硬件采集时，才会通过 Windows UAC 请求提权；你取消或拒绝 UAC 时，本次操作不会执行。提权助手 <code>LifeForEasy.Elevated.exe</code> 仅接受白名单内的注册表操作或硬件只读采集，请求使用一次性随机数与 HMAC-SHA256 完整性校验，不会绕过 UAC，不执行任意下载、任意脚本或任意路径写入。</li>
         <li><strong>优化与还原：</strong>优化项的具体说明、执行内容与效果会在应用内展示；执行前记录原始值后写入快照，之后可在应用内点击还原。快照本身不会因为还原或关闭优化而自动全部删除，你可以按第 5 节清理。</li>
         <li><strong>网络与资讯：</strong>科技资讯 RSS 定时刷新严格跟随模块开关：启用时立即刷新并约每 15 分钟一次，关闭模块即停止后续刷新并清空内存缓存；退出应用也会停止。应用界面不显示个性化广告或追踪内容。</li>
@@ -691,7 +698,9 @@
       <ul>
         <li><strong>应用偏好：</strong>Windows 应用数据 <code>LocalSettings</code>（当前用户的 MSIX 应用数据目录）；通常在你修改设置、重置应用或正常卸载应用时清除。</li>
         <li><strong>优化快照数据库：</strong>启动时在可写候选位置中选择，优先 <code>%LOCALAPPDATA%\LifeForEasy</code>，其次 <code>%APPDATA%\LifeForEasy</code> 或打包模式的 <code>LocalFolder</code>；不可写时仅保存在内存。该数据库保留至你手动删除数据目录、清除应用数据或系统清理为止；通过 Windows 卸载 <strong>可能不会删除</strong> <code>%LOCALAPPDATA%</code> 或 <code>%APPDATA%</code> 下的独立目录。</li>
-        <li><strong>硬件与资讯缓存：</strong>仅保存在当前进程内存；资讯缓存在关闭科技资讯模块或退出应用后清空，硬件缓存随应用退出或撤回许可清除。</li>
+        <li><strong>硬件报告本地缓存：</strong><code>%LOCALAPPDATA%\LifeForEasy\hardware-cache.json</code>，仅在本机保存，用于再次打开硬件页时直接展示；关闭硬件信息模块/撤回许可时由应用删除，卸载后独立目录可能残留（见下方删除步骤）。</li>
+        <li><strong>资讯缓存：</strong>仅保存在当前进程内存；关闭科技资讯模块或退出应用后清空。</li>
+        <li><strong>悬浮窗位置与尺寸偏好：</strong>除写入应用偏好外，另在本机 <code>%LOCALAPPDATA%\LifeForEasy\float-geometry.txt</code> 保存一份，用于重启后恢复悬浮窗位置与大小；随该目录一并删除。</li>
         <li><strong>提权交互临时文件：</strong>当前用户本地应用或临时目录；操作完成后由应用清理，异常中断时可能短暂残留。</li>
         <li><strong>崩溃日志：</strong>通常位于 <code>%TEMP%\LifeForEasy-crash.log</code>；不会自动上传，由你手动删除或随系统临时文件清理。</li>
       </ul>
@@ -703,6 +712,7 @@
           <li>打开 Windows“设置 → 应用 → 已安装的应用”，找到 LifeForEasy 并卸载。正常情况下，Windows 会清除包内设置数据。</li>
           <li>若要清除可能残留的独立用户目录，请在文件资源管理器地址栏分别打开下面位置，并删除存在的 <code>LifeForEasy</code> 文件夹：<br><code>%LOCALAPPDATA%\LifeForEasy</code><br><code>%APPDATA%\LifeForEasy</code></li>
           <li>打开 <code>%TEMP%</code>，删除存在的 <code>LifeForEasy-crash.log</code>；如仍看到本应用遗留的临时提权文件，也可一并删除。</li>
+          <li>如果你曾导出硬件信息报告，请在当初保存的位置删除对应的 <code>HWINFO*.txt</code> 文件；卸载应用不会自动删除你另存的导出文件。</li>
         </ol>
         <p class="small"><strong>注意：</strong>删除快照数据库后，本应用将无法再自动还原对应的旧优化项。请在删除前先还原需要保留的系统更改。删除操作不可撤销；如果你希望保留某些数据，请先复制相关文件。</p>
       </div>
@@ -761,11 +771,11 @@
       <h2 id="en-title">LifeForEasy Privacy Policy</h2>
 
       <p>This Privacy Policy is issued by the LifeForEasy project maintainer (GitHub: <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>; “we”, “us”, or “our”). It applies to the LifeForEasy Windows desktop application, including versions obtained through the Microsoft Store and equivalent official distributions (the “App”).</p>
-      <p class="doc-meta">Policy version: 2026-12-20 · Applies to App version A0.022-Release and later versions (if features, data processing, or third-party services change materially, we will update this page and the effective date).</p>
+      <p class="doc-meta">Policy version: 2026-12-22 · Applies to App version A0.031-ReSign-Release and later versions (if features, data processing, or third-party services change materially, we will update this page and the effective date).</p>
 
       <div class="keypoints" aria-label="Privacy highlights">
         <div class="keypoint"><strong>No account, ads, or telemetry</strong>The App requires no registration or sign-in, integrates no advertising, analytics, or crash-reporting SDK, and does not upload your information to servers operated by us.</div>
-        <div class="keypoint"><strong>Local data under your control</strong>App preferences, original-value snapshots for optimizations, and hardware/GPU detection results are processed locally. Snapshots are used to restore optimizations. Some local files may remain after uninstall; see Section 5 to remove them manually.</div>
+        <div class="keypoint"><strong>Local data under your control</strong>App preferences, original-value snapshots for optimizations, a local hardware report cache, and hardware/GPU detection results are processed locally. Snapshots are used to restore optimizations, and you can export the hardware report to a text file on your device. Some local files (including the hardware cache and any exported files you saved) may remain after uninstall; see Section 5 to remove them manually.</div>
         <div class="keypoint"><strong>Limited network activity</strong>The App reads public RSS technology-news feeds only while the Technology News module is enabled; disabling the module stops further refreshes. Software navigation and “open original” only open external pages in your browser or the Microsoft Store after you click them.</div>
       </div>
 
@@ -788,7 +798,7 @@
 
       <h3 id="en-s1">1. Operator and scope</h3>
       <p>Operator: the LifeForEasy project maintainer, GitHub account <a href="https://github.com/WEmwuZ" target="_blank" rel="noopener noreferrer">WEmwuZ</a>.</p>
-      <p>The App is a local Windows desktop utility that helps you initialize and configure Windows, apply and restore optimizations, view hardware information and GPU guidance, navigate to official software sources, and read technology news from public RSS feeds.</p>
+      <p>The App is a local Windows desktop utility that helps you initialize and configure Windows, apply and restore optimizations, view and export hardware information, get GPU guidance, navigate to official software sources, and read technology news from public RSS feeds.</p>
       <p>This policy covers the App’s features and the information processing described below. The Microsoft Store, the Windows operating system, browsers, and third-party websites or services are not operated by us and are outside this policy; their own privacy policies govern their processing.</p>
 
       <h3 id="en-s2">2. Information we process and why</h3>
@@ -824,7 +834,14 @@
               <th scope="row">Hardware and system information</th>
               <td>Processor, memory, motherboard/BIOS, storage devices, display adapters and monitors, Windows version, and security/virtualization status, as actually shown on the Hardware Information page.</td>
               <td>Read locally only after you allow hardware information access, when you open the Hardware Information page, use GPU guidance, or explicitly request an administrator read-only probe; used for local display and matching GPU/driver recommendations.</td>
-              <td>Kept only in in-memory cache for the current process, not written to the database; revoking hardware access clears the cache and stops further reads.</td>
+              <td>In addition to in-process memory, a successfully collected report is cached on your device at <code>%LOCALAPPDATA%\LifeForEasy\hardware-cache.json</code> so the Hardware Information page can show it directly next time; it is not written to the optimization snapshot database. Disabling the Hardware Information module or revoking access deletes this cache and stops further reads.</td>
+              <td>Not uploaded, sold, or shared.</td>
+            </tr>
+            <tr>
+              <th scope="row">Hardware information export file</th>
+              <td>The hardware report text you export: the common configuration table (operating system, processor, motherboard, memory, display adapters and monitors, fixed disks, security and virtualization, etc.), full field details, App version, and export time.</td>
+              <td>Created only when you click “Export hardware information” and confirm a save in the system save dialog; used for you to keep or troubleshoot your device configuration, not for profiling or marketing.</td>
+              <td>Written to the local location you choose in the save dialog (default file name <code>HWINFO+date.txt</code>, UTF-8 text); the file remains until you delete it, and uninstalling the App does not delete files you exported.</td>
               <td>Not uploaded, sold, or shared.</td>
             </tr>
             <tr>
@@ -876,7 +893,7 @@
       <h3 id="en-s3">3. Permissions, administrator elevation, and your controls</h3>
       <ul>
         <li><strong>Optional modules:</strong> Software Navigation, Technology News, and GPU Guidance can be enabled or disabled during onboarding and in Settings. In the current version, skipping onboarding enables Software Navigation, Technology News, and GPU Guidance by default and allows hardware information reads; you can disable them later in Settings.</li>
-        <li><strong>Hardware access:</strong> Hardware information is read only after you allow it. You can turn this permission off in Settings; doing so clears the shared hardware cache, stops further reads, and removes the previously collected report from the Hardware Information page.</li>
+        <li><strong>Hardware access:</strong> Hardware information is read only after you allow it. You can turn this permission off in Settings; doing so deletes the local hardware report cache (including <code>hardware-cache.json</code>), stops further reads, and removes the previously collected report from the Hardware Information page.</li>
         <li><strong>Administrator elevation:</strong> The main program starts with standard user privileges. Only when you click an optimization, restore, or administrator read-only hardware probe that requires elevation does Windows show a UAC prompt. If you cancel or deny UAC, the operation is not performed. The elevated helper <code>LifeForEasy.Elevated.exe</code> accepts only allow-listed registry operations or read-only hardware probes; requests use a one-time nonce and HMAC-SHA256 integrity check. It does not bypass UAC or execute arbitrary downloads, scripts, or writes to arbitrary paths.</li>
         <li><strong>Optimization and restore:</strong> The App explains each optimization, its actions, and its effects. Original values are recorded before changes and saved as a snapshot; you can restore them in the App. Snapshots are not all deleted automatically by restoring or disabling optimizations; see Section 5 for cleanup.</li>
         <li><strong>Network and news:</strong> RSS scheduled refreshes strictly follow the module switch: enabling starts a refresh immediately and about every 15 minutes; disabling stops further refreshes and clears the in-memory news cache, and exiting the App also stops them. The App shows no personalized ads or tracking content.</li>
@@ -905,7 +922,9 @@
       <ul>
         <li><strong>App preferences:</strong> Windows app data <code>LocalSettings</code> (the current user’s MSIX app-data directory); normally removed when you change settings, reset the App, or uninstall it normally.</li>
         <li><strong>Optimization snapshot database:</strong> At startup the App selects a writable location, preferring <code>%LOCALAPPDATA%\LifeForEasy</code>, then <code>%APPDATA%\LifeForEasy</code> or the packaged <code>LocalFolder</code>; if none is writable it uses memory only. The database remains until you delete the data folder, clear app data, or Windows cleans it. Uninstalling through Windows <strong>may not remove</strong> standalone folders under <code>%LOCALAPPDATA%</code> or <code>%APPDATA%</code>.</li>
-        <li><strong>Hardware and news caches:</strong> Kept in current process memory only; news cache is cleared when the Technology News module is disabled or the App exits, and hardware cache when the App exits or access is revoked.</li>
+        <li><strong>Local hardware report cache:</strong> <code>%LOCALAPPDATA%\LifeForEasy\hardware-cache.json</code>, stored only on your device so the Hardware Information page can show it directly next time; deleted by the App when you disable the Hardware Information module or revoke access. Standalone folders may remain after uninstall (see the deletion steps below).</li>
+        <li><strong>News cache:</strong> Kept in current process memory only; cleared when the Technology News module is disabled or the App exits.</li>
+        <li><strong>Floating window position and size preference:</strong> In addition to app preferences, a copy is stored on your device at <code>%LOCALAPPDATA%\LifeForEasy\float-geometry.txt</code> so the floating window can restore its position and size after restart; deleted together with that folder.</li>
         <li><strong>Temporary elevation files:</strong> In the current user’s local app/temp directories; cleaned up after the operation, but may remain briefly after an interruption.</li>
         <li><strong>Crash log:</strong> Usually <code>%TEMP%\LifeForEasy-crash.log</code>; not uploaded automatically and removed when you delete it or Windows cleans temporary files.</li>
       </ul>
@@ -917,6 +936,7 @@
           <li>Open Windows <em>Settings → Apps → Installed apps</em>, find LifeForEasy, and uninstall it. Windows normally removes packaged settings data.</li>
           <li>To remove possibly remaining standalone folders, paste each of these paths into File Explorer’s address bar and delete any existing <code>LifeForEasy</code> folder:<br><code>%LOCALAPPDATA%\LifeForEasy</code><br><code>%APPDATA%\LifeForEasy</code></li>
           <li>Open <code>%TEMP%</code> and delete <code>LifeForEasy-crash.log</code> if present. You may also delete any leftover temporary elevation files belonging to the App.</li>
+          <li>If you exported a hardware information report, delete the corresponding <code>HWINFO*.txt</code> file from the location where you saved it; uninstalling the App does not automatically delete exported files.</li>
         </ol>
         <p class="small"><strong>Important:</strong> Deleting the snapshot database prevents the App from automatically restoring those previous optimizations. Restore any changes you want to keep before deleting it. Deletion is irreversible; copy files first if you want to retain them.</p>
       </div>
